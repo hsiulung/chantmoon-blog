@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Giscus from '../../components/Giscus.astro';
 import { getCollection, render } from 'astro:content';
 import { catParts, catUrl } from '../../lib/blog';
 export async function getStaticPaths(){
@@ -10,13 +11,74 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const parts = catParts(post.data.category);
 const crumbs = parts.map((seg,i)=>` / <a href="${catUrl(parts.slice(0,i+1))}">${seg}</a>`).join('');
+
+// 上一篇/下一篇：依 pubDate 由舊到新排序（同日以 id 穩定排序）
+const all = (await getCollection('blog')).sort((a,b)=>
+  a.data.pubDate.valueOf()-b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const idx = all.findIndex(p=>p.id===post.id);
+const prev = idx > 0 ? all[idx-1] : null;          // 上一篇（較舊）
+const next = idx < all.length-1 ? all[idx+1] : null; // 下一篇（較新）
+
+// 相關文章：同 tag 或同分類（完整分類權重高於大分類），最近 3 篇，排除自己
+const myTags = new Set(post.data.tags);
+const related = all
+  .filter(p=>p.id!==post.id)
+  .map(p=>{
+    const sharedTags = p.data.tags.filter(t=>myTags.has(t)).length;
+    const sameCat = p.data.category===post.data.category ? 2
+      : catParts(p.data.category)[0]===parts[0] ? 1 : 0;
+    return { p, score: sharedTags*2 + sameCat };
+  })
+  .filter(r=>r.score>0)
+  .sort((a,b)=>b.score-a.score || b.p.data.pubDate.valueOf()-a.p.data.pubDate.valueOf())
+  .slice(0,3)
+  .map(r=>r.p);
+const fmt = (d:Date)=>d.toLocaleDateString('zh-TW');
 ---
 <Base title={post.data.title} description={post.data.description} type="article">
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
 <article class="body">
-<div class="meta">{post.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<div class="meta">{fmt(post.data.pubDate)}</div>
 <h1>{post.data.title}</h1>
 <div class="tags">{post.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
 <Content />
 </article>
+
+{(prev || next) && (
+  <nav class="prev-next" aria-label="上一篇與下一篇">
+    {prev ? (
+      <a class="pn-card pn-prev" href={`/posts/${prev.id}/`}>
+        <span class="pn-label">← 上一篇</span>
+        <span class="pn-title">{prev.data.title}</span>
+        <span class="pn-date">{fmt(prev.data.pubDate)}</span>
+      </a>
+    ) : <span class="pn-empty" />}
+    {next ? (
+      <a class="pn-card pn-next" href={`/posts/${next.id}/`}>
+        <span class="pn-label">下一篇 →</span>
+        <span class="pn-title">{next.data.title}</span>
+        <span class="pn-date">{fmt(next.data.pubDate)}</span>
+      </a>
+    ) : <span class="pn-empty" />}
+  </nav>
+)}
+
+{related.length > 0 && (
+  <section class="related" aria-label="相關文章">
+    <h2 class="section-title">相關文章</h2>
+    <div class="related-grid">
+      {related.map(p=>(
+        <a class="related-card" href={`/posts/${p.id}/`}>
+          <img src="/og.png" alt="" loading="lazy" width="1200" height="630" />
+          <span class="related-body">
+            <span class="related-title">{p.data.title}</span>
+            <span class="related-date">{fmt(p.data.pubDate)}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<Giscus />
 </Base>
