@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Giscus from '../../components/Giscus.astro';
+import Cusdis from '../../components/Cusdis.astro';
 import { getCollection, render } from 'astro:content';
 import { catParts, catUrl } from '../../lib/blog';
 export async function getStaticPaths(){
@@ -80,5 +80,5 @@ const fmt = (d:Date)=>d.toLocaleDateString('zh-TW');
   </section>
 )}
 
-<Giscus />
+<Cusdis slug={post.id} title={post.data.title} />
 </Base>

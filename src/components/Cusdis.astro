@@ -1,0 +1,23 @@
+---
+import { cusdis, site } from '../config';
+// 未啟用或 App ID 未填時顯示「留言功能準備中」。啟用步驟見 src/config.ts。
+const { slug, title } = Astro.props;
+const active = cusdis.enabled && cusdis.appId;
+---
+<section class="comments" aria-label="留言">
+  <h2 class="section-title">留言</h2>
+  {active ? (
+    <>
+      <div id="cusdis_thread"
+        data-host={cusdis.host}
+        data-app-id={cusdis.appId}
+        data-page-id={slug}
+        data-page-url={`${site.url}/posts/${slug}/`}
+        data-page-title={title}
+        data-theme={cusdis.theme}></div>
+      <script is:inline async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+    </>
+  ) : (
+    <p class="comments-pending">留言功能準備中</p>
+  )}
+</section>
