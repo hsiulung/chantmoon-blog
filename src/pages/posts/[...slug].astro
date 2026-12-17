@@ -69,8 +69,8 @@ const fmt = (d:Date)=>d.toLocaleDateString('zh-TW');
     <div class="related-grid">
       {related.map(p=>(
         <a class="related-card" href={`/posts/${p.id}/`}>
-          <img src="/og.png" alt="" loading="lazy" width="1200" height="630" />
           <span class="related-body">
+            <span class="related-meta">{p.data.category}{p.data.tags.length>0 && ` · ${p.data.tags.map(t=>'#'+t).join(' ')}`}</span>
             <span class="related-title">{p.data.title}</span>
             <span class="related-date">{fmt(p.data.pubDate)}</span>
           </span>
