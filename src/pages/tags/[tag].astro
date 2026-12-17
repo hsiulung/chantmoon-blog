@@ -8,6 +8,9 @@ export async function getStaticPaths(){
 }
 const { tag } = Astro.params; const { posts } = Astro.props;
 ---
-<Base title={`標籤：${tag}`}><h1>標籤：{tag}</h1>
-{posts.map(p=><article class="post"><h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p></article>)}
-</Base>
+<Base title={`標籤：${tag}`}><h1 class="page-title"># {tag}</h1>
+{posts.map(p=><article class="post">
+<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p>
+<div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
+</article>)}</Base>

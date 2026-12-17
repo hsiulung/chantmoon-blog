@@ -4,11 +4,17 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 ---
 <Base title="文章">
+<div class="hero" slot="hero">
+  <div class="kicker">CHANTMOON · 創作筆記</div>
+  <h1>琉的大圖書館</h1>
+  <p>寫小說的人，也寫技術、工具與創作設定。</p>
+  <div class="rule"><i></i></div>
+</div>
 {posts.map(p=>(
 <article class="post">
 <div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
 <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
 <p>{p.data.description}</p>
-{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}>{t}</a>)}
+<div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
 </article>))}
 </Base>
