@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){
+  const posts = await getCollection('blog');
+  return posts.map(p=>({ params:{ slug:p.id }, props:{ post:p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+<div class="meta">{post.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<h1>{post.data.title}</h1>
+<p>{post.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}>{t}</a>)}</p>
+<Content />
+</Base>
