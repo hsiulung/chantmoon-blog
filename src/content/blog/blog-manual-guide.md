@@ -3,6 +3,7 @@ title: Blog 手動操作指引
 description: chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。
 pubDate: 2026-12-18
 tags: [blog, 工具]
+category: 技術/工具
 ---
 
 相關連結：[chantmoon-blog repo](https://github.com/hsiulung/chantmoon-blog)、[Astro 文件](https://docs.astro.build)、[GitHub Pages 文件](https://docs.github.com/pages)。另附[文字檔版指引](/files/blog-guide.txt)，可直接下載保存。

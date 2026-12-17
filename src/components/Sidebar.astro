@@ -1,0 +1,54 @@
+---
+import { getPosts, categoryTree, catUrl } from '../lib/blog';
+const posts = await getPosts();
+const tree = categoryTree(posts);
+const tags = [...new Set(posts.flatMap(p=>p.data.tags))];
+const recent = posts.slice(0,5);
+---
+<aside class="sidebar">
+  <section class="side-card author">
+    <img class="avatar" src="https://github.com/hsiulung.png" alt="森千琉頭像" width="84" height="84" loading="lazy" />
+    <div class="author-name">森千琉</div>
+    <p class="author-bio">小說作者，維護森千琉的書房與系列 WIKI</p>
+    <div class="author-links">
+      <a href="https://chantmoon.loc.cc/">主站</a>
+      <a href="https://hackmd.io/@chant-moon">HackMD</a>
+      <a href="https://github.com/hsiulung">GitHub</a>
+      <a href="https://www.threads.com/@chant_moon">Threads</a>
+    </div>
+  </section>
+  <section class="side-card">
+    <h3 class="side-title">分類</h3>
+    <ul class="cat-list">
+      {tree.map(([top,node])=>(
+        <li>
+          {node.subs.size ? (
+            <details open>
+              <summary><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span></summary>
+              <ul class="sub-list">
+                {[...node.subs.entries()].map(([sub,n])=>(
+                  <li><a href={catUrl([top,sub])}>{sub}</a><span class="count">{n}</span></li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <div class="cat-row"><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span></div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="side-card">
+    <h3 class="side-title">標籤</h3>
+    <div class="tags">{tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
+  </section>
+  <section class="side-card">
+    <h3 class="side-title">最新文章</h3>
+    <ul class="recent">
+      {recent.map(p=>(
+        <li><a href={`/posts/${p.id}/`}>{p.data.title}</a>
+        <span class="recent-date">{p.data.pubDate.toLocaleDateString('zh-TW')}</span></li>
+      ))}
+    </ul>
+  </section>
+</aside>

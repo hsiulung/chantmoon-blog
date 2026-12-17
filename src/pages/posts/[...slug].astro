@@ -1,14 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { catParts, catUrl } from '../../lib/blog';
 export async function getStaticPaths(){
   const posts = await getCollection('blog');
   return posts.map(p=>({ params:{ slug:p.id }, props:{ post:p } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const parts = catParts(post.data.category);
+const crumbs = parts.map((seg,i)=>` / <a href="${catUrl(parts.slice(0,i+1))}">${seg}</a>`).join('');
 ---
 <Base title={post.data.title} description={post.data.description} type="article">
+<nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
 <article class="body">
 <div class="meta">{post.data.pubDate.toLocaleDateString('zh-TW')}</div>
 <h1>{post.data.title}</h1>

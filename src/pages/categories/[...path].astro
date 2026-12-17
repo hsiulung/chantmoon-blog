@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, catParts, catUrl } from '../../lib/blog';
+export async function getStaticPaths(){
+  const posts = await getPosts();
+  const paths = new Map<string,string[]>();
+  for (const p of posts){
+    const parts = catParts(p.data.category);
+    paths.set(parts[0],[parts[0]]);
+    if (parts[1]) paths.set(parts.join('/'),parts);
+  }
+  return [...paths.values()].map(parts=>({
+    params:{ path: parts.join('/') },
+    props:{ parts, posts: posts.filter(p=>{
+      const pp = catParts(p.data.category);
+      return parts.every((seg,i)=>pp[i]===seg);
+    })},
+  }));
+}
+const { parts, posts } = Astro.props;
+const crumbs = parts.map((seg,i)=> i<parts.length-1 ? ` / <a href="${catUrl(parts.slice(0,i+1))}">${seg}</a>` : ` / ${seg}`).join('');
+---
+<Base title={`分類：${parts.join(' / ')}`}>
+<nav class="breadcrumb"><a href="/">首頁</a> / <a href="/categories/">分類</a><span set:html={crumbs} /></nav>
+<h1 class="page-title">{parts.join(' / ')}</h1>
+{posts.map(p=><article class="post">
+<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p>
+<div class="card-foot"><div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div><span class="read-more">閱讀全文 <span class="arrow">→</span></span></div>
+</article>)}
+</Base>

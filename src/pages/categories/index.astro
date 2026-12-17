@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, categoryTree, catUrl } from '../../lib/blog';
+const posts = await getPosts();
+const tree = categoryTree(posts);
+---
+<Base title="分類"><h1 class="page-title">分類</h1>
+{tree.map(([top,node])=>(
+  <section class="cat-block">
+    <h2><a href={catUrl([top])}>{top}</a> <span class="count">{node.count} 篇</span></h2>
+    {node.subs.size>0 && <div class="tags">{[...node.subs.entries()].map(([sub,n])=>(
+      <a class="tag" href={catUrl([top,sub])}>{sub}（{n}）</a>))}</div>}
+  </section>
+))}
+</Base>
