@@ -12,5 +12,5 @@ const { tag } = Astro.params; const { posts } = Astro.props;
 {posts.map(p=><article class="post">
 <div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
 <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p>
-<div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
+<div class="card-foot"><div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div><span class="read-more">閱讀全文 <span class="arrow">→</span></span></div>
 </article>)}</Base>
