@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+---
+<Base title="文章">
+{posts.map(p=>(
+<article class="post">
+<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
+<p>{p.data.description}</p>
+{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}>{t}</a>)}
+</article>))}
+</Base>
