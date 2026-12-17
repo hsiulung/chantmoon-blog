@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = await getCollection('blog');
+const tags = [...new Set(posts.flatMap(p=>p.data.tags))];
+---
+<Base title="標籤"><h1>標籤</h1>{tags.map(t=><p><a class="tag" href={`/tags/${t}/`}>{t}</a></p>)}</Base>
