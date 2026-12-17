@@ -4,6 +4,7 @@ description: 琉的大圖書館開張，這裡放技術、工具與創作設定�
 pubDate: 2026-12-18
 tags: [blog, 開站]
 category: 公告
+pinned: true
 ---
 
 寫小說的人，也寫投資筆記與生活日誌。

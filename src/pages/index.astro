@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const posts = (await getCollection('blog')).sort((a,b)=>(Number(b.data.pinned)-Number(a.data.pinned))||(b.data.pubDate.valueOf()-a.data.pubDate.valueOf()));
 ---
 <Base title="文章">
 <div class="hero" slot="hero">
@@ -12,7 +12,7 @@ const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()
 </div>
 {posts.map(p=>(
 <article class="post">
-<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
+<div class="meta">{p.data.pinned && <span class="pin-badge">📌 置頂</span>}{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
 <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
 <p>{p.data.description}</p>
 <div class="card-foot"><div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div><span class="read-more">閱讀全文 <span class="arrow">→</span></span></div>

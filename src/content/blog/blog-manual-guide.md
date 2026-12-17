@@ -80,3 +80,48 @@ npm run build   # 建置檢查
 3. DNS 生效後勾 Enforce HTTPS
 
 更完整的說明見 [Astro 部署文件](https://docs.astro.build/en/guides/deploy/github/)。
+
+## 5. 置頂與提示框（HackMD 式容器）
+
+文章 frontmatter 加 `pinned: true` 就會在首頁置頂並顯示「📌 置頂」徽章：
+
+```markdown
+---
+title: "文章標題"
+pinned: true
+---
+```
+
+內文可以用 HackMD 式容器寫提示框，支援 `info`、`success`、`warning`、`danger`、`spoiler`，標題可自訂（寫在類型後面）：
+
+```markdown
+::: info
+這是資訊框。
+:::
+
+::: warning 注意
+自訂標題這樣寫。
+:::
+```
+
+實際效果：
+
+::: info
+這是 info 資訊框，放補充說明。
+:::
+
+::: success
+這是 success 成功框，放完成事項。
+:::
+
+::: warning 注意
+這是 warning 警告框，標題可以自訂。
+:::
+
+::: danger
+這是 danger 危險框，放不可逆操作提醒。
+:::
+
+::: spoiler 劇透慎入
+這是 spoiler，點擊才展開，適合放劇透或答案。
+:::
