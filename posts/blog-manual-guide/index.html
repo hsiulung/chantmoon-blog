@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-Hant"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blog 手動操作指引｜琉的大圖書館</title><meta name="description" content="chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2329483f'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23b69a5c'/></svg>"><meta property="og:type" content="article"><meta property="og:site_name" content="琉的大圖書館"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="Blog 手動操作指引｜琉的大圖書館"><meta property="og:description" content="chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。"><meta property="og:url" content="https://blog.chantmoon.loc.cc/posts/blog-manual-guide/"><meta property="og:image" content="https://blog.chantmoon.loc.cc/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blog 手動操作指引｜琉的大圖書館"><meta name="twitter:description" content="chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。"><meta name="twitter:image" content="https://blog.chantmoon.loc.cc/og.png"><link rel="alternate" type="application/rss+xml" title="琉的大圖書館" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/index.C9MLdXir.css"></head> <body> <header class="site"><div class="bar"> <a class="brand" href="/"> <span class="moon">☾</span> <span><span class="name">琉的大圖書館</span><span class="sub">CHANTMOON NOTES</span></span> </a> <nav class="main"> <a href="/">文章</a><a href="/tags/">標籤</a> <a href="https://chantmoon.loc.cc/">森千琉的書房</a><a href="/rss.xml">RSS</a> </nav> </div></header>  <main> <article class="body"> <div class="meta">2026/12/18</div> <h1>Blog 手動操作指引</h1> <div class="tags"><a class="tag" href="/tags/blog/"># blog</a><a class="tag" href="/tags/工具/"># 工具</a></div> <p>相關連結：<a href="https://github.com/hsiulung/chantmoon-blog">chantmoon-blog repo</a>、<a href="https://docs.astro.build">Astro 文件</a>、<a href="https://docs.github.com/pages">GitHub Pages 文件</a>。另附<a href="/files/blog-guide.txt">文字檔版指引</a>，可直接下載保存。</p>
+<h2 id="1-手動新增部署-workflow讓-push-自動部署">1. 手動新增部署 workflow（讓 push 自動部署）</h2>
+<ol>
+<li>開 <a href="https://github.com/hsiulung/chantmoon-blog">repo</a> → Add file → Create new file</li>
+<li>檔名輸入 <code>.github/workflows/deploy.yml</code></li>
+<li>貼上以下內容，Commit changes：</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Deploy to GitHub Pages</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  push</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    branches</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">main</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">  workflow_dispatch</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">permissions</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  contents</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">read</span></span>
+<span class="line"><span style="color:#85E89D">  pages</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">write</span></span>
+<span class="line"><span style="color:#85E89D">  id-token</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">write</span></span>
+<span class="line"><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  build</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@v4</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">withastro/action@v3</span></span>
+<span class="line"><span style="color:#85E89D">  deploy</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    needs</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">build</span></span>
+<span class="line"><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"><span style="color:#85E89D">    environment</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">github-pages</span></span>
+<span class="line"><span style="color:#85E89D">      url</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">${{ steps.deployment.outputs.page_url }}</span></span>
+<span class="line"><span style="color:#85E89D">    steps</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">Deploy to GitHub Pages</span></span>
+<span class="line"><span style="color:#85E89D">        id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">deployment</span></span>
+<span class="line"><span style="color:#85E89D">        uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/deploy-pages@v4</span></span></code></pre>
+<ol start="4">
+<li>repo Settings → Pages → Source 選 GitHub Actions。之後 push main 就自動部署。（workflow 加好之前，Muse 用 gh-pages 分支手動部署，效果一樣。）</li>
+</ol>
+<h2 id="2-手動發文">2. 手動發文</h2>
+<p>文章放 <code>src/content/blog/</code>，一個 .md 一篇。</p>
+<ul>
+<li>GitHub 網頁：進該目錄 → Add file → Create new file → 檔名如 <code>my-post.md</code> → 貼內容 → Commit</li>
+<li>本機：編輯好檔案後 <code>git add . &#x26;&#x26; git commit -m "新增文章" &#x26;&#x26; git push</code></li>
+</ul>
+<p>Frontmatter 範例：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"文章標題"</span></span>
+<span class="line"><span style="color:#85E89D">description</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"一句簡介"</span></span>
+<span class="line"><span style="color:#85E89D">pubDate</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2026-12-18</span></span>
+<span class="line"><span style="color:#85E89D">tags</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"技術"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"工具"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">內文寫這裡，markdown 格式。</span></span></code></pre>
+<h2 id="3-本機開發">3. 本機開發</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/hsiulung/chantmoon-blog.git</span></span>
+<span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> chantmoon-blog</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> dev</span><span style="color:#6A737D">     # 本機預覽 http://localhost:4321</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> build</span><span style="color:#6A737D">   # 建置檢查</span></span></code></pre>
+<h2 id="4-綁自訂域名">4. 綁自訂域名</h2>
+<ol>
+<li>Yunamo DNS 加 CNAME：主機 <code>blog</code> → <code>hsiulung.github.io</code></li>
+<li>repo Settings → Pages → Custom domain 填 <code>blog.chantmoon.loc.cc</code> → Save</li>
+<li>DNS 生效後勾 Enforce HTTPS</li>
+</ol>
+<p>更完整的說明見 <a href="https://docs.astro.build/en/guides/deploy/github/">Astro 部署文件</a>。</p> </article> </main> <footer class="site"> <div class="fname">琉 的 大 圖 書 館</div>
+chantmoon 創作筆記 · <a href="https://chantmoon.loc.cc/">森千琉的書房</a> · <a href="/rss.xml">RSS 訂閱</a> </footer> </body></html>
