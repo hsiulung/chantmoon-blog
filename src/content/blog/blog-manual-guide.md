@@ -8,6 +8,15 @@ category: 技術/工具
 
 相關連結：[chantmoon-blog repo](https://github.com/hsiulung/chantmoon-blog)、[Astro 文件](https://docs.astro.build)、[GitHub Pages 文件](https://docs.github.com/pages)。另附[文字檔版指引](/files/blog-guide.txt)，可直接下載保存。
 
+## 目錄
+
+- [1. 手動新增部署 workflow](#1-手動新增部署-workflow讓-push-自動部署)
+- [2. 手動發文](#2-手動發文)
+- [3. 本機開發](#3-本機開發)
+- [4. 綁自訂域名](#4-綁自訂域名)
+- [5. 置頂與提示框](#5-置頂與提示框hackmd-式容器)
+- [6. TG 發文](#6-tg-發文)
+
 ## 1. 手動新增部署 workflow（讓 push 自動部署）
 
 1. 開 [repo](https://github.com/hsiulung/chantmoon-blog) → Add file → Create new file
@@ -125,3 +134,28 @@ pinned: true
 ::: spoiler 劇透慎入
 這是 spoiler，點擊才展開，適合放劇透或答案。
 :::
+
+## 6. TG 發文
+
+在 Telegram 的 blog 發文討論串貼文，管線自動把內容 commit 進 repo，push 後約 1 分鐘自動部署上線（管線 2026-12-19 接通驗證）。
+
+規則：
+
+- **同標題＝更新舊文**（覆寫同檔、網址不變），不同標題＝新文章。
+- `pubDate`／`updatedDate` 免打，自動帶入發文／更新當下日期。
+- 分類寫 `category: 大分類/子分類`；小說另填 `series`（系列名）、`episode`（話數）、`volume`（卷名），非小說留空。
+- `heroImage` 圖放 `public/images/` 填路徑，沒設留空。
+- R18 文章加 `r18: true`，列表顯示徽章、進文先確認滿 18。
+
+範例（貼在討論串即可）：
+
+```markdown
+---
+title: 文章標題
+description: 一句簡介
+tags: [技術, 工具]
+category: 技術/工具
+---
+
+內文寫這裡。
+```
