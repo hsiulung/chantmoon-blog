@@ -61,8 +61,9 @@ const icons: Record<string, string> = {
     <h3 class="side-title">最新文章</h3>
     <ul class="recent">
       {recent.map(p => (
-        <li><a href={`/posts/${p.id}/`}>{p.data.title}</a>
-        <span class="recent-date">{p.data.pubDate.toLocaleDateString('zh-TW')}</span></li>
+        <li><a href={`/posts/${p.id}/`} title={p.data.title}>
+        <span class="recent-title">{p.data.title}</span>
+        <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
   </section>

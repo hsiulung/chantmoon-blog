@@ -44,7 +44,7 @@ const ogImage = `${site}/og.png`;
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
 <style is:global>
 
 :root{
@@ -57,7 +57,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:
   radial-gradient(900px 420px at 50% -120px, rgba(182,154,92,.16), transparent 70%),
   var(--bg);
-  color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.85;font-size:16.5px}
+  color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.85;font-size:16.5px}
+button,input,select,textarea{font-family:inherit}
 a{color:var(--teal);text-underline-offset:3px}
 ::selection{background:var(--gold-soft)}
 
@@ -113,10 +114,17 @@ main{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 3.5rem}
 .sub-list li{display:flex;align-items:center;gap:.4rem}
 .sub-list a{color:var(--ink-soft);text-decoration:none;font-size:.95rem}
 .count{margin-left:auto;background:rgba(182,154,92,.14);color:#8a7140;border-radius:999px;padding:0 .55rem;font-size:.78rem;font-weight:700}
-.recent li{margin:.5rem 0;line-height:1.5;font-size:.92rem}
-.recent a{color:var(--ink);text-decoration:none;font-weight:500}
-.recent a:hover{color:var(--teal)}
-.recent-date{display:block;color:var(--muted);font-size:.75rem}
+.recent li{margin:.15rem 0;font-size:.92rem}
+.recent a{position:relative;display:flex;align-items:baseline;gap:.6rem;color:var(--ink);
+  text-decoration:none;font-weight:500;padding:.32rem .15rem;
+  transition:transform .45s ease,color .45s ease}
+.recent a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.recent a:hover,.recent a:focus-visible{color:var(--teal);transform:translateY(-2px)}
+.recent a:hover::after,.recent a:focus-visible::after{transform:scaleX(1)}
+.recent-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.recent-date{flex:none;margin-left:auto;color:var(--gold);font-size:.75rem;letter-spacing:.04em}
 .breadcrumb{color:var(--muted);font-size:.9rem;margin:0 0 .9rem}
 .breadcrumb a{color:var(--teal);text-decoration:none}
 .breadcrumb a:hover{text-decoration:underline}
