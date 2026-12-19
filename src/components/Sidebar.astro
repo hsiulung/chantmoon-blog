@@ -1,6 +1,6 @@
 ---
 import { getPosts, categoryTree, catUrl } from '../lib/blog';
-import { authorLinks, adminLinks } from '../config';
+import { authorLinks } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tags = [...new Set(posts.flatMap(p => p.data.tags))];
@@ -20,12 +20,6 @@ const icons: Record<string, string> = {
     <p class="author-bio">小說作者，維護森千琉的書房與系列 WIKI</p>
     <div class="author-icons">
       {authorLinks.map(l => (
-        <a href={l.href} data-label={l.label} aria-label={l.label} title={l.label}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[l.icon] || icons.home} />
-        </a>))}
-    </div>
-    <div class="author-icons admin-icons" aria-label="管理入口">
-      {adminLinks.map(l => (
         <a href={l.href} data-label={l.label} aria-label={l.label} title={l.label}>
           <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[l.icon] || icons.home} />
         </a>))}

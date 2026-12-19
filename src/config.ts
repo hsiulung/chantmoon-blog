@@ -24,11 +24,13 @@ export const worksMenu = [
   { label: '遊戲作品', href: '', disabled: true },
   { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false },
 ];
-export const nav = [{ label: 'RSS', href: '/rss.xml' }];
-// 作者卡下方管理入口（圖示 logo）
-export const adminLinks = [
-  { label: 'GitHub 管理', href: 'https://github.com/hsiulung/chantmoon-blog', icon: 'github' },
-  { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui', icon: 'waline' },
+export const nav = [
+  { label: '小說創作', href: 'https://chantmoon.loc.cc/' }, // 直接留在導覽列
+  { label: 'RSS', href: '/rss.xml' },
+];
+// footer 管理入口（Waline 後台放 footer；GitHub 圖示只留作者卡一處）
+export const footerAdminLinks = [
+  { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
 ];
 
 // 作者卡 icon 連結（hover 顯示文字）

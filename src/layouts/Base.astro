@@ -1,7 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import FilterBar from '../components/FilterBar.astro';
-import { nav, worksMenu, article as articleCfg } from '../config';
+import { nav, worksMenu, footerAdminLinks, article as articleCfg } from '../config';
 const { title, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
@@ -68,8 +68,8 @@ header.site{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
 header.site .bar{max-width:1060px;margin:0 auto;padding:.85rem 1.25rem;
   display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
-.brand .moon{width:34px;height:34px;border-radius:9px;background:var(--gold-soft);border:1.5px solid var(--gold);
-  display:grid;place-items:center;color:#8a7140;font-size:1.05rem;flex:none}
+.brand .moon{width:34px;height:34px;border-radius:9px;background:#d6bd8d;border:1.5px solid #b69a5c;
+  display:grid;place-items:center;color:#5c4718;font-size:1.05rem;flex:none}
 .brand .name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.28rem;letter-spacing:.14em}
 .brand .sub{display:block;font-size:.68rem;letter-spacing:.32em;color:var(--muted);font-weight:500}
 nav.main{display:flex;gap:.35rem;flex-wrap:wrap}
@@ -240,19 +240,18 @@ footer.site a{color:var(--muted)}
 html[data-theme="dark"]{
   --bg:#141f1b;--panel:#1b2923;--ink:#e8eee4;--ink-soft:#c4d2c2;
     --muted:#9db3a4;--border:#2c4038;--gold-soft:#4a3f28;--shadow:0 10px 30px rgba(0,0,0,.35)}
-  .tag{color:#d8c08a}
-  .author-links a,.count{color:#d8c08a}
-  .post:hover{box-shadow:0 18px 40px rgba(0,0,0,.5)}
-  .post:hover .read-more{color:#e8d29a}
-  .post:hover h2 a,.post h2 a:focus-visible{color:#ffffff;text-decoration-color:#d8c08a}
-  .pn-label{color:#d8c08a}
-  .pn-card:hover,.related-card:hover{box-shadow:0 18px 40px rgba(0,0,0,.5)}
-  .pn-card:hover .pn-title,.related-card:hover .related-title{color:#ffffff;text-decoration-color:#d8c08a}
-  .callout-info .callout-title{color:#8fc3e2}.callout-success .callout-title{color:#8fd3ab}
-  .callout-warning .callout-title{color:#ecca7a}.callout-danger .callout-title{color:#f0a3a1}
-  .callout-spoiler summary{color:#d8c08a}
-  .brand .moon{background:#0f1714;color:var(--gold)}
-}
+html[data-theme="dark"] .tag{color:#d8c08a}
+html[data-theme="dark"] .author-links a,html[data-theme="dark"] .count{color:#d8c08a}
+html[data-theme="dark"] .post:hover{box-shadow:0 18px 40px rgba(0,0,0,.5)}
+html[data-theme="dark"] .post:hover .read-more{color:#e8d29a}
+html[data-theme="dark"] .post:hover h2 a,html[data-theme="dark"] .post h2 a:focus-visible{color:#ffffff;text-decoration-color:#d8c08a}
+html[data-theme="dark"] .pn-label{color:#d8c08a}
+html[data-theme="dark"] .pn-card:hover,html[data-theme="dark"] .related-card:hover{box-shadow:0 18px 40px rgba(0,0,0,.5)}
+html[data-theme="dark"] .pn-card:hover .pn-title,html[data-theme="dark"] .related-card:hover .related-title{color:#ffffff;text-decoration-color:#d8c08a}
+html[data-theme="dark"] .callout-info .callout-title{color:#8fc3e2}html[data-theme="dark"] .callout-success .callout-title{color:#8fd3ab}
+html[data-theme="dark"] .callout-warning .callout-title{color:#ecca7a}html[data-theme="dark"] .callout-danger .callout-title{color:#f0a3a1}
+html[data-theme="dark"] .callout-spoiler summary{color:#d8c08a}
+html[data-theme="dark"] .brand .moon{background:#0f1714;color:var(--gold)}
 
 /* ---- 批次新增 ---- */
 body{font-size:calc(16.5px * var(--font-scale,1))}
@@ -365,6 +364,7 @@ details.callout-spoiler summary .chev{display:inline-grid;vertical-align:-5px;ma
 .works-item:hover{background:rgba(182,154,92,.14)}
 .works-item.disabled{color:var(--muted);opacity:.55;cursor:not-allowed}
 .ctl-btn.active{background:var(--gold);color:#fff}
+.font-aa{display:inline-flex;gap:.3rem;align-items:center}.font-aa .font-small{font-size:.68rem}.font-aa .font-large{font-size:1.05rem}
 .filter-wrap{max-width:1060px;margin:0 auto;padding:0 1rem}
 .filter-panel{padding:.9rem 0 1.1rem}
 .filter-panel .filter-bar{margin:0 0 .7rem}
@@ -381,6 +381,11 @@ html[data-theme="dark"] .tag-chip.on{color:#141f1b}
 @media (min-width:901px){
   .toc{float:right;width:230px;margin:.2rem 0 1rem 1.4rem;position:sticky;top:150px}
 }
+/* 淺色 hover 對比保證（深色規則不得外漏） */
+html[data-theme="light"] .post:hover h2 a,html[data-theme="light"] .post h2 a:focus-visible{color:#12332a}
+html[data-theme="light"] .post:hover .read-more{color:#5c4718}
+html[data-theme="light"] .pn-card:hover .pn-title,html[data-theme="light"] .related-card:hover .related-title{color:#12332a}
+html[data-theme="light"] .brand .moon{background:#d6bd8d;color:#5c4718}
 </style>
 </head>
 <body>
@@ -403,7 +408,7 @@ html[data-theme="dark"] .tag-chip.on{color:#141f1b}
   </nav>
   <div class="nav-controls">
     <button class="ctl-btn" id="theme-btn" type="button" title="深淺色：自動" aria-label="切換深淺色">◐</button>
-    <button class="ctl-btn" id="font-btn" type="button" title="文字大小" aria-label="調整文字大小">A</button>
+    <span class="font-aa" role="group" aria-label="文字大小"><button class="ctl-btn font-small" id="font-dec" type="button" title="縮小文字" aria-label="縮小文字">A</button><button class="ctl-btn font-large" id="font-inc" type="button" title="放大文字" aria-label="放大文字">A</button></span>
     <button class="ctl-btn" id="search-btn" type="button" title="搜尋與篩選" aria-label="搜尋與篩選"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
   </div>
 </div><div class="filter-wrap"><FilterBar /></div></header>
@@ -411,7 +416,7 @@ html[data-theme="dark"] .tag-chip.on{color:#141f1b}
 <main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
 <footer class="site">
   <div class="fname">琉 的 大 圖 書 館</div>
-  chantmoon 創作筆記 · <a href="https://chantmoon.loc.cc/">森千琉的書房</a> · <a href="/rss.xml">RSS 訂閱</a>
+  chantmoon 創作筆記 · <a href="https://chantmoon.loc.cc/">森千琉的書房</a> · <a href="/rss.xml">RSS 訂閱</a>{footerAdminLinks.map(l => <span> · <a href={l.href}>{l.label}</a></span>)}
 </footer>
 <button id="to-top" type="button" aria-label="跳到最上面" title="跳到最上面">↑</button>
 <div id="lightbox" role="dialog" aria-label="圖片燈箱">
@@ -433,12 +438,11 @@ html[data-theme="dark"] .tag-chip.on{color:#141f1b}
   applyTheme(root.dataset.themeMode||'auto');
   tb.onclick=function(){var cur=root.dataset.themeMode||'auto';var next=modes[(modes.indexOf(cur)+1)%3];
     localStorage.setItem('theme',next);applyTheme(next);};
-  // 字級四段 100/112/125/137%
-  var scales=[1,1.12,1.25,1.37];
-  document.getElementById('font-btn').onclick=function(){
-    var cur=parseFloat(localStorage.getItem('fontScale')||'1');
-    var i=scales.findIndex(function(s){return Math.abs(s-cur)<.01});var next=scales[(i+1)%4];
-    localStorage.setItem('fontScale',next);root.style.setProperty('--font-scale',next);};
+  // 字體大小 AA：小 A 縮小、大 A 放大（90%–140%，每步約 6%）
+  function setFontScale(v){v=Math.min(1.4,Math.max(.9,Math.round(v*100)/100));
+    localStorage.setItem('fontScale',v);root.style.setProperty('--font-scale',v);}
+  document.getElementById('font-dec').onclick=function(){setFontScale(parseFloat(localStorage.getItem('fontScale')||'1')-.06);};
+  document.getElementById('font-inc').onclick=function(){setFontScale(parseFloat(localStorage.getItem('fontScale')||'1')+.06);};
   document.addEventListener('click',function(e){
     if(e.target.classList&&e.target.classList.contains('spoiler'))e.target.classList.toggle('revealed');
     var cb=e.target.closest&&e.target.closest('[data-copy]');
