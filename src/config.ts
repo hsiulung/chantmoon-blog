@@ -19,14 +19,15 @@ export const list = {
 };
 
 // ---- 導覽列：作品展開選單＋RSS（找文章走右上角放大鏡篩選面板）----
+// icon：book 書 / game 遊戲 / tool 工具 / rss 訂閱（頁首小圖＋簡短文字，比照主站）
 export const worksMenu = [
-  { label: '小說創作', href: 'https://chantmoon.loc.cc/', disabled: false },
-  { label: '遊戲作品', href: '', disabled: true },
-  { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false },
+  { label: '小說創作', href: 'https://chantmoon.loc.cc/', disabled: false, icon: 'book' },
+  { label: '遊戲作品', href: '', disabled: true, icon: 'game' },
+  { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false, icon: 'tool' },
 ];
 export const nav = [
-  { label: '小說創作', href: 'https://chantmoon.loc.cc/' }, // 直接留在導覽列
-  { label: 'RSS', href: '/rss.xml' },
+  { label: '小說創作', href: 'https://chantmoon.loc.cc/', icon: 'book' }, // 直接留在導覽列
+  { label: 'RSS', href: '/rss.xml', icon: 'rss' },
 ];
 // footer 管理入口（GitHub repo＋Waline 後台全放 footer，作者卡不放管理）
 export const footerAdminLinks = [

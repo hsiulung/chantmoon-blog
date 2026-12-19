@@ -7,6 +7,14 @@ const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
 const ogTitle = title === '文章' ? '琉的大圖書館｜chantmoon 創作筆記' : `${title}｜琉的大圖書館`;
 const ogImage = `${site}/og.png`;
+// 頁首選單小圖（線條圖示，比照主站：小圖＋簡短文字）
+const navIcons: Record<string, string> = {
+  layers: '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+  book: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  game: '<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/>',
+  tool: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
+  rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>',
+};
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -39,6 +47,7 @@ const ogImage = `${site}/og.png`;
   document.documentElement.dataset.themeMode=t;
   var f=parseFloat(localStorage.getItem('fontScale')||'1');
   document.documentElement.style.setProperty('--font-scale',f);
+  document.documentElement.dataset.toc=localStorage.getItem('tocCollapsed')==='1'?'collapsed':'open';
   if(localStorage.getItem('spoilers')==='on')document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('spoilers-on')});
 }catch(e){}})();
 </script>
@@ -459,6 +468,53 @@ footer.site{padding:1.15rem 1rem 1.5rem;font-size:.84rem}
 footer.site .foot-line{display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap}
 footer.site a{text-decoration:none}
 footer.site a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+
+/* ---- 累積改版：TOC 可關閉／社群圖示深色對比／頁首小圖選單 ---- */
+/* 頁首小圖＋簡短文字 */
+nav.main a,.works-btn{display:inline-flex;align-items:center;gap:.42rem}
+.nav-icon{width:15px;height:15px;flex:none;color:var(--gold-text)}
+.nav-chev{transition:transform .3s ease}
+.works-menu:hover .nav-chev,.works-menu.open .nav-chev{transform:rotate(180deg)}
+.works-item{display:flex;align-items:center;gap:.55rem}
+/* 下拉：hover 產生、移開緩慢消失（transition＋delay）；點擊 .open 供手機 */
+.works-drop{display:flex;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-5px);
+  transition:opacity .45s ease .4s,transform .45s ease .4s,visibility 0s linear .85s}
+.works-drop::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px}
+@media (hover:hover){
+  .works-menu:hover .works-drop,.works-menu:focus-within .works-drop{
+    opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s;transition-duration:.2s}
+}
+.works-menu.open .works-drop{
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s;transition-duration:.2s}
+/* 作者卡社群圖示：深色提亮對比（Threads/GitHub/RSS/信箱） */
+.author-icons a{color:var(--gold-text)}
+html[data-theme="dark"] .author-icons a{color:#f0d9a0;border-color:#c9a961;background:rgba(201,169,97,.14)}
+html[data-theme="dark"] .author-icons a:hover{background:#c9a961;color:#141f1b}
+html[data-theme="dark"] .author-icons a::after{background:#e8eee4;color:#141f1b}
+html[data-theme="dark"] .chev{color:#e3c98f}
+/* TOC 收合/展開小鈕＋收合後內文變寬 */
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .55rem}
+.toc-head .toc-title{margin:0}
+.toc-toggle{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--gold);
+  background:var(--panel);color:var(--gold-text);border-radius:999px;padding:.12rem .65rem;
+  font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.18s;flex:none}
+.toc-toggle:hover{background:var(--gold);color:#fff}
+.toc-toggle svg{transition:transform .3s ease}
+html[data-toc="collapsed"] .toc ul{display:none}
+html[data-toc="collapsed"] .toc .toc-title{display:none}
+html[data-toc="collapsed"] .toc-toggle svg{transform:rotate(180deg)}
+article.body{transition:padding .35s ease}
+@media (min-width:901px){
+  html[data-toc="collapsed"] article.body:has(.toc){padding-right:clamp(1.3rem,5vw,3rem)}
+  html[data-toc="collapsed"] .toc{width:auto;margin:.15rem 0 .6rem 1.2rem;border-left:none;padding-left:0}
+  html[data-toc="collapsed"] .toc::before{display:none}
+}
+@media (max-width:900px){
+  html[data-toc="collapsed"] .toc{border-left:none;padding-left:0;margin:.6rem 0}
+  html[data-toc="collapsed"] .toc::before{display:none}
+  html[data-toc="collapsed"] .toc-head{justify-content:flex-end;margin:0}
+}
 </style>
 </head>
 <body>
@@ -470,14 +526,14 @@ footer.site a:hover{color:var(--ink);text-decoration:underline;text-decoration-c
   </a>
   <nav class="main">
     <span class="works-menu">
-      <button class="works-btn" type="button" aria-haspopup="true">作品 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <button class="works-btn" id="works-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcons.layers} />作品 <svg class="nav-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
       <span class="works-drop">
         {worksMenu.map(w => w.disabled
-          ? <span class="works-item disabled" aria-disabled="true">{w.label}</span>
-          : <a class="works-item" href={w.href}>{w.label}</a>)}
+          ? <span class="works-item disabled" aria-disabled="true"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcons[w.icon]} />{w.label}</span>
+          : <a class="works-item" href={w.href}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcons[w.icon]} />{w.label}</a>)}
       </span>
     </span>
-    {nav.map(n => <a href={n.href}>{n.label}</a>)}
+    {nav.map(n => <a href={n.href}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={navIcons[n.icon]} />{n.label}</a>)}
   </nav>
   <div class="nav-controls">
     <button class="ctl-btn" id="theme-btn" type="button" title="深淺色：自動" aria-label="切換深淺色">◐</button>
@@ -559,6 +615,18 @@ footer.site a:hover{color:var(--ink);text-decoration:underline;text-decoration-c
       var r=a.getBoundingClientRect();pop.style.left=Math.min(r.left,innerWidth-340)+'px';
       pop.style.top=(r.bottom+8)+'px';pop.style.display='block';});
     a.addEventListener('mouseleave',function(){pop.style.display='none'});});
+  // 作品下拉：桌面 hover（CSS transition 延遲淡出）；手機/觸控點擊開關
+  var worksMenuEl=document.querySelector('.works-menu'),worksBtn=document.getElementById('works-btn');
+  if(worksMenuEl&&worksBtn){
+    var setWorks=function(open){worksMenuEl.classList.toggle('open',open);
+      worksBtn.setAttribute('aria-expanded',open?'true':'false');};
+    worksBtn.addEventListener('click',function(e){
+      if(matchMedia('(hover: none)').matches||innerWidth<=760){
+        e.stopPropagation();setWorks(!worksMenuEl.classList.contains('open'));}});
+    document.addEventListener('click',function(e){
+      if(!worksMenuEl.contains(e.target))setWorks(false);});
+    addEventListener('keydown',function(e){if(e.key==='Escape')setWorks(false);});
+  }
   // mermaid（只在含圖文章載入）
   if(document.querySelector('.mermaid')){
     var s=document.createElement('script');s.type='module';

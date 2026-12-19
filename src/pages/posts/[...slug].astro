@@ -59,12 +59,35 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (
   <nav class="toc" aria-label="目錄">
-    <p class="toc-title">目錄</p>
+    <div class="toc-head">
+      <p class="toc-title">目錄</p>
+      <button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="true" aria-label="收合目錄" title="收合目錄">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="toc-toggle-text">收合</span>
+      </button>
+    </div>
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
   </nav>)}
 <Content />
 <script is:inline>
 (function(){
+  // TOC 收合/展開：狀態存 localStorage，收合後內文變寬（CSS 依 html[data-toc]）
+  var toggle=document.getElementById('toc-toggle');
+  if(toggle){
+    var syncToc=function(){
+      var collapsed=document.documentElement.dataset.toc==='collapsed';
+      toggle.setAttribute('aria-expanded',collapsed?'false':'true');
+      toggle.setAttribute('aria-label',collapsed?'展開目錄':'收合目錄');
+      toggle.title=collapsed?'展開目錄':'收合目錄';
+      toggle.querySelector('.toc-toggle-text').textContent=collapsed?'目錄':'收合';
+    };
+    syncToc();
+    toggle.onclick=function(){
+      var collapsed=document.documentElement.dataset.toc!=='collapsed';
+      document.documentElement.dataset.toc=collapsed?'collapsed':'open';
+      try{localStorage.setItem('tocCollapsed',collapsed?'1':'0')}catch(e){}
+      syncToc();
+    };
+  }
   var links=[...document.querySelectorAll('.toc a')]; if(!links.length) return;
   var map={}; links.forEach(function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
   var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))}).filter(Boolean);
