@@ -20,7 +20,7 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
     {[...months.entries()].sort((a, b) => b[0] - a[0]).map(([m, ps]) => (
       <div class="archive-month">
         <h3>{m} 月（{ps.length} 篇）</h3>
-        <ul>{ps.map(p => <li><span class="id-badge">{p.data.articleId}</span> <a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmt(p.data.pubDate)}</span></li>)}</ul>
+        <ul>{ps.map(p => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmt(p.data.pubDate)}</span></li>)}</ul>
       </div>))}
   </details>))}
 </Base>

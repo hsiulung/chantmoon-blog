@@ -18,16 +18,17 @@ export const list = {
   randomPost: true, // 隨機一篇按鈕
 };
 
-// ---- 導覽列入口（預留 NAVI / games，之後改網址即可）----
-export const nav = [
-  { label: '文章', href: '/' },
-  { label: '分類', href: '/categories/' },
-  { label: '歸檔', href: '/archive/' },
-  { label: '標籤', href: '/tags/' },
-  { label: 'NAVI', href: 'https://chantmoon.loc.cc/' },
-  { label: 'games', href: 'https://game.chantmoon.loc.cc/' },
-  { label: '森千琉的書房', href: 'https://chantmoon.loc.cc/' },
-  { label: 'RSS', href: '/rss.xml' },
+// ---- 導覽列：作品展開選單＋RSS（找文章走右上角放大鏡篩選面板）----
+export const worksMenu = [
+  { label: '小說創作', href: 'https://chantmoon.loc.cc/', disabled: false },
+  { label: '遊戲作品', href: '', disabled: true },
+  { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false },
+];
+export const nav = [{ label: 'RSS', href: '/rss.xml' }];
+// 作者卡下方管理入口（圖示 logo）
+export const adminLinks = [
+  { label: 'GitHub 管理', href: 'https://github.com/hsiulung/chantmoon-blog', icon: 'github' },
+  { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui', icon: 'waline' },
 ];
 
 // 作者卡 icon 連結（hover 顯示文字）
@@ -36,11 +37,10 @@ export const authorLinks = [
   { label: 'HackMD', href: 'https://hackmd.io/@chant-moon', icon: 'note' },
   { label: 'GitHub', href: 'https://github.com/hsiulung', icon: 'github' },
   { label: 'Threads', href: 'https://www.threads.com/@chant_moon', icon: 'threads' },
-  { label: 'tools', href: 'https://tools.chantmoon.loc.cc/', icon: 'tool' },
 ];
 
 // ---- Hero 排版：full / compact / split（左標題右搜尋）----
-export const heroStyle: 'full' | 'compact' | 'split' = 'split';
+export const heroStyle: 'none' | 'full' | 'compact' | 'split' = 'none'; // none=不顯示 Hero 標題區
 
 // ---- 分類：順序與各分類排序（sort: desc 新到舊 / asc 舊到新）----
 export const categories = {

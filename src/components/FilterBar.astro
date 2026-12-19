@@ -1,47 +1,54 @@
 ---
 import { getPosts, catParts } from '../lib/blog';
-import { list } from '../config';
 const posts = await getPosts();
 const cats = [...new Set(posts.map(p => catParts(p.data.category)[0]))];
 const tags = [...new Set(posts.flatMap(p => p.data.tags))];
 const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a, b) => b - a);
-const urls = posts.map(p => `/posts/${p.id}/`);
 ---
-<div class="filter-bar">
-  <input id="f-q" type="search" placeholder="搜尋標題、簡介、編號…" aria-label="關鍵字搜尋" />
-  <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
-  <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tags.map(t => <option value={t}># {t}</option>)}</select>
-  <select id="f-year" aria-label="年份"><option value="">全部年份</option>{years.map(y => <option value={y}>{y}</option>)}</select>
-  {list.randomPost && <button class="random-pill" id="random-btn" type="button" data-urls={JSON.stringify(urls)}>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-    隨機一篇</button>}
+<div class="filter-panel" id="filter-panel" hidden>
+  <div class="filter-bar">
+    <input id="f-q" type="search" placeholder="搜尋標題、簡介…" aria-label="關鍵字搜尋" />
+    <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
+    <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tags.map(t => <option value={t}># {t}</option>)}</select>
+    <select id="f-year" aria-label="年份"><option value="">全部年份</option>{years.map(y => <option value={y}>{y}</option>)}</select>
+  </div>
+  <div class="tag-chips" aria-label="所有標籤">
+    {tags.map(t => <button class="tag-chip" type="button" data-tag={t}># {t}</button>)}
+  </div>
+  <div id="filter-results"></div>
 </div>
-<div id="filter-results"></div>
 <script is:inline>
 (function(){
+  var panel=document.getElementById('filter-panel');
+  var btn=document.getElementById('search-btn');
+  if(btn)btn.onclick=function(){
+    panel.hidden=!panel.hidden;
+    btn.classList.toggle('active',!panel.hidden);
+    if(!panel.hidden)document.getElementById('f-q').focus();
+  };
   var q=document.getElementById('f-q'),cat=document.getElementById('f-cat'),
       tag=document.getElementById('f-tag'),year=document.getElementById('f-year'),
       box=document.getElementById('filter-results'),index=null;
-  var heroQ=new URLSearchParams(location.search).get('q');
-  if(heroQ)q.value=heroQ;
+  var chips=[...document.querySelectorAll('.tag-chip')];
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function selectedTags(){return chips.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.dataset.tag})}
   function render(){
     if(!index)return;
-    var kw=q.value.trim().toLowerCase();
-    if(!kw&&!cat.value&&!tag.value&&!year.value){box.innerHTML='';return;}
+    var kw=q.value.trim().toLowerCase(),sel=selectedTags();
+    if(!kw&&!cat.value&&!tag.value&&!year.value&&!sel.length){box.innerHTML='';return;}
     var hits=index.filter(function(p){
-      return (!kw||(p.title+' '+p.description+' '+(p.articleId||'')).toLowerCase().includes(kw))
+      return (!kw||(p.title+' '+p.description).toLowerCase().includes(kw))
         &&(!cat.value||p.category.split('/')[0].trim()===cat.value)
         &&(!tag.value||p.tags.includes(tag.value))
+        &&sel.every(function(t){return p.tags.includes(t)})
         &&(!year.value||p.year===Number(year.value));});
     box.innerHTML='<p class="breadcrumb">篩選結果 '+hits.length+' 篇（搜全部，不受分頁限制）</p>'+
-      hits.map(function(p){return '<article class="post"><div class="meta"><span class="id-badge">'+esc(p.articleId||'')+'</span><span>'+esc(p.date)+'</span><span>·</span><span>'+esc(p.category)+'</span></div><h2><a href="'+p.url+'">'+esc(p.title)+'</a></h2><p>'+esc(p.description)+'</p></article>'}).join('');
+      hits.map(function(p){return '<article class="post"><div class="meta"><span>'+esc(p.date)+'</span><span>·</span><span>'+esc(p.category)+'</span></div><h2><a href="'+p.url+'">'+esc(p.title)+'</a></h2><p>'+esc(p.description)+'</p></article>'}).join('');
   }
-  [q,cat,tag,year].forEach(function(el){el.addEventListener('input',function(){
-    if(!index){fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){index=d;render()});}
-    else render();});});
-  if(heroQ)q.dispatchEvent(new Event('input'));
-  var rb=document.getElementById('random-btn');
-  if(rb)rb.onclick=function(){var u=JSON.parse(rb.dataset.urls);location.href=u[Math.floor(Math.random()*u.length)];};
+  function ensure(){if(!index){fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){index=d;render()});}else render();}
+  [q,cat,tag,year].forEach(function(el){el.addEventListener('input',ensure);});
+  chips.forEach(function(c){c.onclick=function(){c.classList.toggle('on');ensure();};});
+  var heroQ=new URLSearchParams(location.search).get('q');
+  if(heroQ){panel.hidden=false;q.value=heroQ;ensure();}
 })();
 </script>

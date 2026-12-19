@@ -66,7 +66,7 @@ export default function remarkEnhance() {
         const body = lines.map((l, i) =>
           `<span class="code-line">${showNums ? `<span class="line-no">${start + i}</span>` : ''}<span>${esc(l) || ' '}</span></span>`).join('');
         parent.children[index] = html(
-          `<div class="code-block"><button class="copy-btn" type="button" data-copy>複製</button><pre><code class="language-${esc(node.lang || 'text')}">${body}</code></pre></div>`);
+          `<div class="code-block"><button class="copy-btn" type="button" data-copy aria-label="複製程式碼" title="複製"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><pre><code class="language-${esc(node.lang || 'text')}">${body}</code></pre></div>`);
         return;
       }
       // 圖片語法指到影音/PDF → 內嵌播放器

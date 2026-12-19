@@ -4,6 +4,7 @@ import { articleId as idCfg, categories as catCfg, protection } from '../config'
 export const catParts = (c: string) => c.split('/').map(s => s.trim()).filter(Boolean);
 export const catUrl = (parts: string[]) => '/categories/' + parts.map(encodeURIComponent).join('/') + '/';
 export const fmt = (d: Date) => d.toLocaleDateString('zh-TW');
+export const fmtDateTime = (d: Date) => d.toLocaleString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 
 // 文章編號：frontmatter 有 articleId 用它，否則依前綴內發布順序自動配號（舊文自動補號）
 export function prefixFor(p: any): string {

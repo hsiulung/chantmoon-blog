@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, fmt, isNovel, wordCount, readingMinutes } from '../../lib/blog';
+import { assignIds, catParts, catUrl, fmt, fmtDateTime, isNovel, wordCount, readingMinutes } from '../../lib/blog';
 import { article as articleCfg, protection } from '../../config';
 export async function getStaticPaths() {
   const posts = assignIds(await getCollection('blog'));
@@ -12,7 +12,7 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const parts = catParts(post.data.category);
 const crumbs = parts.map((seg: string, i: number) => ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>`).join('');
-const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+const toc = headings.filter(h => (h.depth === 2 || h.depth === 3) && h.text.trim() !== '目錄');
 
 const all = assignIds(await getCollection('blog'))
   .filter(p => !p.data.unlisted)
@@ -51,20 +51,19 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 <article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}>
 <div class="meta">
   {post.data.r18 && <span class="r18-badge">R18</span>}
-  {post.data.articleId && <span class="id-badge">{post.data.articleId}</span>}
   <span>{fmt(post.data.pubDate)}</span>
-  {post.data.updatedDate && <span>· 更新 {fmt(post.data.updatedDate)}</span>}
+  {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
   {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}` : ''}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h1>{post.data.title}</h1>
-<div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
 {articleCfg.toc && toc.length > 1 && (
   <nav class="toc" aria-label="目錄">
     <p class="toc-title">目錄</p>
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
   </nav>)}
 <Content />
+{post.data.tags.length > 0 && <div class="tags article-tags">{post.data.tags.map((t: string) => <a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>}
 {post.data.updateLog.length > 0 && (
   <div class="update-log"><strong>更新紀錄</strong>
     <ul>{post.data.updateLog.map((u: string) => <li>{u}</li>)}</ul></div>)}
@@ -86,6 +85,15 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
       </a>) : <span class="pn-empty" />}
   </nav>)}
 
+{!post.data.unlisted && all.length > 1 && (
+  <div class="random-end"><button class="random-pill" id="random-end-btn" type="button"
+    data-urls={JSON.stringify(all.filter(p => p.id !== post.id).map(p => `/posts/${p.id}/`))}>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+    隨機下一篇</button></div>
+<script is:inline>
+document.getElementById('random-end-btn').onclick=function(){
+  var u=JSON.parse(this.dataset.urls);location.href=u[Math.floor(Math.random()*u.length)];};
+</script>)}
 {related.length > 0 && (
   <section class="related" aria-label="相關文章">
     <h2 class="section-title">相關文章</h2>
