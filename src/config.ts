@@ -28,17 +28,17 @@ export const nav = [
   { label: '小說創作', href: 'https://chantmoon.loc.cc/' }, // 直接留在導覽列
   { label: 'RSS', href: '/rss.xml' },
 ];
-// footer 管理入口（Waline 後台放 footer；GitHub 圖示只留作者卡一處）
+// footer 管理入口（GitHub repo＋Waline 後台全放 footer，作者卡不放管理）
 export const footerAdminLinks = [
+  { label: 'GitHub 管理', href: 'https://github.com/hsiulung/chantmoon-blog' },
   { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
 ];
 
 // 作者卡 icon 連結（hover 顯示文字）
 export const authorLinks = [
-  { label: '主站', href: 'https://chantmoon.loc.cc/', icon: 'home' },
-  { label: 'HackMD', href: 'https://hackmd.io/@chant-moon', icon: 'note' },
   { label: 'GitHub', href: 'https://github.com/hsiulung', icon: 'github' },
-  { label: 'Threads', href: 'https://www.threads.com/@chant_moon', icon: 'threads' },
+  { label: 'RSS', href: '/rss.xml', icon: 'rss' },
+  { label: '信箱', href: 'mailto:chantmoon@gmail.com', icon: 'mail' },
 ];
 
 // ---- Hero 排版：full / compact / split（左標題右搜尋）----
