@@ -81,6 +81,6 @@ export const protection = {
   paymentLink: '',
 };
 
-// ---- 留言（Waline 自架，待 Vercel 部署後填 serverURL 並開啟）----
-export const waline = { enabled: false, serverURL: '' };
+// ---- 留言（Waline 自架 Vercel＋Neon，免登入）----
+export const waline = { enabled: true, serverURL: 'https://chantmoon-blog-waline.vercel.app' };
 export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', theme: 'auto' };

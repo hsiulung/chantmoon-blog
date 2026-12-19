@@ -1,0 +1,57 @@
+---
+import { waline } from '../config';
+import '@waline/client/style';
+// Waline 自架留言（免登入）。開關與 serverURL 在 src/config.ts。
+const { slug } = Astro.props;
+const active = waline.enabled && waline.serverURL;
+---
+<section class="comments" aria-label="留言">
+  <h2 class="section-title">留言</h2>
+  {active ? (
+    <div id="waline" data-server-url={waline.serverURL} data-path={`/posts/${slug}/`}></div>
+  ) : (
+    <p class="comments-pending">留言功能準備中</p>
+  )}
+</section>
+{active && (
+<script>
+  import { init } from '@waline/client';
+  const el = document.getElementById('waline');
+  if (el) {
+    init({
+      el: '#waline',
+      serverURL: el.dataset.serverUrl,
+      path: el.dataset.path,
+      lang: 'zh-TW',
+      login: 'disable',
+      dark: 'html[data-theme="dark"]',
+      meta: ['nick', 'mail', 'link'],
+      requiredMeta: ['nick'],
+      comment: true,
+      pageview: false,
+    });
+  }
+</script>)}
+<style is:global>
+  /* Waline 配色跟隨站台：珍珠白／深藍綠／金，深淺色由站台變數切換 */
+  #waline {
+    --waline-theme-color: var(--teal);
+    --waline-active-color: var(--gold);
+    --waline-color: var(--ink);
+    --waline-bg-color: var(--panel);
+    --waline-bg-color-light: var(--bg);
+    --waline-bg-color-hover: var(--gold-soft);
+    --waline-border-color: var(--border);
+    --waline-disable-bg-color: var(--bg);
+    --waline-disable-color: var(--muted);
+    --waline-code-bg-color: var(--bg);
+    --waline-bq-color: var(--ink-soft);
+    --waline-info-bg-color: var(--bg);
+    --waline-info-color: var(--muted);
+    --waline-badge-color: var(--gold);
+    font-size: .95rem;
+  }
+  #waline .wl-btn { border-radius: 999px; }
+  #waline .wl-btn.primary { background: var(--teal); border-color: var(--teal); }
+  #waline .wl-btn.primary:hover { background: var(--gold); border-color: var(--gold); }
+</style>

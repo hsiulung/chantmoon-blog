@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Cusdis from '../../components/Cusdis.astro';
+import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
 import { assignIds, catParts, catUrl, fmt, isNovel, wordCount, readingMinutes } from '../../lib/blog';
 import { article as articleCfg, protection } from '../../config';
@@ -100,7 +100,7 @@ const novel = isNovel(post);
     </div>
   </section>)}
 
-<Cusdis slug={post.id} title={post.data.title} />
+<Waline slug={post.id} />
 
 {post.data.r18 && (
 <div id="r18-gate" role="dialog" aria-label="年齡確認">
