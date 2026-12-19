@@ -10,7 +10,7 @@ try {
   for (const f of fs.readdirSync('./src/content/blog')) {
     if (!f.endsWith('.md')) continue;
     const head = fs.readFileSync('./src/content/blog/' + f, 'utf8').slice(0, 800);
-    if (/^category:\s*小說/m.test(head)) novelSlugs.add('/posts/' + f.replace(/\.md$/, '') + '/');
+    if (/^category:\s*小說/m.test(head) || /^unlisted:\s*true/m.test(head)) novelSlugs.add('/posts/' + f.replace(/\.md$/, '') + '/');
   }
 } catch {}
 

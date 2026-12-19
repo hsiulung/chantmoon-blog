@@ -18,6 +18,7 @@ const blog = defineCollection({
     volume: z.string().optional(),
     status: z.enum(['連載中', '已完結']).optional(),
     r18: z.boolean().default(false),
+    unlisted: z.boolean().default(false), // 不公開：不進列表/分類/標籤/搜尋/sitemap/RSS，直接網址可開
   }),
 });
 export const collections = { blog };

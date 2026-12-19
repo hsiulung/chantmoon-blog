@@ -14,8 +14,9 @@ const parts = catParts(post.data.category);
 const crumbs = parts.map((seg: string, i: number) => ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>`).join('');
 const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
 
-const all = assignIds(await getCollection('blog')).sort((a, b) =>
-  a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const all = assignIds(await getCollection('blog'))
+  .filter(p => !p.data.unlisted)
+  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const idx = all.findIndex(p => p.id === post.id);
 // 系列前後篇（同 series 依話數），無系列用全站前後篇
 const seriesPosts = post.data.series
@@ -23,14 +24,14 @@ const seriesPosts = post.data.series
       .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
   : null;
 const sIdx = seriesPosts ? seriesPosts.findIndex(p => p.id === post.id) : -1;
-const prev = seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
-const next = seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
+const prev = post.data.unlisted ? null : seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
+const next = post.data.unlisted ? null : seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
   : (idx < all.length - 1 ? all[idx + 1] : null);
 const prevLabel = seriesPosts ? '← 上一話' : '← 上一篇';
 const nextLabel = seriesPosts ? '下一話 →' : '下一篇 →';
 
 const myTags = new Set(post.data.tags);
-const related = all
+const related = post.data.unlisted ? [] : all
   .filter(p => p.id !== post.id)
   .map(p => {
     const sharedTags = p.data.tags.filter(t => myTags.has(t)).length;
@@ -44,7 +45,7 @@ const related = all
 const novel = isNovel(post);
 ---
 <Base title={post.data.title} description={post.data.description} type="article"
-  noindex={novel && protection.novelNoindex}>
+  noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
 <article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}`}>
 <div class="meta">

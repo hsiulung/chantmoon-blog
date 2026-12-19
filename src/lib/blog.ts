@@ -23,7 +23,7 @@ export function assignIds(posts: any[]) {
     }
   }
   for (const p of sorted) {
-    if (!p.data.articleId && idCfg.enabled) {
+    if (!p.data.articleId && idCfg.enabled && !p.data.unlisted) {
       const pre = prefixFor(p);
       const n = (counters.get(pre) || 0) + 1;
       counters.set(pre, n);
@@ -34,7 +34,8 @@ export function assignIds(posts: any[]) {
 }
 
 export async function getPosts() {
-  const posts = await getCollection('blog');
+  // unlisted 不公開文章不進任何列表面（首頁/分類/標籤/搜尋/RSS/側欄）
+  const posts = (await getCollection('blog')).filter(p => !p.data.unlisted);
   assignIds(posts);
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
