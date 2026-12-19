@@ -34,8 +34,13 @@ export const footerAdminLinks = [
   { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
 ];
 
-// 作者卡 icon 連結（hover 顯示文字）
+// 作者卡社群連結（hover 顯示文字）：填 href 就自動套圖示，留空不顯示。
+// 可用 icon：threads / plurk / instagram / facebook / github / rss / mail
 export const authorLinks = [
+  { label: 'Threads', href: 'https://www.threads.net/@chant_moon', icon: 'threads' },
+  { label: 'Plurk', href: '', icon: 'plurk' },
+  { label: 'Instagram', href: '', icon: 'instagram' },
+  { label: 'Facebook', href: '', icon: 'facebook' },
   { label: 'GitHub', href: 'https://github.com/hsiulung', icon: 'github' },
   { label: 'RSS', href: '/rss.xml', icon: 'rss' },
   { label: '信箱', href: 'mailto:chantmoon@gmail.com', icon: 'mail' },

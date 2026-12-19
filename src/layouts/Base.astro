@@ -44,7 +44,7 @@ const ogImage = `${site}/og.png`;
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
 <style is:global>
 
 :root{
@@ -396,6 +396,69 @@ html[data-theme="light"] .post:hover h2 a,html[data-theme="light"] .post h2 a:fo
 html[data-theme="light"] .post:hover .read-more{color:#5c4718}
 html[data-theme="light"] .pn-card:hover .pn-title,html[data-theme="light"] .related-card:hover .related-title{color:#12332a}
 html[data-theme="light"] .brand .moon{background:#d6bd8d;color:#5c4718}
+
+/* ---- 累積小問題批次（2026-12-19 夜）---- */
+:root{--gold-text:#7a5c1e;--muted:#5f7263;--teal:#2f6655}
+html[data-theme="dark"]{--gold-text:#e3c98f;--muted:#b3c6b8;--teal:#8fd0ba}
+/* 導覽窄版 52px、同高置中 */
+header.site .bar{height:52px;padding:0 1.25rem;flex-wrap:nowrap}
+.brand{gap:.55rem}.brand .moon{width:30px;height:30px;border-radius:8px}
+.brand .name{font-size:1.08rem;line-height:1.15;display:block}
+.brand .sub{font-family:"Noto Sans TC",sans-serif;font-size:.58rem;letter-spacing:.3em;color:var(--gold-text);margin-top:1px}
+.author-sub{font-family:"Noto Sans TC",sans-serif;color:var(--gold-text)}
+nav.main{align-items:center;height:52px}
+nav.main a,.works-btn{height:34px;display:inline-flex;align-items:center;padding:0 .75rem}
+.nav-controls{align-items:center}
+.ctl-btn{width:30px;height:30px;color:var(--gold-text)}
+@media (max-width:760px){header.site .bar{height:auto;min-height:52px;flex-wrap:wrap;padding:.45rem 1rem}nav.main{height:auto}}
+/* 選單美化 */
+.works-drop{top:calc(100% + 10px);min-width:168px;padding:.45rem;border-top:2px solid var(--gold);border-radius:14px}
+.works-item{transition:background .18s,transform .18s,color .18s}
+.works-item:hover{background:rgba(182,154,92,.16);color:var(--ink);transform:translateX(3px)}
+.works-item.disabled:hover{transform:none;background:none}
+/* 搜尋浮層 */
+.filter-wrap{position:absolute;top:100%;left:0;right:0;z-index:25;padding:0 1rem;pointer-events:none}
+.filter-panel{pointer-events:auto;max-width:1028px;margin:.55rem auto 0;max-height:min(78vh,720px);overflow:auto;
+  background:var(--panel);border:1px solid var(--gold-soft);border-top:2px solid var(--gold);
+  border-radius:16px;box-shadow:0 22px 50px rgba(41,72,63,.20);padding:1rem 1.1rem 1.1rem}
+.filter-panel .post{box-shadow:none}
+/* TOC B 美化：無卡片左金線、窄、不壓內文 */
+.toc{background:none;border:none;border-left:1px solid var(--gold-soft);border-radius:0;padding:.15rem 0 .15rem 1rem;margin:1rem 0;position:relative}
+.toc::before{content:"";position:absolute;left:-4px;top:2px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.toc-title{font-size:.72rem;letter-spacing:.34em;color:var(--gold-text);margin:0 0 .55rem}
+.toc li{margin:.32rem 0;line-height:1.45}
+.toc a{color:var(--muted);font-size:.88rem;transition:color .3s}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.active{color:var(--ink);font-weight:900;border-bottom:1.5px solid var(--gold)}
+@media (min-width:901px){
+  article.body:has(.toc){padding-right:calc(clamp(1.3rem,5vw,3rem) + 196px)}
+  .toc{float:right;width:168px;margin:.15rem -196px 1rem 1.2rem;position:sticky;top:72px}
+}
+/* tag/徽章：shelf 緞帶感（小菱形＋金邊） */
+.tag,.tag-chip{position:relative;padding-left:1.15rem;color:var(--gold-text)}
+.tag::before,.tag-chip::before{content:"";position:absolute;left:.55rem;top:50%;width:5px;height:5px;
+  background:var(--gold);transform:translateY(-50%) rotate(45deg)}
+.tag:hover,.tag-chip.on{background:#8a7140;color:#fff}
+.tag:hover::before,.tag-chip.on::before{background:#fff}
+.pin-badge{color:#2b1f08}
+.count,.recent-date,.pn-label,.related-meta,.og-url,.id-badge,.archive-month h3{color:var(--gold-text)}
+.meta,.breadcrumb,.author-bio,.pn-date,.related-date,.og-desc,.update-log{color:var(--muted)}
+footer.site a{color:var(--muted)}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .tag-chip{color:var(--gold-text)}
+html[data-theme="dark"] .tag:hover,html[data-theme="dark"] .tag-chip.on{background:#c9a961;color:#141f1b}
+html[data-theme="dark"] .author-links a,html[data-theme="dark"] .count{color:var(--gold-text)}
+/* 最新留言框 */
+.recent-comments{list-style:none;margin:0;padding:0}
+.recent-comments li{margin:.55rem 0}
+.recent-comments a{display:block;color:var(--ink-soft);text-decoration:none;font-size:.88rem;line-height:1.55;
+  border-left:2px solid var(--gold-soft);padding-left:.65rem;transition:border-color .2s,color .2s}
+.recent-comments a:hover{border-left-color:var(--gold);color:var(--ink)}
+.recent-comments strong{display:block;color:var(--ink);font-size:.85rem}
+/* footer V3 極簡一行 */
+footer.site{padding:1.15rem 1rem 1.5rem;font-size:.84rem}
+footer.site .foot-line{display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap}
+footer.site a{text-decoration:none}
+footer.site a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -424,10 +487,12 @@ html[data-theme="light"] .brand .moon{background:#d6bd8d;color:#5c4718}
 </div><div class="filter-wrap"><FilterBar /></div></header>
 <slot name="hero" />
 <main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
-<footer class="site">
-  <div class="fname">琉 的 大 圖 書 館</div>
-  chantmoon 創作筆記 · <a href="https://chantmoon.loc.cc/">森千琉的書房</a> · <a href="/rss.xml">RSS 訂閱</a>{footerAdminLinks.map(l => <span> · <a href={l.href}>{l.label}</a></span>)}
-</footer>
+<footer class="site"><div class="foot-line">
+  <span>© 森千琉</span><span aria-hidden="true">·</span>
+  <a href="https://chantmoon.loc.cc/">森千琉的書房</a><span aria-hidden="true">·</span>
+  <a href="/rss.xml">RSS 訂閱</a>
+  {footerAdminLinks.map(l => <><span aria-hidden="true">·</span><a href={l.href}>{l.label.replace(' 管理','').replace(' 後台','')}</a></>)}
+</div></footer>
 <button id="to-top" type="button" aria-label="跳到最上面" title="跳到最上面">↑</button>
 <div id="lightbox" role="dialog" aria-label="圖片燈箱">
   <button id="lb-close" type="button" aria-label="關閉">✕</button>

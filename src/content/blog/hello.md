@@ -13,3 +13,9 @@ pinned: true
 主站是[森千琉的書房](https://chantmoon.loc.cc/)，放作品與世界觀；這裡是「琉的大圖書館」，放技術、工具與創作設定的筆記。草稿先寫在 HackMD，定稿搬到這裡發布。
 
 文章依標籤分類，也可以訂閱 RSS。
+
+## 使用的套件
+
+- **Astro**：靜態站產生器，文章用 Markdown 寫，push 後自動部署到 GitHub Pages。
+- **Waline**：自架留言系統（Vercel＋Neon 資料庫），免登入即可留言。
+- 其他：@astrojs/rss 產生 RSS、@astrojs/sitemap 產生 sitemap、remark-gfm 支援 GitHub 風格 Markdown。

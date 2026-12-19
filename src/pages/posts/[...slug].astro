@@ -63,6 +63,20 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
   </nav>)}
 <Content />
+<script is:inline>
+(function(){
+  var links=[...document.querySelectorAll('.toc a')]; if(!links.length) return;
+  var map={}; links.forEach(function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+  var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))}).filter(Boolean);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('active')});
+      var a=map[e.target.id]; if(a)a.classList.add('active');
+    }});
+  },{rootMargin:'-80px 0px -70% 0px'});
+  heads.forEach(function(h){io.observe(h)});
+})();
+</script>
 {post.data.tags.length > 0 && <div class="tags article-tags">{post.data.tags.map((t: string) => <a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>}
 {post.data.updateLog.length > 0 && (
   <div class="update-log"><strong>更新紀錄</strong>
