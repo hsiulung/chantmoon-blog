@@ -3,6 +3,7 @@ title: Blog 手動操作指引
 description: chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。
 pubDate: 2026-12-18
 tags: [blog, 工具]
+articleId: T00001
 category: 技術/工具
 ---
 
@@ -16,6 +17,7 @@ category: 技術/工具
 - [4. 綁自訂域名](#4-綁自訂域名)
 - [5. 置頂與提示框](#5-置頂與提示框hackmd-式容器)
 - [6. TG 發文](#6-tg-發文)
+- [7. 設定在哪改（config.ts）](#7-設定在哪改configts)
 
 ## 1. 手動新增部署 workflow（讓 push 自動部署）
 
@@ -159,3 +161,9 @@ category: 技術/工具
 
 內文寫這裡。
 ```
+
+## 7. 設定在哪改（config.ts）
+
+所有可調參數集中在 **`src/config.ts`** 一頁（中文註解分區），改完 push、重新部署約 1 分鐘生效。改 private 後，設定在**私人來源 repo 的 `src/config.ts`**，公開部署 repo 不用碰。
+
+可改項目：每頁篇數、nav 入口（NAVI/games）、作者卡連結、heroStyle（full/compact/split）、分類順序與排序、小說系列封面簡介、文章編號前綴對照表（LM/ND/AR/T/D/B）、文章頁開關、防護開關（小說防收錄／字體混淆／R18 密碼／付費連結）、Waline 留言 serverURL。

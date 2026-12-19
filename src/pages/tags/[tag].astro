@@ -1,16 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-export async function getStaticPaths(){
-  const posts = await getCollection('blog');
-  const tags = [...new Set(posts.flatMap(p=>p.data.tags))];
-  return tags.map(tag=>({ params:{ tag }, props:{ posts: posts.filter(p=>p.data.tags.includes(tag)) } }));
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/blog';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap(p => p.data.tags))];
+  return tags.map(tag => ({ params: { tag }, props: { posts: posts.filter(p => p.data.tags.includes(tag)) } }));
 }
 const { tag } = Astro.params; const { posts } = Astro.props;
 ---
 <Base title={`標籤：${tag}`}><h1 class="page-title"># {tag}</h1>
-{posts.map(p=><article class="post">
-<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
-<h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p>
-<div class="card-foot"><div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div><span class="read-more">閱讀全文 <span class="arrow">→</span></span></div>
-</article>)}</Base>
+{posts.map((p: any) => <PostCard post={p} />)}</Base>

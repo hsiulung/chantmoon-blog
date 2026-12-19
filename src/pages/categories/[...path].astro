@@ -1,31 +1,71 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getPosts, catParts, catUrl } from '../../lib/blog';
-export async function getStaticPaths(){
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, catParts, catUrl, sortForCategory } from '../../lib/blog';
+import { categories as catCfg, protection } from '../../config';
+export async function getStaticPaths() {
   const posts = await getPosts();
-  const paths = new Map<string,string[]>();
-  for (const p of posts){
+  const paths = new Map<string, string[]>();
+  for (const p of posts) {
     const parts = catParts(p.data.category);
-    paths.set(parts[0],[parts[0]]);
-    if (parts[1]) paths.set(parts.join('/'),parts);
+    paths.set(parts[0], [parts[0]]);
+    if (parts[1]) paths.set(parts.join('/'), parts);
   }
-  return [...paths.values()].map(parts=>({
-    params:{ path: parts.join('/') },
-    props:{ parts, posts: posts.filter(p=>{
+  // 預建四個入口分類（沒文章也有分類頁）
+  for (const c of ['投資筆記', 'AI研究', '日誌', '生活日誌', '小說']) {
+    if (!paths.has(c)) paths.set(c, [c]);
+  }
+  return [...paths.values()].map(parts => ({
+    params: { path: parts.join('/') },
+    props: { parts, posts: sortForCategory(posts.filter(p => {
       const pp = catParts(p.data.category);
-      return parts.every((seg,i)=>pp[i]===seg);
-    })},
+      return parts.every((seg, i) => pp[i] === seg);
+    }), parts[0]) },
   }));
 }
 const { parts, posts } = Astro.props;
-const crumbs = parts.map((seg,i)=> i<parts.length-1 ? ` / <a href="${catUrl(parts.slice(0,i+1))}">${seg}</a>` : ` / ${seg}`).join('');
+const crumbs = parts.map((seg: string, i: number) => i < parts.length - 1
+  ? ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>` : ` / ${seg}`).join('');
+const isNovelCat = protection.novelCategories.includes(parts[0]);
+// 小說分類：依系列分組（有簡介者排第一），卷內正序、展開/收合
+const seriesNames = [...new Set(posts.map((p: any) => p.data.series || parts[1] || '未分系列'))]
+  .sort((a: string, b: string) => {
+    const ia = catCfg.novelSeries[a]?.intro ? 0 : 1, ib = catCfg.novelSeries[b]?.intro ? 0 : 1;
+    return ia - ib || a.localeCompare(b, 'zh-TW');
+  });
+const volumesOf = (name: string) => {
+  const ps = posts.filter((p: any) => (p.data.series || parts[1] || '未分系列') === name)
+    .sort((a: any, b: any) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+  const vols = new Map<string, any[]>();
+  for (const p of ps) {
+    const v = p.data.volume || '';
+    if (!vols.has(v)) vols.set(v, []);
+    vols.get(v)!.push(p);
+  }
+  return [...vols.entries()];
+};
 ---
-<Base title={`分類：${parts.join(' / ')}`}>
+<Base title={`分類：${parts.join(' / ')}`} noindex={isNovelCat && protection.novelNoindex}>
 <nav class="breadcrumb"><a href="/">首頁</a> / <a href="/categories/">分類</a><span set:html={crumbs} /></nav>
 <h1 class="page-title">{parts.join(' / ')}</h1>
-{posts.map(p=><article class="post">
-<div class="meta">{p.data.pubDate.toLocaleDateString('zh-TW')}</div>
-<h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p>
-<div class="card-foot"><div class="tags">{p.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div><span class="read-more">閱讀全文 <span class="arrow">→</span></span></div>
-</article>)}
+{posts.length === 0 && <p>這個分類還沒有文章。</p>}
+{isNovelCat ? seriesNames.map((name: string) => {
+  const info = catCfg.novelSeries[name];
+  return (
+  <section>
+    <div class="series-head">
+      {info?.cover && <img class="series-cover" src={info.cover} alt={`${name} 封面`} />}
+      <div>
+        <h2 class="section-title">{name}</h2>
+        {info?.intro && <p>{info.intro}</p>}
+        {info?.links?.length > 0 && <div class="tags">{info.links.map(l => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
+      </div>
+    </div>
+    {volumesOf(name).map(([vol, ps]) => vol ? (
+      <details class="volume" open>
+        <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}</summary>
+        {ps.map((p: any) => <PostCard post={p} />)}
+      </details>) : ps.map((p: any) => <PostCard post={p} />))}
+  </section>);
+}) : posts.map((p: any) => <PostCard post={p} />)}
 </Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, fmt } from '../lib/blog';
+const posts = await getPosts();
+const byYear = new Map<number, Map<number, any[]>>();
+for (const p of posts) {
+  const y = p.data.pubDate.getFullYear(), m = p.data.pubDate.getMonth() + 1;
+  if (!byYear.has(y)) byYear.set(y, new Map());
+  const months = byYear.get(y)!;
+  if (!months.has(m)) months.set(m, []);
+  months.get(m)!.push(p);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+---
+<Base title="歸檔">
+<h1 class="page-title">歸檔</h1>
+{years.map(([y, months], yi) => (
+  <details class="archive-year" open={yi === 0}>
+    <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{y} 年</summary>
+    {[...months.entries()].sort((a, b) => b[0] - a[0]).map(([m, ps]) => (
+      <div class="archive-month">
+        <h3>{m} 月（{ps.length} 篇）</h3>
+        <ul>{ps.map(p => <li><span class="id-badge">{p.data.articleId}</span> <a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmt(p.data.pubDate)}</span></li>)}</ul>
+      </div>))}
+  </details>))}
+</Base>

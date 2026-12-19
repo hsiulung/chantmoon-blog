@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import FilterBar from './FilterBar.astro';
+import { heroStyle } from '../config';
+const { posts, current, total } = Astro.props;
+---
+<Base title="文章">
+{heroStyle === 'split' ? (
+<div class="hero-split" slot="hero">
+  <div>
+    <div class="kicker">CHANTMOON · 創作筆記</div>
+    <h1>琉的大圖書館</h1>
+    <p>寫小說的人，也寫技術、工具與創作設定。</p>
+  </div>
+  <form class="hero-search" action="/" method="get" role="search">
+    <input type="search" name="q" placeholder="搜尋文章…" aria-label="搜尋文章" />
+    <button type="submit">搜尋</button>
+  </form>
+</div>) : (
+<div class="hero" slot="hero">
+  <div class="kicker">CHANTMOON · 創作筆記</div>
+  <h1>琉的大圖書館</h1>
+  <p>寫小說的人，也寫技術、工具與創作設定。</p>
+  <div class="rule"><i></i></div>
+</div>)}
+<FilterBar />
+{posts.map((p: any) => <PostCard post={p} />)}
+<Pagination current={current} total={total} />
+</Base>

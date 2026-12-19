@@ -2,83 +2,122 @@
 import Base from '../../layouts/Base.astro';
 import Cusdis from '../../components/Cusdis.astro';
 import { getCollection, render } from 'astro:content';
-import { catParts, catUrl } from '../../lib/blog';
-export async function getStaticPaths(){
-  const posts = await getCollection('blog');
-  return posts.map(p=>({ params:{ slug:p.id }, props:{ post:p } }));
+import { assignIds, catParts, catUrl, fmt, isNovel, wordCount, readingMinutes } from '../../lib/blog';
+import { article as articleCfg, protection } from '../../config';
+export async function getStaticPaths() {
+  const posts = assignIds(await getCollection('blog'));
+  return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
 }
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const parts = catParts(post.data.category);
-const crumbs = parts.map((seg,i)=>` / <a href="${catUrl(parts.slice(0,i+1))}">${seg}</a>`).join('');
+const crumbs = parts.map((seg: string, i: number) => ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>`).join('');
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
 
-// 上一篇/下一篇：依 pubDate 由舊到新排序（同日以 id 穩定排序）
-const all = (await getCollection('blog')).sort((a,b)=>
-  a.data.pubDate.valueOf()-b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
-const idx = all.findIndex(p=>p.id===post.id);
-const prev = idx > 0 ? all[idx-1] : null;          // 上一篇（較舊）
-const next = idx < all.length-1 ? all[idx+1] : null; // 下一篇（較新）
+const all = assignIds(await getCollection('blog')).sort((a, b) =>
+  a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const idx = all.findIndex(p => p.id === post.id);
+// 系列前後篇（同 series 依話數），無系列用全站前後篇
+const seriesPosts = post.data.series
+  ? all.filter(p => p.data.series === post.data.series)
+      .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+  : null;
+const sIdx = seriesPosts ? seriesPosts.findIndex(p => p.id === post.id) : -1;
+const prev = seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
+const next = seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
+  : (idx < all.length - 1 ? all[idx + 1] : null);
+const prevLabel = seriesPosts ? '← 上一話' : '← 上一篇';
+const nextLabel = seriesPosts ? '下一話 →' : '下一篇 →';
 
-// 相關文章：同 tag 或同分類（完整分類權重高於大分類），最近 3 篇，排除自己
 const myTags = new Set(post.data.tags);
 const related = all
-  .filter(p=>p.id!==post.id)
-  .map(p=>{
-    const sharedTags = p.data.tags.filter(t=>myTags.has(t)).length;
-    const sameCat = p.data.category===post.data.category ? 2
-      : catParts(p.data.category)[0]===parts[0] ? 1 : 0;
-    return { p, score: sharedTags*2 + sameCat };
+  .filter(p => p.id !== post.id)
+  .map(p => {
+    const sharedTags = p.data.tags.filter(t => myTags.has(t)).length;
+    const sameCat = p.data.category === post.data.category ? 2
+      : catParts(p.data.category)[0] === parts[0] ? 1 : 0;
+    return { p, score: sharedTags * 2 + sameCat };
   })
-  .filter(r=>r.score>0)
-  .sort((a,b)=>b.score-a.score || b.p.data.pubDate.valueOf()-a.p.data.pubDate.valueOf())
-  .slice(0,3)
-  .map(r=>r.p);
-const fmt = (d:Date)=>d.toLocaleDateString('zh-TW');
+  .filter(r => r.score > 0)
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 3).map(r => r.p);
+const novel = isNovel(post);
 ---
-<Base title={post.data.title} description={post.data.description} type="article">
+<Base title={post.data.title} description={post.data.description} type="article"
+  noindex={novel && protection.novelNoindex}>
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
-<article class="body">
-<div class="meta">{fmt(post.data.pubDate)}</div>
+<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}`}>
+<div class="meta">
+  {post.data.r18 && <span class="r18-badge">R18</span>}
+  {post.data.articleId && <span class="id-badge">{post.data.articleId}</span>}
+  <span>{fmt(post.data.pubDate)}</span>
+  {post.data.updatedDate && <span>· 更新 {fmt(post.data.updatedDate)}</span>}
+  {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
+  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}` : ''}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+</div>
 <h1>{post.data.title}</h1>
-<div class="tags">{post.data.tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
+<div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div>
+{articleCfg.toc && toc.length > 1 && (
+  <nav class="toc" aria-label="目錄">
+    <p class="toc-title">目錄</p>
+    <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+  </nav>)}
 <Content />
+{post.data.updateLog.length > 0 && (
+  <div class="update-log"><strong>更新紀錄</strong>
+    <ul>{post.data.updateLog.map((u: string) => <li>{u}</li>)}</ul></div>)}
 </article>
 
 {(prev || next) && (
-  <nav class="prev-next" aria-label="上一篇與下一篇">
+  <nav class="prev-next" aria-label="前後篇">
     {prev ? (
       <a class="pn-card pn-prev" href={`/posts/${prev.id}/`}>
-        <span class="pn-label">← 上一篇</span>
+        <span class="pn-label">{prevLabel}</span>
         <span class="pn-title">{prev.data.title}</span>
         <span class="pn-date">{fmt(prev.data.pubDate)}</span>
-      </a>
-    ) : <span class="pn-empty" />}
+      </a>) : <span class="pn-empty" />}
     {next ? (
       <a class="pn-card pn-next" href={`/posts/${next.id}/`}>
-        <span class="pn-label">下一篇 →</span>
+        <span class="pn-label">{nextLabel}</span>
         <span class="pn-title">{next.data.title}</span>
         <span class="pn-date">{fmt(next.data.pubDate)}</span>
-      </a>
-    ) : <span class="pn-empty" />}
-  </nav>
-)}
+      </a>) : <span class="pn-empty" />}
+  </nav>)}
 
 {related.length > 0 && (
   <section class="related" aria-label="相關文章">
     <h2 class="section-title">相關文章</h2>
     <div class="related-grid">
-      {related.map(p=>(
+      {related.map(p => (
         <a class="related-card" href={`/posts/${p.id}/`}>
           <span class="related-body">
-            <span class="related-meta">{p.data.category}{p.data.tags.length>0 && ` · ${p.data.tags.map(t=>'#'+t).join(' ')}`}</span>
+            <span class="related-meta">{p.data.category}{p.data.tags.length > 0 && ` · ${p.data.tags.map(t => '#' + t).join(' ')}`}</span>
             <span class="related-title">{p.data.title}</span>
             <span class="related-date">{fmt(p.data.pubDate)}</span>
           </span>
-        </a>
-      ))}
+        </a>))}
     </div>
-  </section>
-)}
+  </section>)}
 
 <Cusdis slug={post.id} title={post.data.title} />
+
+{post.data.r18 && (
+<div id="r18-gate" role="dialog" aria-label="年齡確認">
+  <div class="r18-box">
+    <h2>R18 內容</h2>
+    <p>這篇文章含有成人內容，請確認你已滿 18 歲。</p>
+    {protection.paymentLink && <p><a href={protection.paymentLink}>付費取得閱讀密碼</a></p>}
+    <button class="yes" id="r18-yes" type="button">我已滿 18 歲</button>
+    <button id="r18-no" type="button">離開</button>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  if(localStorage.getItem('r18-ok')==='1')return;
+  var gate=document.getElementById('r18-gate');gate.classList.add('open');
+  document.getElementById('r18-yes').onclick=function(){
+    localStorage.setItem('r18-ok','1');gate.classList.remove('open');};
+  document.getElementById('r18-no').onclick=function(){location.href='/';};
+})();
+</script>)}
 </Base>

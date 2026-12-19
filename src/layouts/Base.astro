@@ -1,6 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
-const { title, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website' } = Astro.props;
+import { nav, article as articleCfg } from '../config';
+const { title, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
 const ogTitle = title === '文章' ? '琉的大圖書館｜chantmoon 創作筆記' : `${title}｜琉的大圖書館`;
@@ -13,6 +14,7 @@ const ogImage = `${site}/og.png`;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{ogTitle}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2329483f'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23b69a5c'/></svg>" />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="琉的大圖書館" />
@@ -28,10 +30,22 @@ const ogImage = `${site}/og.png`;
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 <link rel="alternate" type="application/rss+xml" title="琉的大圖書館" href="/rss.xml" />
+<script is:inline>
+(function(){try{
+  var t=localStorage.getItem('theme')||'auto';
+  var dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.documentElement.dataset.themeMode=t;
+  var f=parseFloat(localStorage.getItem('fontScale')||'1');
+  document.documentElement.style.setProperty('--font-scale',f);
+  if(localStorage.getItem('spoilers')==='on')document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('spoilers-on')});
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
 <style is:global>
+
 :root{
   --bg:#f7f8f2; --panel:#fdfef9; --ink:#29483f; --ink-soft:#3d5c51;
   --gold:#b69a5c; --gold-soft:#e8dcc0; --teal:#4c8070; --muted:#879580;
@@ -221,8 +235,8 @@ footer.site a{color:var(--muted)}
   .post{padding:1.25rem 1.2rem}
   main{padding-top:1.6rem}
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#141f1b;--panel:#1b2923;--ink:#e8eee4;--ink-soft:#c4d2c2;
+html[data-theme="dark"]{
+  --bg:#141f1b;--panel:#1b2923;--ink:#e8eee4;--ink-soft:#c4d2c2;
     --muted:#9db3a4;--border:#2c4038;--gold-soft:#4a3f28;--shadow:0 10px 30px rgba(0,0,0,.35)}
   .tag{color:#d8c08a}
   .author-links a,.count{color:#d8c08a}
@@ -237,18 +251,124 @@ footer.site a{color:var(--muted)}
   .callout-spoiler summary{color:#d8c08a}
   .brand .moon{background:#0f1714}
 }
+
+/* ---- 批次新增 ---- */
+body{font-size:calc(16.5px * var(--font-scale,1))}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),#d8c08a);width:0;z-index:50}
+.nav-controls{display:flex;gap:.3rem;align-items:center}
+.ctl-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:var(--panel);color:#8a7140;cursor:pointer;display:grid;place-items:center;font-size:.8rem;font-weight:700;transition:.15s}
+.ctl-btn:hover{background:var(--gold);color:#fff}
+html[data-theme="dark"] .ctl-btn{color:#d8c08a}
+#to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--panel);color:#8a7140;font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+#to-top.show{opacity:1;pointer-events:auto}
+#to-top:hover{background:var(--gold);color:#fff}
+.pin-icon{width:15px;height:15px;vertical-align:-2px}
+.r18-badge{background:#9c3533;color:#fff;font-weight:700;font-size:.75rem;border-radius:999px;padding:.08rem .6rem;letter-spacing:.06em}
+.id-badge{color:#8a7140;font-weight:700;font-size:.8rem;letter-spacing:.08em}
+html[data-theme="dark"] .id-badge{color:#d8c08a}
+.cat-link{color:var(--teal);text-decoration:none;position:relative;z-index:2}
+.cat-link:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.post-thumb{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:0 0 .9rem;position:relative;z-index:0}
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 1.2rem}
+.filter-bar input,.filter-bar select{border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:999px;padding:.45rem 1rem;font-size:.92rem}
+.filter-bar input{flex:1;min-width:160px}
+.random-pill{margin-left:auto;background:linear-gradient(135deg,#c9a961,#a9873f);color:#fff;border:none;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center;box-shadow:0 2px 8px rgba(169,135,63,.35)}
+.random-pill:hover{filter:brightness(1.07)}
+.pagination{display:flex;gap:.45rem;align-items:center;justify-content:center;margin:1.8rem 0 0;flex-wrap:wrap}
+.page-btn{min-width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:#8a7140;text-decoration:none;font-weight:700;padding:0 .4rem;background:var(--panel)}
+.page-btn.current{background:var(--gold);color:#fff;border-radius:999px;padding:0 1rem}
+.page-info{display:none;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.page-num{display:none}.page-info{display:inline}}
+.author-icons{display:flex;gap:.55rem;justify-content:center}
+.author-icons a{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:#8a7140;transition:.15s;position:relative}
+.author-icons a:hover{background:var(--gold);color:#fff}
+.author-icons a::after{content:attr(data-label);position:absolute;bottom:-1.7rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:.1rem .55rem;border-radius:6px;opacity:0;pointer-events:none;transition:.15s;white-space:nowrap;z-index:5}
+.author-icons a:hover::after{opacity:1}
+.author-icons svg{width:19px;height:19px;fill:currentColor}
+.cat-list summary{list-style:none}
+.cat-list summary::-webkit-details-marker{display:none}
+.chev{width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .25s;color:#8a7140}
+.chev svg{width:11px;height:11px}
+.cat-list details[open] .chev{transform:rotate(90deg)}
+.hero-split{max-width:1180px;margin:2.2rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;text-align:left}
+.hero-split h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:.16em;margin:.4rem 0}
+.hero-split .kicker{letter-spacing:.42em;font-size:.72rem;color:var(--gold);font-weight:700}
+.hero-search{display:flex;gap:.5rem}
+.hero-search input{flex:1;border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:999px;padding:.7rem 1.2rem;font-size:1rem}
+.hero-search button{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:.7rem 1.4rem;font-weight:700;cursor:pointer}
+@media (max-width:800px){.hero-split{grid-template-columns:1fr}}
+.toc{background:rgba(182,154,92,.07);border:1px solid var(--gold-soft);border-radius:14px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc-title{font-weight:900;letter-spacing:.14em;color:#8a7140;margin:0 0 .5rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:.25rem 0}
+.toc .toc-h3{padding-left:1.2rem;font-size:.93rem}
+.toc a{color:var(--ink-soft);text-decoration:none}
+.toc a:hover{color:var(--teal);text-decoration:underline;text-decoration-color:var(--gold)}
+.update-log{font-size:.9rem;color:var(--muted);border-left:3px solid var(--gold-soft);padding-left:1rem;margin:1.4rem 0}
+.spoiler{background:rgba(41,72,63,.25);color:transparent;border-radius:6px;padding:0 .3em;cursor:pointer;filter:blur(0);transition:.2s;user-select:none}
+.spoiler.revealed,body.spoilers-on .spoiler{background:rgba(182,154,92,.15);color:inherit;user-select:auto}
+.code-block{position:relative}
+.code-block pre{margin:1rem 0}
+.copy-btn{position:absolute;top:.6rem;right:.6rem;background:rgba(255,255,255,.12);color:#e8eee4;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:.15rem .7rem;font-size:.8rem;cursor:pointer;z-index:2}
+.copy-btn:hover{background:var(--gold);color:#fff}
+.code-line{display:block}
+.line-no{display:inline-block;width:2.4em;margin-right:1em;text-align:right;color:#8fa598;user-select:none}
+.og-card{display:flex;gap:1rem;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;background:var(--panel);margin:1.1rem 0;transition:border-color .15s}
+.og-card:hover{border-color:var(--gold)}
+.og-card img{width:150px;object-fit:cover;flex:none;border-radius:0!important}
+.og-body{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1.1rem}
+.og-title{font-weight:700;color:var(--ink)}
+.og-desc{color:var(--muted);font-size:.9rem}
+.og-url{color:#8a7140;font-size:.8rem}
+@media (max-width:560px){.og-card img{width:96px}}
+.embed{margin:1.1rem 0}
+.embed iframe,.embed video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.embed-pdf iframe{aspect-ratio:4/5}
+.embed audio{width:100%}
+.mermaid-wrap{overflow-x:auto;text-align:center;margin:1.1rem 0}
+article.body img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(10,18,15,.92);z-index:60;display:none;place-items:center}
+#lightbox.open{display:grid}
+#lightbox img{max-width:92vw;max-height:84vh;border-radius:10px}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#e8dcc0;font-size:1.4rem;cursor:pointer}
+#lb-prev{left:1rem}#lb-next{right:1rem}
+#lb-close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#e8dcc0;font-size:1.1rem;cursor:pointer}
+#lb-cap{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;color:#e8dcc0;font-size:.92rem}
+.footnote-pop{position:fixed;z-index:55;max-width:320px;background:var(--panel);border:1px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:.7rem 1rem;font-size:.9rem;display:none}
+.archive-year summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-size:1.3rem;font-weight:900;list-style:none;display:flex;align-items:center;gap:.6rem;margin:1.2rem 0 .4rem}
+.archive-year summary::-webkit-details-marker{display:none}
+.archive-month{margin:.4rem 0 .4rem 1.6rem}
+.archive-month h3{font-size:1rem;color:#8a7140;margin:.7rem 0 .3rem}
+.archive-month ul{list-style:none;margin:0;padding:0 0 0 .4rem;border-left:1px solid var(--gold-soft)}
+.archive-month li{margin:.3rem 0;padding-left:.8rem}
+.volume summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1rem 0 .4rem}
+.volume summary::-webkit-details-marker{display:none}
+.series-head{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 1.4rem}
+.series-cover{width:150px;border-radius:14px;box-shadow:var(--shadow)}
+#r18-gate{position:fixed;inset:0;background:rgba(10,18,15,.9);z-index:70;display:none;place-items:center}
+#r18-gate.open{display:grid}
+.r18-box{background:var(--panel);border-radius:18px;padding:2rem;max-width:380px;text-align:center;margin:1rem}
+.r18-box button{margin:.4rem;padding:.6rem 1.6rem;border-radius:999px;border:1.5px solid var(--gold);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.r18-box button.yes{background:var(--gold);color:#fff}
+details.callout-spoiler summary .chev{display:inline-grid;vertical-align:-5px;margin-right:.4rem}
+
 </style>
 </head>
 <body>
+{articleCfg.progressBar && <div id="progress"></div>}
 <header class="site"><div class="bar">
   <a class="brand" href="/">
     <span class="moon">☾</span>
     <span><span class="name">琉的大圖書館</span><span class="sub">CHANTMOON NOTES</span></span>
   </a>
   <nav class="main">
-    <a href="/">文章</a><a href="/categories/">分類</a><a href="/tags/">標籤</a>
-    <a href="https://chantmoon.loc.cc/">森千琉的書房</a><a href="/rss.xml">RSS</a>
+    {nav.map(n => <a href={n.href}>{n.label}</a>)}
   </nav>
+  <div class="nav-controls">
+    <button class="ctl-btn" id="theme-btn" type="button" title="深淺色：自動" aria-label="切換深淺色">◐</button>
+    <button class="ctl-btn" id="font-btn" type="button" title="文字大小" aria-label="調整文字大小">A</button>
+    <button class="ctl-btn" id="spoiler-btn" type="button" title="劇透全開/關" aria-label="劇透開關">劇</button>
+  </div>
 </div></header>
 <slot name="hero" />
 <main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
@@ -256,5 +376,85 @@ footer.site a{color:var(--muted)}
   <div class="fname">琉 的 大 圖 書 館</div>
   chantmoon 創作筆記 · <a href="https://chantmoon.loc.cc/">森千琉的書房</a> · <a href="/rss.xml">RSS 訂閱</a>
 </footer>
+<button id="to-top" type="button" aria-label="跳到最上面" title="跳到最上面">↑</button>
+<div id="lightbox" role="dialog" aria-label="圖片燈箱">
+  <button id="lb-close" type="button" aria-label="關閉">✕</button>
+  <button class="lb-btn" id="lb-prev" type="button" aria-label="上一張">‹</button>
+  <img id="lb-img" alt="" />
+  <button class="lb-btn" id="lb-next" type="button" aria-label="下一張">›</button>
+  <div id="lb-cap"></div>
+</div>
+<div class="footnote-pop" id="footnote-pop"></div>
+<script is:inline>
+(function(){
+  var root=document.documentElement;
+  // 深淺色三段：自動→淺→深
+  var modes=['auto','light','dark'],labels={auto:'自動',light:'淺色',dark:'深色'};
+  var tb=document.getElementById('theme-btn');
+  function applyTheme(m){var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme=dark?'dark':'light';root.dataset.themeMode=m;tb.title='深淺色：'+labels[m];}
+  applyTheme(root.dataset.themeMode||'auto');
+  tb.onclick=function(){var cur=root.dataset.themeMode||'auto';var next=modes[(modes.indexOf(cur)+1)%3];
+    localStorage.setItem('theme',next);applyTheme(next);};
+  // 字級四段 100/112/125/137%
+  var scales=[1,1.12,1.25,1.37];
+  document.getElementById('font-btn').onclick=function(){
+    var cur=parseFloat(localStorage.getItem('fontScale')||'1');
+    var i=scales.findIndex(function(s){return Math.abs(s-cur)<.01});var next=scales[(i+1)%4];
+    localStorage.setItem('fontScale',next);root.style.setProperty('--font-scale',next);};
+  // 劇透全站開關
+  document.getElementById('spoiler-btn').onclick=function(){
+    var on=document.body.classList.toggle('spoilers-on');
+    localStorage.setItem('spoilers',on?'on':'off');};
+  document.addEventListener('click',function(e){
+    if(e.target.classList&&e.target.classList.contains('spoiler'))e.target.classList.toggle('revealed');
+    var cb=e.target.closest&&e.target.closest('[data-copy]');
+    if(cb){var code=cb.parentElement.querySelector('code');
+      var text=[...code.querySelectorAll('.code-line')].map(function(l){var n=l.querySelector('.line-no');return l.textContent.slice(n?n.textContent.length:0)}).join('\n');
+      navigator.clipboard.writeText(text).then(function(){cb.textContent='已複製';setTimeout(function(){cb.textContent='複製'},1500)});}
+  });
+  // 進度條＋回頂部
+  var bar=document.getElementById('progress'),top=document.getElementById('to-top');
+  addEventListener('scroll',function(){
+    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    if(bar)bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    top.classList.toggle('show',h.scrollTop>600);
+  },{passive:true});
+  top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  // 圖片燈箱
+  var imgs=[...document.querySelectorAll('article.body img')];
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),cur=0;
+  function show(i){cur=(i+imgs.length)%imgs.length;lbImg.src=imgs[cur].src;lbImg.alt=imgs[cur].alt||'';
+    lbCap.textContent=(cur+1)+' / '+imgs.length+(imgs[cur].alt?'　'+imgs[cur].alt:'');lb.classList.add('open');}
+  imgs.forEach(function(img,i){img.addEventListener('click',function(){show(i)})});
+  document.getElementById('lb-close').onclick=function(){lb.classList.remove('open')};
+  document.getElementById('lb-prev').onclick=function(){show(cur-1)};
+  document.getElementById('lb-next').onclick=function(){show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')lb.classList.remove('open');
+    if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null;},{passive:true});
+  // 註腳懸浮預覽
+  var pop=document.getElementById('footnote-pop');
+  document.querySelectorAll('a[data-footnote-ref],sup a[href^="#user-content-fn-"]').forEach(function(a){
+    a.addEventListener('mouseenter',function(){
+      var id=a.getAttribute('href').slice(1);var target=document.getElementById(id);
+      if(!target)return;pop.textContent=target.textContent.replace(/↩.*$/,'').trim();
+      var r=a.getBoundingClientRect();pop.style.left=Math.min(r.left,innerWidth-340)+'px';
+      pop.style.top=(r.bottom+8)+'px';pop.style.display='block';});
+    a.addEventListener('mouseleave',function(){pop.style.display='none'});});
+  // mermaid（只在含圖文章載入）
+  if(document.querySelector('.mermaid')){
+    var s=document.createElement('script');s.type='module';
+    s.textContent="import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';"+
+      "mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==='dark'?'dark':'default'});";
+    document.body.appendChild(s);
+  }
+})();
+</script>
 </body>
 </html>
