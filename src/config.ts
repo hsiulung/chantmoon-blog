@@ -76,6 +76,7 @@ export const article = {
 export const protection = {
   novelNoindex: true, // 小說分類防收錄：noindex＋robots＋不進 sitemap/RSS
   novelCategories: ['小說'],
+  noCopy: true, // 小說禁止複製：內文禁選取＋攔截 copy/cut（只套小說分類；擋一般讀者，擋不住看原始碼的人）
   fontObfuscation: false, // 字體混淆（骨架已備，產生器未完成，勿開）
   r18Password: false, // R18 全文密碼保護（待私人來源 repo＋secret 後啟用）
   paymentLink: '',

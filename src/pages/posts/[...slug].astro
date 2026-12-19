@@ -43,11 +43,12 @@ const related = post.data.unlisted ? [] : all
   .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
   .slice(0, 3).map(r => r.p);
 const novel = isNovel(post);
+const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]);
 ---
 <Base title={post.data.title} description={post.data.description} type="article"
   noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
-<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}`}>
+<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}>
 <div class="meta">
   {post.data.r18 && <span class="r18-badge">R18</span>}
   {post.data.articleId && <span class="id-badge">{post.data.articleId}</span>}
@@ -119,6 +120,21 @@ const novel = isNovel(post);
   document.getElementById('r18-yes').onclick=function(){
     localStorage.setItem('r18-ok','1');gate.classList.remove('open');};
   document.getElementById('r18-no').onclick=function(){location.href='/';};
+})();
+</script>)}
+
+{noCopy && (
+<script is:inline>
+// 禁止複製（只套小說內文區，不全站禁用右鍵：留言區/導覽仍可正常操作）
+(function(){
+  var el=document.querySelector('article.no-copy'); if(!el) return;
+  function block(e){
+    e.preventDefault();
+    if(e.clipboardData) e.clipboardData.setData('text/plain','© 森千琉的書房，本站小說內容禁止複製轉載。');
+  }
+  el.addEventListener('copy',block);
+  el.addEventListener('cut',block);
+  el.addEventListener('contextmenu',function(e){e.preventDefault();});
 })();
 </script>)}
 </Base>
