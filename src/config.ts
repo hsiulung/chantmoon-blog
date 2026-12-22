@@ -58,6 +58,8 @@ export const categories = {
     '藍月': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '安息者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '冒險者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
   } as Record<string, { cover: string; intro: string; links: { label: string; href: string }[] }>,
 };
 
@@ -65,7 +67,7 @@ export const categories = {
 export const articleId = {
   enabled: true,
   digits: 5,
-  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR' } as Record<string, string>,
+  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '安息者': 'M', '冒險者': 'S' } as Record<string, string>,
   byCategory: { '工具': 'T', '技術': 'T', '日誌': 'D', '生活日誌': 'D' } as Record<string, string>,
   default: 'B',
 };
