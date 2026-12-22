@@ -363,12 +363,10 @@ article.body img{cursor:zoom-in}
 .archive-month li{margin:.3rem 0;padding-left:.8rem}
 .volume summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1rem 0 .4rem}
 .volume summary::-webkit-details-marker{display:none}
-.series-group{margin:.6rem 0 1.2rem}
-.series-group>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1.2rem 0 .2rem}
-.series-group>summary::-webkit-details-marker{display:none}
-.series-group .volume{margin-left:1.8rem}
-.group-count{font-size:.82rem;font-weight:400;color:var(--muted,#8a7140)}
-.series-head{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 1.4rem}
+/* 系列頁 WIKI 風格（參考主站 WIKI 白面板 V2：eyebrow＋金線，不嵌入 WIKI code 避免雙份維護） */
+.series-head{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 1.4rem;background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);padding:1.3rem 1.5rem}
+.series-head .section-title{margin:.1rem 0 .4rem;letter-spacing:.14em}
+.series-head .section-title::before{content:"SERIES";display:block;font-family:"Noto Sans TC",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.42em;color:var(--gold);margin-bottom:.35rem}
 .series-cover{width:150px;border-radius:14px;box-shadow:var(--shadow)}
 #r18-gate{position:fixed;inset:0;background:rgba(10,18,15,.9);z-index:70;display:none;place-items:center}
 #r18-gate.open{display:grid}

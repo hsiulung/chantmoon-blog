@@ -59,7 +59,7 @@ export const categories = {
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安息者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '冒險者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '南都冒險譚': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
   } as Record<string, { cover: string; intro: string; links: { label: string; href: string }[] }>,
 };
 
@@ -67,14 +67,14 @@ export const categories = {
 export const volumeOrder: Record<string, string[]> = {
   '藍月': ['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市'],
   '安息者': ['人偶王子與夏之公主', '獻給您的鎮魂歌', '只為你盛開的人造花', '其名為神之劍', '最後的聖者', '聖者的漫步'],
-  '冒險者': ['遺失的聖劍', '親愛的瑟爾芬陛下'],
+  '南都冒險譚': ['遺失的聖劍', '親愛的瑟爾芬陛下'],
 };
 
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
 export const articleId = {
   enabled: true,
   digits: 5,
-  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '安息者': 'M', '冒險者': 'S' } as Record<string, string>,
+  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '安息者': 'M', '南都冒險譚': 'S' } as Record<string, string>,
   byCategory: { '工具': 'T', '技術': 'T', '日誌': 'D', '生活日誌': 'D' } as Record<string, string>,
   default: 'B',
 };
