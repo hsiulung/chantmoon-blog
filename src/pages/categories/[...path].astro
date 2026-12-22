@@ -82,8 +82,11 @@ const groupsOf = (name: string) => {
         {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
       </div>
       {(info?.cover || info?.wiki) && <div class="series-card-side">
-        {info?.cover && <a class="series-logo" href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 標誌`} /></a>}
-        {info?.wiki && <a class="series-wiki-btn" href={info.wiki}>前往 WIKI</a>}
+        {info?.cover && <a class="series-logo" href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 封面`} />{info?.lengthTag && <span class="series-length-tag">{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>}
+        <div class="series-btns">
+          {info?.wiki && <a class="series-wiki-btn" href={info.wiki}>WIKI</a>}
+          {info?.ebook && <a class="series-wiki-btn" href={info.ebook}>電子書</a>}
+        </div>
       </div>}
     </div>
     {groupsOf(name).map(([group, vols]) => (

@@ -573,7 +573,7 @@ article.body{transition:padding .35s ease}
 .hexo-image{text-align:center}.hexo-image figcaption{font-size:.85em;opacity:.7}
 .hexo-video{aspect-ratio:16/9;margin:1rem 0}.hexo-video iframe{width:100%;height:100%;border:0;border-radius:12px}
 /* 系列卡片（圖1版）＋第一層展開重設計 */
-.series-card{display:flex;gap:1.6rem;justify-content:space-between;margin:0 0 1.6rem;background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:1.5rem 1.7rem}
+.series-card{display:flex;gap:1.6rem;justify-content:space-between;margin:0 0 1.6rem;background:transparent;border:none;box-shadow:none;padding:.4rem 0}
 .series-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.42em;color:var(--gold-text,#8a7140)}
 .series-title-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.45rem 0 .7rem}
 .series-moon{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;position:relative;flex:none}
@@ -588,7 +588,10 @@ html[data-theme="dark"] .series-quote{color:#e0a184}
 .series-chip.r18{border-color:#b06a4a;color:#b06a4a}
 html[data-theme="dark"] .series-chip{color:#d8c08a}html[data-theme="dark"] .series-chip.r18{color:#e0a184;border-color:#e0a184}
 .series-card-side{flex:none;width:250px;display:flex;flex-direction:column;gap:.9rem}
-.series-logo{border:1px dashed var(--gold);border-radius:16px;padding:.8rem;background:#f7f1df}
+.series-logo{position:relative;border-radius:14px;overflow:hidden;background:#f7f1df}
+.series-length-tag{position:absolute;top:0;right:0;background:rgba(20,40,34,.88);color:#e8d9ae;font-size:.85rem;font-weight:700;letter-spacing:.2em;padding:.35rem .8rem;border-radius:0 0 0 10px}
+.series-badge{position:absolute;left:.7rem;bottom:.7rem;width:52px;height:52px;border:2px solid var(--gold);border-radius:50%;background:rgba(20,30,26,.82);color:#e8d9ae;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.15em;font-size:.95rem}
+.series-btns{display:flex;gap:.6rem}.series-btns .series-wiki-btn{flex:1}
 .series-logo img{width:100%;display:block;border-radius:10px}
 .series-wiki-btn{text-align:center;border:1.5px solid var(--gold);color:var(--gold-text,#8a7140);border-radius:10px;padding:.55rem 1rem;text-decoration:none;font-weight:700;transition:.45s}
 .series-wiki-btn:hover{background:var(--gold);color:#fff}
