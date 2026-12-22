@@ -6,6 +6,7 @@ const tagNodes = tagTree(posts);
 const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a, b) => b - a);
 ---
 <div class="filter-panel" id="filter-panel" hidden>
+  <div class="filter-head"><span>搜尋篩選</span><span class="filter-actions"><button id="f-clear" type="button">清除全部</button><button id="f-close" type="button" aria-label="關閉篩選">✕ 關閉</button></span></div>
   <div class="filter-bar">
     <input id="f-q" type="search" placeholder="搜尋標題、簡介…" aria-label="關鍵字搜尋" />
     <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
@@ -25,10 +26,15 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
         <button class="tag-chip" type="button" data-tag={n.path}>{n.name}</button>
         {n.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${n.name} 子標籤`} data-expand={n.path}>▾</button>}
         <span class="tag-chip-children" hidden data-children={n.path}>
-          {[...n.children.values()].flatMap(c => [
-            <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{n.name}{c.name}</button>,
-            ...[...c.children.values()].map(g => <button class="tag-chip tag-chip-sub" type="button" data-tag={g.path}>{c.name} / {g.name}</button>),
-          ])}
+          {[...n.children.values()].map(c => (
+            <span class="tag-chip-group">
+              <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{n.name}{c.name}</button>
+              {c.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${c.name}`} data-expand={c.path}>▾</button>}
+              {c.children.size > 0 && <span class="tag-chip-children" hidden data-children={c.path}>
+                {[...c.children.values()].map(g => <button class="tag-chip tag-chip-sub" type="button" data-tag={g.path}>{c.name} / {g.name}</button>)}
+              </span>}
+            </span>
+          ))}
         </span>
       </span>))}
   </div>
@@ -38,11 +44,15 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
 (function(){
   var panel=document.getElementById('filter-panel');
   var btn=document.getElementById('search-btn');
-  if(btn)btn.onclick=function(){
+  function closePanel(){panel.hidden=true;if(btn)btn.classList.remove('active');}
+  if(btn)btn.onclick=function(e){e.stopPropagation();
     panel.hidden=!panel.hidden;
     btn.classList.toggle('active',!panel.hidden);
     if(!panel.hidden)document.getElementById('f-q').focus();
   };
+  document.getElementById('f-close').onclick=closePanel;
+  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)closePanel();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closePanel();});
   var q=document.getElementById('f-q'),cat=document.getElementById('f-cat'),
       tag=document.getElementById('f-tag'),year=document.getElementById('f-year'),
       box=document.getElementById('filter-results'),index=null;
@@ -68,6 +78,12 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
   document.querySelectorAll('.tag-expand').forEach(function(b){b.onclick=function(){
     var box=document.querySelector('[data-children="'+b.dataset.expand+'"]');
     if(box){box.hidden=!box.hidden;b.textContent=box.hidden?'▾':'▴';}}});
+  document.getElementById('f-clear').onclick=function(){
+    q.value='';cat.value='';tag.value='';year.value='';
+    chips.forEach(function(c){c.classList.remove('on')});
+    document.querySelectorAll('.tag-chip-children').forEach(function(b){b.hidden=true});
+    document.querySelectorAll('.tag-expand').forEach(function(b){b.textContent='▾'});
+    box.innerHTML='';q.focus();};
   var heroQ=new URLSearchParams(location.search).get('q');
   if(heroQ){panel.hidden=false;q.value=heroQ;ensure();}
 })();
