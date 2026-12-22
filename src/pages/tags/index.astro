@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).filter(p=>!p.data.unlisted);
-const tags = [...new Set(posts.flatMap(p=>p.data.tags))];
+import TagTree from '../../components/TagTree.astro';
+import { getPosts, tagTree } from '../../lib/blog';
+const posts = await getPosts();
+const nodes = tagTree(posts);
 ---
 <Base title="標籤"><h1 class="page-title">標籤</h1>
-<div class="tag-cloud">{tags.map(t=><a class="tag" href={`/tags/${t}/`}># {t}</a>)}</div></Base>
+<p class="breadcrumb">母標籤含全部子標籤；點箭頭展開子標籤。</p>
+<TagTree nodes={nodes} /></Base>

@@ -3,7 +3,8 @@ title: 藍月外傳．PureSnow雪與葉
 description: 簡介 ．系列名稱： [雪與葉@讀墨](https://readmoo.com/installment/3054) [Pure Snow雪與葉…
 pubDate: '2012-09-20'
 tags:
-- 由希堤葉
+- 藍月/系列簡介
+- 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
 episode: 0

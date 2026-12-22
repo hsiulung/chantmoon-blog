@@ -3,8 +3,8 @@ title: 女武神，第二十七話、抉擇
 description: 短暫的假期之後，秋季終於到來。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 28

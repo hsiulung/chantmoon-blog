@@ -3,8 +3,8 @@ title: PureSnow．あの日、あの雨、この雪
 description: 來自妻子家裡的客人來訪了。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- 由希堤葉
+- 藍月/外篇
+- 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
 episode: 11

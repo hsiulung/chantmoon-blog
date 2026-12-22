@@ -3,9 +3,9 @@ title: 藍月後傳．異端精靈與無名龍王
 description: 簡介：銀髮紫眸的精靈族少女跟龍王的故事。
 pubDate: '2021-12-31'
 tags:
-- 藍月外篇
-- 徹龍翔
-- GL
+- 藍月/外篇
+- 藍月/角色/徹龍翔
+- 藍月/主題/GL
 category: 小說/藍月
 series: 藍月
 episode: 2

@@ -2,7 +2,9 @@
 title: Blog 手動操作指引
 description: chantmoon-blog 手動部署、發文、本機開發與綁域名的簡明步驟。
 pubDate: 2026-12-18
-tags: [blog, 工具]
+tags:
+- 技術/blog
+- 技術/工具
 articleId: T00001
 category: 技術/工具
 ---

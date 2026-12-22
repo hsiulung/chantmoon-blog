@@ -3,10 +3,10 @@ title: 罪衍．片刻休息
 description: 對魔王徹．曼德沙來說，有幾個人特別難應付。
 pubDate: '2022-06-10'
 tags:
-- 藍月外篇
-- 魔王組
-- BL/R18
-- BL
+- 藍月/外篇
+- 藍月/角色/魔王組
+- 藍月/主題/BL
+- 藍月/主題/R18
 category: 小說/藍月
 series: 藍月
 episode: 9

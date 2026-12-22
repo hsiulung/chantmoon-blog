@@ -72,3 +72,56 @@ export function wordCount(body: string) {
 export function readingMinutes(body: string) {
   return Math.max(1, Math.ceil(wordCount(body) / 400));
 }
+
+// ---- 標籤母子階層 ----
+import { tagHierarchy } from '../config';
+export const tagParts = (t: string) => t.split('/').map(s => s.trim()).filter(Boolean);
+export const tagUrl = (t: string) => '/tags/' + tagParts(t).map(encodeURIComponent).join('/') + '/';
+// 文章有效標籤：手填 tags＋自動 系列/冊名（config 開關）
+export function effectiveTags(p: any): string[] {
+  const tags = [...(p.data.tags || [])];
+  if (tagHierarchy.autoSeriesVolume && p.data.series && p.data.volume) {
+    const auto = `${p.data.series}/${p.data.volume}`;
+    if (!tags.includes(auto)) tags.push(auto);
+  }
+  return tags;
+}
+// 含祖先：藍月/角色/龍 同時屬於 藍月、藍月/角色、藍月/角色/龍（點母含子）
+export function tagAncestors(p: any): Set<string> {
+  const set = new Set<string>();
+  for (const t of effectiveTags(p)) {
+    const parts = tagParts(t);
+    for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join('/'));
+  }
+  return set;
+}
+export const hasTag = (p: any, tag: string) => tagAncestors(p).has(tag);
+// 標籤樹：母→子→孫，count 為含子標籤的文章數；順序依 config tagHierarchy
+export type TagNode = { name: string; path: string; count: number; children: Map<string, TagNode> };
+export function tagTree(posts: any[]): TagNode[] {
+  const roots = new Map<string, TagNode>();
+  const ensure = (map: Map<string, TagNode>, name: string, path: string) => {
+    if (!map.has(name)) map.set(name, { name, path, count: 0, children: new Map() });
+    return map.get(name)!;
+  };
+  for (const p of posts) {
+    for (const path of tagAncestors(p)) {
+      const parts = tagParts(path);
+      let map = roots, node: TagNode | null = null;
+      for (let i = 0; i < parts.length; i++) {
+        node = ensure(map, parts[i], parts.slice(0, i + 1).join('/'));
+        map = node.children;
+      }
+      if (node) node.count++;
+    }
+  }
+  const sortNodes = (nodes: TagNode[], parentPath: string): TagNode[] => {
+    const order = parentPath ? (tagHierarchy.children[parentPath] || []) : tagHierarchy.parents;
+    return nodes.sort((a, b) => {
+      const ia = order.indexOf(a.name), ib = order.indexOf(b.name);
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      return b.count - a.count || a.name.localeCompare(b.name, 'zh-TW');
+    }).map(n => ({ ...n, children: new Map(sortNodes([...n.children.values()], n.path).map(c => [c.name, c])) }));
+  };
+  return sortNodes([...roots.values()], '');
+}

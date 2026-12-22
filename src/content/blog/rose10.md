@@ -3,8 +3,8 @@ title: 女武神，第九話、視線的盡頭
 description: 這次的參觀在龍的安排下很快以簡單的外交參訪模式成行。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 10

@@ -2,7 +2,8 @@
 title: 第九章，無法成眠的夜裡
 description: 某個貴族大小姐的戀愛
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 40

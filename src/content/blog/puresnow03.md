@@ -3,9 +3,9 @@ title: PureSnow．ユキ見たい
 description: '--- 天才與白痴只有一線之隔'
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- 神代雪
-- 由希堤葉
+- 藍月/外篇
+- 藍月/角色/神代雪
+- 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
 episode: 3

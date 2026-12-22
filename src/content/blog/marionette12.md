@@ -2,7 +2,8 @@
 title: 第十一章、凝視著即將墜入深淵的你
 description: 不是所有的傷害都能被原諒
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 12

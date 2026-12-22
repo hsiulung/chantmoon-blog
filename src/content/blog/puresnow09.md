@@ -3,9 +3,9 @@ title: PureSnow．会えない
 description: 命運，時間，以及渾沌。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- BL
-- 神代雪
+- 藍月/外篇
+- 藍月/主題/BL
+- 藍月/角色/神代雪
 category: 小說/藍月
 series: 藍月
 episode: 9

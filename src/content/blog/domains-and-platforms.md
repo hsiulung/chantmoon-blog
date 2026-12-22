@@ -2,7 +2,10 @@
 title: 域名與平台分工
 description: chantmoon 是創作、hsiulung 是個人；每個子域名和平台各有位置。
 pubDate: 2026-12-18
-tags: [域名, 網站, chantmoon]
+tags:
+- 技術/域名
+- 技術/網站
+- 技術/blog
 articleId: T00002
 category: 技術/網站
 ---

@@ -2,7 +2,8 @@
 title: 第十五章、只要仰望便能看見
 description: 請在痛苦的時候呼喚我的名字
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 16

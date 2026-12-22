@@ -3,8 +3,8 @@ title: 六、地獄 UNDER HELL
 description: 如果我活著的我對您會變成記憶，死去的我會變成傷口。我將留在您的身側，融成心底那無法治癒的爛瘡。
 pubDate: '2019-08-18'
 tags:
-- 藍月外篇
-- 魔王組
+- 藍月/外篇
+- 藍月/角色/魔王組
 category: 小說/藍月
 series: 藍月
 episode: 7

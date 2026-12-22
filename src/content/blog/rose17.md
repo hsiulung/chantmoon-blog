@@ -3,8 +3,8 @@ title: 女武神，第十六話、流連
 description: 那小截裙子默默地縮回雕像後。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 17

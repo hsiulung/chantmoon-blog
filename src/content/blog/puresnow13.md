@@ -3,8 +3,8 @@ title: PureSnow．陌生人
 description: 睽違了將近百年了啊。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- 特羅斯
+- 藍月/外篇
+- 藍月/角色/特羅斯
 category: 小說/藍月
 series: 藍月
 episode: 13

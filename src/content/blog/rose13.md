@@ -3,8 +3,8 @@ title: 女武神，第十二話、深夜
 description: 小克說過：「總是注視著白晝的話，可能會忽略夜晚的風景。」
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 13

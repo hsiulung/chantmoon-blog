@@ -2,7 +2,8 @@
 title: 第九章、這位聖者來自深淵
 description: 01. 少女為深淵所誘
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 10

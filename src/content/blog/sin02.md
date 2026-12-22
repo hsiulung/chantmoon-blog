@@ -3,8 +3,8 @@ title: 一、世界 THE WORLD
 description: 一般的孩子學會說話的時候，第一個會的詞是「媽媽」。
 pubDate: '2019-08-18'
 tags:
-- 藍月外篇
-- 魔王組
+- 藍月/外篇
+- 藍月/角色/魔王組
 category: 小說/藍月
 series: 藍月
 episode: 2

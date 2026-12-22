@@ -3,8 +3,8 @@ title: 女武神，第二十三話、朦朧
 description: 接連的勝利為這對即將分別的戀人擠出一段空檔，前往月妃國。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 24

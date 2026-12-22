@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, hasTag, tagAncestors, tagParts, tagUrl } from '../../lib/blog';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const paths = [...new Set(posts.flatMap(p => [...tagAncestors(p)]))];
+  return paths.map(tag => ({
+    params: { tag },
+    props: { posts: posts.filter(p => hasTag(p, tag)) },
+  }));
+}
+const { tag } = Astro.params; const { posts } = Astro.props;
+const parts = tagParts(tag as string);
+const crumbs = parts.map((seg, i) => ({ seg, href: tagUrl(parts.slice(0, i + 1).join('/')) }));
+---
+<Base title={`標籤：${tag}`}>
+<p class="breadcrumb"><a href="/tags/">標籤</a>{crumbs.map((c, i) => <span> / {i < crumbs.length - 1 ? <a href={c.href}>{c.seg}</a> : c.seg}</span>)}</p>
+<h1 class="page-title"># {tag}</h1>
+<p class="breadcrumb">共 {posts.length} 篇{parts.length === 1 ? '（含全部子標籤）' : ''}</p>
+{posts.map((p: any) => <PostCard post={p} />)}</Base>

@@ -2,7 +2,8 @@
 title: 禁止複製測試文
 description: 小說禁止複製功能測試（unlisted，不公開列出）。
 pubDate: 2026-12-19
-tags: [測試]
+tags:
+- 主題/測試
 category: 小說/測試
 unlisted: true
 ---

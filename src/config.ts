@@ -56,10 +56,10 @@ export const categories = {
   sort: { '小說': 'asc' } as Record<string, 'asc' | 'desc'>,
   novelSeries: {
     '藍月': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '南都冒險譚': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '安息者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '安息者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '南都冒險譚': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
   } as Record<string, { cover: string; intro: string; links: { label: string; href: string }[] }>,
 };
 
@@ -102,3 +102,23 @@ export const protection = {
 // ---- 留言（Waline 自架 Vercel＋Neon，免登入）----
 export const waline = { enabled: true, serverURL: 'https://chantmoon-blog-waline.vercel.app' };
 export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', theme: 'auto' };
+
+// ---- 標籤母子階層：標籤寫「母/子」（角色/CP 歸系列之下，如 藍月/角色/龍、藍月/CP/…）；
+// 點母標籤含全部子標籤；標籤雲預設全收合只顯示母，點開展開子。
+// 系列/冊名自動產生（藍月/塔內的王子）不用手填；本篇/外篇手填 tag。
+// AI 研究是技術的子標籤（技術/AI研究）。新子標籤掛既有母下，在這裡加一行即可擴充順序。----
+export const tagHierarchy = {
+  autoSeriesVolume: true, // series＋volume 自動產生 系列/冊名 標籤
+  cloudCollapsed: true, // 標籤雲預設只顯示母標籤
+  parents: ['藍月', '安息者', '南都冒險譚', '南都', '安魂曲', '主題', '技術', '生活'],
+  children: {
+    '藍月': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '安息者': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '南都冒險譚': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '南都': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '安魂曲': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '主題': ['創作感想', '小說雜談', '世界觀', '寫作方法', '公告'],
+    '技術': ['部落格', '工具', '網站', '域名', 'AI研究'],
+    '生活': ['日誌', '週記', '投資筆記'],
+  } as Record<string, string[]>,
+};

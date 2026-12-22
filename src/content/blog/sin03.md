@@ -3,8 +3,8 @@ title: 二、初戀 FIRST LOVE
 description: 前進一步，就是地獄。後退一步，也不會到天堂。有人說，所謂的天堂，是經過地獄之後看見的景象。
 pubDate: '2019-08-18'
 tags:
-- 藍月外篇
-- 魔王組
+- 藍月/外篇
+- 藍月/角色/魔王組
 category: 小說/藍月
 series: 藍月
 episode: 3

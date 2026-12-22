@@ -2,7 +2,8 @@
 title: 第五章、與你相遇在灰色的夢境
 description: 芙妮塔收拾行李完畢，拜別協會宿舍，入住伊羅的人偶街。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 6

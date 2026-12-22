@@ -3,9 +3,9 @@ title: PureSnow．神代の物語
 description: 藍月的IF路線，CP：由希/尤爾，亞德/琉璃，開頭是BG後面是BL 在水之都蘭茵消失前後的事情。 所有事情與主線無關。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- BL
-- 神代雪
+- 藍月/外篇
+- 藍月/主題/BL
+- 藍月/角色/神代雪
 category: 小說/藍月
 series: 藍月
 episode: 6

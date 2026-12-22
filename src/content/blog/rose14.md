@@ -3,8 +3,8 @@ title: 女武神，第十三話、白晝
 description: 「真是對不起，我其實能聽懂魔族語。但我不是故意偷聽的。」
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 14

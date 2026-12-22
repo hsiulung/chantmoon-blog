@@ -2,7 +2,8 @@
 title: 最終章、只給你的鎮魂歌
 description: 天色漸暗，黑沉沉的迷霧再次壓住帝都。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 22

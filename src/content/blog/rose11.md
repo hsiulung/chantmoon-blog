@@ -3,8 +3,8 @@ title: 女武神，第十話、白晝與深夜
 description: 最後一道陽光被地平線吞沒，伴隨著橙紅色夕陽下起微雨。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 11

@@ -3,8 +3,8 @@ title: PureSnow．玫瑰色的夢
 description: 思想沒有色彩，但藏著不讓人看見也是不可能的——
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- 由希堤葉
+- 藍月/外篇
+- 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
 episode: 4

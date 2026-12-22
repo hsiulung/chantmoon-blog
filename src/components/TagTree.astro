@@ -1,0 +1,44 @@
+---
+import { tagUrl, type TagNode } from '../lib/blog';
+const { nodes } = Astro.props as { nodes: TagNode[] };
+const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg>';
+---
+<ul class="tag-tree">
+  {nodes.map(n => (
+    <li>
+      {n.children.size ? (
+        <details>
+          <summary>
+            <span class="chev" set:html={chev} />
+            <a class="tag tag-parent" href={tagUrl(n.path)}># {n.name}</a>
+            <span class="count">{n.count}</span>
+          </summary>
+          <ul class="tag-children">
+            {[...n.children.values()].map(c => (
+              <li>
+                {c.children.size ? (
+                  <details>
+                    <summary>
+                      <span class="chev" set:html={chev} />
+                      <a class="tag" href={tagUrl(c.path)}>{c.name}</a>
+                      <span class="count">{c.count}</span>
+                    </summary>
+                    <div class="tags tag-grandchildren">
+                      {[...c.children.values()].map(g => (
+                        <a class="tag" href={tagUrl(g.path)}>{g.name}<span class="count">{g.count}</span></a>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <span class="tag-row"><a class="tag" href={tagUrl(c.path)}>{c.name}</a><span class="count">{c.count}</span></span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <span class="tag-row"><a class="tag tag-parent" href={tagUrl(n.path)}># {n.name}</a><span class="count">{n.count}</span></span>
+      )}
+    </li>
+  ))}
+</ul>

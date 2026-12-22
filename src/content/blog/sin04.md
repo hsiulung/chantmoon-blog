@@ -3,8 +3,8 @@ title: 三、墜落 FALLING
 description: 要玩弄追求你的人太容易了。
 pubDate: '2019-08-18'
 tags:
-- 藍月外篇
-- 魔王組
+- 藍月/外篇
+- 藍月/角色/魔王組
 category: 小說/藍月
 series: 藍月
 episode: 4

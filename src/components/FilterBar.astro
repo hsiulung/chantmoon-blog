@@ -1,19 +1,36 @@
 ---
-import { getPosts, catParts } from '../lib/blog';
+import { getPosts, catParts, tagTree } from '../lib/blog';
 const posts = await getPosts();
 const cats = [...new Set(posts.map(p => catParts(p.data.category)[0]))];
-const tags = [...new Set(posts.flatMap(p => p.data.tags))];
+const tagNodes = tagTree(posts);
 const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a, b) => b - a);
 ---
 <div class="filter-panel" id="filter-panel" hidden>
   <div class="filter-bar">
     <input id="f-q" type="search" placeholder="搜尋標題、簡介…" aria-label="關鍵字搜尋" />
     <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
-    <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tags.map(t => <option value={t}># {t}</option>)}</select>
+    <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tagNodes.map(n => (
+      <optgroup label={`# ${n.name}（含子標籤）`}>
+        <option value={n.path}># {n.name} 全部</option>
+        {[...n.children.values()].flatMap(c => [
+          <option value={c.path}>{n.name} / {c.name}</option>,
+          ...[...c.children.values()].map(g => <option value={g.path}>{n.name} / {c.name} / {g.name}</option>),
+        ])}
+      </optgroup>))}</select>
     <select id="f-year" aria-label="年份"><option value="">全部年份</option>{years.map(y => <option value={y}>{y}</option>)}</select>
   </div>
-  <div class="tag-chips" aria-label="所有標籤">
-    {tags.map(t => <button class="tag-chip" type="button" data-tag={t}># {t}</button>)}
+  <div class="tag-chips" aria-label="標籤（母標籤含子標籤，箭頭展開）">
+    {tagNodes.map(n => (
+      <span class="tag-chip-group">
+        <button class="tag-chip" type="button" data-tag={n.path}># {n.name}</button>
+        {n.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${n.name} 子標籤`} data-expand={n.path}>▾</button>}
+        <span class="tag-chip-children" hidden data-children={n.path}>
+          {[...n.children.values()].flatMap(c => [
+            <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{c.name}</button>,
+            ...[...c.children.values()].map(g => <button class="tag-chip tag-chip-sub" type="button" data-tag={g.path}>{c.name} / {g.name}</button>),
+          ])}
+        </span>
+      </span>))}
   </div>
   <div id="filter-results"></div>
 </div>
@@ -48,6 +65,9 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
   function ensure(){if(!index){fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){index=d;render()});}else render();}
   [q,cat,tag,year].forEach(function(el){el.addEventListener('input',ensure);});
   chips.forEach(function(c){c.onclick=function(){c.classList.toggle('on');ensure();};});
+  document.querySelectorAll('.tag-expand').forEach(function(b){b.onclick=function(){
+    var box=document.querySelector('[data-children="'+b.dataset.expand+'"]');
+    if(box){box.hidden=!box.hidden;b.textContent=box.hidden?'▾':'▴';}}});
   var heroQ=new URLSearchParams(location.search).get('q');
   if(heroQ){panel.hidden=false;q.value=heroQ;ensure();}
 })();

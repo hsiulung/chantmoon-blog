@@ -2,7 +2,8 @@
 title: 第四章、識時務者為俊傑
 description: 房間內，諾因的戀人路易病懨懨地躺在床上。兩位聖者對坐無語。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 55

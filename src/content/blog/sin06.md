@@ -3,8 +3,8 @@ title: 五、約定 PROMISE
 description: 於是我們暫時離開了世界，有生以來頭一次感覺幸福。
 pubDate: '2019-08-18'
 tags:
-- 藍月外篇
-- 魔王組
+- 藍月/外篇
+- 藍月/角色/魔王組
 category: 小說/藍月
 series: 藍月
 episode: 6

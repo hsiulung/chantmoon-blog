@@ -2,7 +2,8 @@
 title: 最終章，安息之所在
 description: 人偶協會頂樓，會長室。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 51

@@ -3,8 +3,8 @@ title: 女武神，第二十八話、武王
 description: 龍在心浮氣躁的早晨迎來了武鬥祭的決戰。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 29

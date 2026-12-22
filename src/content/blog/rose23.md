@@ -3,8 +3,8 @@ title: 女武神，第二十二話、幽微
 description: 還算平穩的日常，就這樣不講理地緩慢流逝。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 23

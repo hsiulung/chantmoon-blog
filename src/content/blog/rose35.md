@@ -3,10 +3,10 @@ title: 黑玫瑰．年少
 description: 魔族篇的小短篇，龍已經是魔王。
 pubDate: '2020-06-27'
 tags:
-- 藍月外篇
-- 花組
-- BG/R18
-- R18
+- 藍月/外篇
+- 藍月/角色/花組
+- 藍月/主題/BG
+- 藍月/主題/R18
 category: 小說/藍月
 series: 藍月
 episode: 35

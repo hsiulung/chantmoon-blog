@@ -2,7 +2,8 @@
 title: 第十六章、魔女的骨骸
 description: 花了好段時間，一行人終於抵達帝都。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 47

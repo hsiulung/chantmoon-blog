@@ -2,7 +2,8 @@
 title: 第十七章，背叛之花名為白銀
 description: 最初的博爾洛．諾泰夏
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 48

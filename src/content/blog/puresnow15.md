@@ -3,10 +3,10 @@ title: 初雪．琥珀
 description: 多琳在學院餐廳與若伊狹路相逢。
 pubDate: '2022-07-24'
 tags:
-- 藍月外篇
-- 由希
-- BG/R18
-- R18
+- 藍月/外篇
+- 藍月/角色/由希
+- 藍月/主題/BG
+- 藍月/主題/R18
 category: 小說/藍月
 series: 藍月
 episode: 15

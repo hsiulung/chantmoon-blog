@@ -3,8 +3,8 @@ title: 女武神，第一話、紅色惡靈
 description: 若說到滄雨的魔族，浮上人們眼前的，肯定是滄雨的笑面魔王。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 2

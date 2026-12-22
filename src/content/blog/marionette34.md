@@ -2,7 +2,8 @@
 title: 第三章，跨越泥淖來到妳身邊
 description: 四人散步回家，芙蕾雅小跑著進屋子，跟莫尼特老師與薇絲塔打過招呼。艾昂跟在最後，像是雕像一樣安靜。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 34

@@ -2,7 +2,8 @@
 title: 第一章，無法以言語傳遞之物
 description: 黑色的信函終於跨海傳到了遠在西方的島上。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 32

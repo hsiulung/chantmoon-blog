@@ -2,7 +2,9 @@
 title: Waline 部署建議（不公開）
 description: Waline 自架部署步驟與設定建議，內部文件。
 pubDate: 2026-12-19
-tags: [blog, 工具]
+tags:
+- 技術/blog
+- 技術/工具
 category: 技術/工具
 unlisted: true
 ---

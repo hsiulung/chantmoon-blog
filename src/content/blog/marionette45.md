@@ -2,7 +2,8 @@
 title: 第十四章，倖存者的獨白
 description: 艾昂回來後不久，三方很快協調出成果。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 45

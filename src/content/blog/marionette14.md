@@ -2,7 +2,8 @@
 title: 第十三章、地獄之花綻放於深淵
 description: 六年前，伊羅還在洛洛特家工作時，在埃里埃的宴會上第一次見到莉莉雅。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 14

@@ -3,9 +3,9 @@ title: PureSnow．夢的安魂曲
 description: 一開始感覺到的，是無止盡的冰冷。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- BL
-- 神代雪
+- 藍月/外篇
+- 藍月/主題/BL
+- 藍月/角色/神代雪
 category: 小說/藍月
 series: 藍月
 episode: 7

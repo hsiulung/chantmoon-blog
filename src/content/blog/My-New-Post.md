@@ -2,7 +2,8 @@
 title: 使用日記
 description: 圖片 image src [description] [download:bool/string] [width:px] [padding:…
 pubDate: '2022-03-24'
-tags: []
+tags:
+- 生活/日誌
 category: 生活日誌
 episode: 0
 r18: false

@@ -3,8 +3,8 @@ title: 女武神，第二十九話、移動圖書館
 description: 武鬥祭的勝利者能夠得到魔劍。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 30

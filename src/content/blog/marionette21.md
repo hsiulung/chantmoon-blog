@@ -2,7 +2,8 @@
 title: 第二十章、即便染血也想要祈禱
 description: 這幾天，基地因為魔物數量暴增而忙得焦頭爛額。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 21

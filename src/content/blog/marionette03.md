@@ -2,7 +2,8 @@
 title: 第二章、擁抱詛咒直到墮落深淵為止
 description: 那時候的「萊恩．派伊森」
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 3

@@ -2,7 +2,8 @@
 title: 第四章、漫長歲月中即便永恆也終將凋零
 description: 伊羅離開後不久，敲門聲傳來。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 5

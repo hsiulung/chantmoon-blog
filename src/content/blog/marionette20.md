@@ -2,7 +2,8 @@
 title: 第十九章、其名為神之劍
 description: 一千多年前，渡海的六十六位聖者渡海而來。
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 20

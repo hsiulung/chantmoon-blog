@@ -3,7 +3,9 @@ title: 改版日誌
 description: blog 改版完成紀錄與攢批待改清單，內部文件。
 pubDate: 2026-12-19
 updatedDate: 2026-12-19
-tags: [blog, 工具]
+tags:
+- 技術/blog
+- 技術/工具
 category: 技術/工具
 unlisted: true
 ---

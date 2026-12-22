@@ -2,7 +2,9 @@
 title: 開站說明
 description: 琉的大圖書館開張，這裡放技術、工具與創作設定筆記。
 pubDate: 2026-12-18
-tags: [blog, 開站]
+tags:
+- 技術/blog
+- 主題/公告
 articleId: B00001
 category: 公告
 pinned: true

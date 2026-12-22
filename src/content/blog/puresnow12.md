@@ -3,8 +3,8 @@ title: PureSnow．愛做夢的鳥兒
 description: 使用敬語並不是尊敬，不過是疏離而已。
 pubDate: '2012-09-20'
 tags:
-- 藍月外篇
-- 由希堤葉
+- 藍月/外篇
+- 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
 episode: 12

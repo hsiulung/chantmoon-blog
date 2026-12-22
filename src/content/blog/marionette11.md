@@ -2,7 +2,8 @@
 title: 第十章、安息之人的詛咒
 description: 01.終於知曉祝福為何物
 pubDate: '2020-05-10'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 11

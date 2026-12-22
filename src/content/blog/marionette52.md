@@ -2,7 +2,8 @@
 title: 第一章、三分鐘熱度
 description: 春天過去，戴爾城的王宮正在慢慢興建。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 52

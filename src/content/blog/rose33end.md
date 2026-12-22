@@ -3,8 +3,8 @@ title: 女武神，最終話、餘音(完)
 description: 在那之後數月，東西方仍暫時相安無事。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 33

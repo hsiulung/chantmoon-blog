@@ -3,8 +3,8 @@ title: 女武神，第二話、武鬥祭
 description: 在遙遠的神代，五個世界還未合一。
 pubDate: '2019-09-02'
 tags:
-- 藍月外篇
-- 花組
+- 藍月/外篇
+- 藍月/角色/花組
 category: 小說/藍月
 series: 藍月
 episode: 3

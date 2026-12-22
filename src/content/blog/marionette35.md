@@ -2,7 +2,8 @@
 title: 第四章，她的世界即為永恆
 description: 耀眼的陽光灑落諾泰夏的土地，為這片失去三千多日國王的土地迎來新的主人。
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 35

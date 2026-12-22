@@ -2,7 +2,8 @@
 title: 第三章、魔法之都．貝澤爾
 description: 「我想看看這具身體是怎麼製造出來的。」
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/本篇
 category: 小說/安息者
 series: 安息者
 episode: 54
