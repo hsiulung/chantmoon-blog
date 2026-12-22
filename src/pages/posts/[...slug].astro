@@ -124,7 +124,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   <span>{fmt(post.data.pubDate)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
-  {seriesVol && <span>· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {seriesVol && <span class="meta-vol">· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (

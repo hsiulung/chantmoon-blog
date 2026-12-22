@@ -169,8 +169,12 @@ main{max-width:1280px;margin:0 auto;padding:1.4rem 1rem 3.5rem}
 .read-more .arrow{display:inline-block;transition:transform .15s}
 .post:hover .read-more{color:#5c4718;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .post:hover .read-more .arrow{transform:translateX(4px)}
-.meta{color:var(--muted);font-size:.85rem;letter-spacing:.06em;display:flex;gap:.6rem;align-items:center}
-.meta::after{content:"";flex:0 0 42px;height:1px;background:var(--gold-soft)}
+.meta{color:var(--muted);font-size:.85rem;letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center}
+.meta>*{flex:0 0 auto;white-space:nowrap}
+.meta>.meta-vol{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.meta::after{content:"";flex:1 1 24px;min-width:0;height:1px;background:var(--gold-soft)}
+.vol-short{display:none}
+@media (max-width:700px){.vol-full{display:none}.vol-short{display:inline}.meta::after{display:none}}
 .tags{display:flex;gap:.45rem;flex-wrap:wrap;position:relative;z-index:2}
 .tag{display:inline-block;position:relative;z-index:2;border:1px solid var(--gold);color:#8a7140;background:rgba(182,154,92,.08);
   border-radius:999px;padding:.08rem .75rem;font-size:.82rem;font-weight:500;text-decoration:none;transition:.15s}
@@ -297,7 +301,7 @@ html[data-theme="dark"] .ctl-btn{color:#d8c08a}
 #to-top.show{opacity:1;pointer-events:auto}
 #to-top:hover{background:var(--gold);color:#fff}
 .pin-icon{width:15px;height:15px;vertical-align:-2px}
-.series-badge-chip{color:#fff;font-weight:700;font-size:.78rem;border-radius:6px;padding:.14rem .55rem;text-decoration:none;letter-spacing:.04em}
+.series-badge-chip{display:inline-flex;align-items:center;gap:.3rem;flex:none;white-space:nowrap;color:#fff;font-weight:700;font-size:.78rem;border-radius:6px;padding:.14rem .55rem;text-decoration:none;letter-spacing:.04em}
 .series-badge-chip:hover{filter:brightness(1.15)}
 .r18-badge{background:#9c3533;color:#fff;font-weight:700;font-size:.75rem;border-radius:999px;padding:.08rem .6rem;letter-spacing:.06em}
 .id-badge{color:#8a7140;font-weight:700;font-size:.8rem;letter-spacing:.08em}

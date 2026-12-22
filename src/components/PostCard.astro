@@ -32,7 +32,7 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
   {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
   <span>{fmt(post.data.pubDate)}</span>
   {!badge && <><span>·</span><a class="cat-link" href={catUrl(parts)}>{parts.join(' / ')}</a></>}
-  {seriesVol && <span>· {seriesVol}{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {seriesVol && <span class="meta-vol">· {seriesVol}{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h2><a href={path}>{post.data.title}</a></h2>
 <p>{post.data.description}</p>
