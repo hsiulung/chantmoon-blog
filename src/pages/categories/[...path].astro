@@ -79,17 +79,17 @@ const groupsOf = (name: string) => {
         <div class="series-title-row"><span class="series-moon" aria-hidden="true"></span><h2 class="series-name"><a class="series-card-link" href={catUrl(['小說', name])}>{info?.title || name}</a></h2>{info?.status && <span class="series-status">{info.status}</span>}</div>
         {info?.quote && <p class="series-quote">{info.quote}</p>}
         {info?.intro && <p class="series-intro">{info.intro}</p>}
-        {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>#{c.replace(/\s+/g, '')}</span>)}</div>}
-        {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
-      </div>
-      {(info?.cover || info?.wiki) && <div class="series-card-side">
-        {info?.cover && <a class="series-logo" style={`--card-c:${seriesBadge[name]?.color || '#274b73'}`} href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 封面`} />{info?.lengthTag && <span class={`series-length-tag ${lengthClass(info.lengthTag)}`}>{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>}
         <div class="series-icon-row">
           {info?.wiki && <a class="series-icon-link" href={info.wiki} title="前往 WIKI"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>WIKI</a>}
           {info?.ebook
             ? <a class="series-icon-link" href={info.ebook} title="電子書"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>電子書</a>
             : <span class="series-icon-link is-empty" title="電子書連結待填"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>電子書</span>}
         </div>
+        {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>#{c.replace(/\s+/g, '')}</span>)}</div>}
+        {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
+      </div>
+      {(info?.cover || info?.wiki) && <div class="series-card-side">
+        {info?.cover && <a class="series-logo" style={`--card-c:${seriesBadge[name]?.color || '#274b73'}`} href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 封面`} />{info?.lengthTag && <span class={`series-length-tag ${lengthClass(info.lengthTag)}`}>{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>}
       </div>}
     </div>
     {groupsOf(name).map(([group, vols]) => (
