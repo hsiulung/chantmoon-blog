@@ -8,7 +8,7 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
 <div class="filter-panel" id="filter-panel" hidden>
   <div class="filter-head"><span>搜尋篩選</span><span class="filter-actions"><button id="f-clear" type="button">清除全部</button><button id="f-close" type="button" aria-label="關閉篩選">✕ 關閉</button></span></div>
   <div class="filter-bar">
-    <input id="f-q" type="search" placeholder="搜尋標題、簡介…" aria-label="關鍵字搜尋" />
+    <input id="f-q" type="search" placeholder="搜尋標題、內文、標籤…" aria-label="關鍵字搜尋" />
     <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
     <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tagNodes.map(n => (
       <optgroup label={`# ${n.name}（含子標籤）`}>
@@ -61,10 +61,11 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
   function selectedTags(){return chips.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.dataset.tag})}
   function render(){
     if(!index)return;
-    var kw=q.value.trim().toLowerCase(),sel=selectedTags();
-    if(!kw&&!cat.value&&!tag.value&&!year.value&&!sel.length){box.innerHTML='';return;}
+    var kws=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),sel=selectedTags();
+    if(!kws.length&&!cat.value&&!tag.value&&!year.value&&!sel.length){box.innerHTML='';return;}
     var hits=index.filter(function(p){
-      return (!kw||(p.title+' '+p.description).toLowerCase().includes(kw))
+      if(!p._hay)p._hay=(p.text||(p.title+' '+p.description)).toLowerCase();
+      return kws.every(function(kw){return p._hay.includes(kw)})
         &&(!cat.value||p.category.split('/')[0].trim()===cat.value)
         &&(!tag.value||p.tags.includes(tag.value))
         &&sel.every(function(t){return p.tags.includes(t)})
