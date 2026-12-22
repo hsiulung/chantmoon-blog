@@ -11,6 +11,7 @@ episode: 961
 volume: 後傳・魔王陛下的未婚妻
 r18: true
 unlisted: false
+draft: true
 ---
 
 ## 03、往事 [R18]

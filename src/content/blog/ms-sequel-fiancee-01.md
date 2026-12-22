@@ -10,6 +10,7 @@ episode: 959
 volume: 後傳・魔王陛下的未婚妻
 r18: false
 unlisted: false
+draft: true
 ---
 
 ## 01、契約

@@ -139,3 +139,38 @@ export const seriesDisplay: Record<string, string> = {
   '藍月': '藍月傳說', '南都冒險譚': '南都冒險譚', '獻給人偶的安魂曲': '獻給人偶的安魂曲',
   '冥王的契約渡鴉': '冥王的契約渡鴉', '坎提西諾爾': '坎提西諾爾', '費南伊連的新娘': '費南伊連的新娘',
 };
+
+// ---- 子篇章群組：冊/篇名第一層下再分子篇章（琉 2026-12-22 定）----
+// match：volume 名清單；titlePrefix：標題開頭（同 volume 拆子篇用）；excludeTitlePrefix：排除標題開頭
+export const volumeGroups: Record<string, { group: string; items: { label: string; badges?: string[]; subs: { label: string; match?: string[]; titlePrefix?: string; excludeTitlePrefix?: string; titleRegex?: string }[] }[] }[]> = {
+  '藍月': [{ group: '外傳', items: [
+    { label: '罪詠 × 罪衍', badges: ['BL'], subs: [
+      { label: '罪詠', match: ['罪詠 × 罪衍'], titleRegex: '^(零|一|二|三|四|五|六|七)、' },
+      { label: '罪衍・第一篇 片刻休息', titlePrefix: '罪衍，第一篇' },
+      { label: '罪衍・第二篇 引誘', titlePrefix: '罪衍，第二篇' },
+      { label: '罪衍・第三篇 深淵的凝視', titlePrefix: '罪衍，第三篇' },
+      { label: '罪衍・第四篇 帝國之花的餘香', titlePrefix: '罪衍，第四篇' },
+      { label: '罪衍・永夜的華爾滋', titlePrefix: '罪衍．永夜的華爾滋' },
+      { label: '罪衍・悠久之暗', titlePrefix: '罪衍．悠久之暗' },
+      { label: '犬與貓', titlePrefix: '犬與貓' } ] },
+    { label: '風之華', subs: [{ label: '風之華', match: ['風之華'] }] },
+  ] }, { group: '後傳', items: [
+    { label: '異端精靈與無名龍王', badges: ['GL'], subs: [
+      { label: '異端精靈與無名龍王', match: ['後傳・異端精靈與無名龍王'], excludeTitlePrefix: '後傳・此愛異端' },
+      { label: '此愛異端', titlePrefix: '後傳・此愛異端' } ] },
+    { label: '常悠的龍妃大人', subs: [
+      { label: '常悠的龍妃大人', match: ['後傳・常悠的龍妃大人', '後傳・常悠的龍妃大人系列'] },
+      { label: '常悠龍妃的睡眠', match: ['後傳・常悠龍妃的睡眠'] },
+      { label: '龍的溫柔捕獵法', match: ['後傳・龍的溫柔捕獵法'] } ] },
+    { label: '魔王陛下想要退休', subs: [
+      { label: '魔王陛下的休息日', match: ['後傳・魔王陛下的休息日'] },
+      { label: '聖女大人的煩惱', match: ['後傳・聖女大人的煩惱'] },
+      { label: '魔族大皇后的八卦指南', match: ['後傳・魔族大皇后的八卦指南'] } ] },
+    { label: '神之子與魔女', subs: [
+      { label: '神之子的戀愛學分', titlePrefix: '後傳・神之子的戀愛學分' },
+      { label: '神之子來自深淵', titlePrefix: '後傳・神之子來自深淵' } ] },
+  ] }],
+  '獻給人偶的安魂曲': [{ group: '外傳', items: [
+    { label: '番外與設定短篇', subs: [{ label: '番外與設定短篇', match: ['番外與設定短篇'] }] },
+  ] }],
+};

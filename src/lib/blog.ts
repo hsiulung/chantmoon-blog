@@ -48,7 +48,7 @@ export function themeBadges(p: any): string[] {
     if (['BL', 'GL', 'BG', 'R18', 'R15'].includes(last) && !out.includes(last)) out.push(last);
   }
   if (p.data.r18 && !out.includes('R18')) out.unshift('R18');
-  return out.sort((a, b) => (a === 'R18' ? -1 : b === 'R18' ? 1 : 0));
+  const rank = (x: string) => x === 'R18' ? 0 : x === 'R15' ? 1 : 2; return out.sort((a, b) => rank(a) - rank(b));
 }
 // 手機版系列/冊名簡寫，避免長名擠壓（南都外傳、藍月後傳、安魂曲外傳…）
 export function shortVolume(p: any): string {

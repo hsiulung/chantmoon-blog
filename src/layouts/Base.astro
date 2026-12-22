@@ -321,7 +321,7 @@ html[data-theme="dark"] .id-badge{color:#d8c08a}
 .cat-list summary::-webkit-details-marker{display:none}
 .chev{width:14px;height:14px;display:inline-grid;place-items:center;flex:none;transition:transform .25s;color:var(--muted,#8a7140);opacity:.75}
 .chev svg{width:12px;height:12px}
-.cat-list details[open]>summary .chev,.volume[open]>summary .chev,.archive-year[open]>summary .chev{transform:rotate(90deg)}
+.series-group[open]>summary .chev,.cat-list details[open]>summary .chev,.volume[open]>summary .chev,.archive-year[open]>summary .chev{transform:rotate(90deg)}
 .hero-split{max-width:1280px;margin:2.2rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;text-align:left}
 .hero-split h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:.16em;margin:.4rem 0}
 .hero-split .kicker{letter-spacing:.42em;font-size:.72rem;color:var(--gold);font-weight:700}
@@ -381,7 +381,7 @@ article.body img{cursor:zoom-in}
 .series-group .volume{margin-left:.2rem;border-bottom:1px dashed var(--border)}
 
 
-.chapter-list{list-style:none;margin:.1rem 0 .7rem;padding:0 0 0 1.35rem}
+.sub-volume{margin-left:1.35rem}.sub-volume summary{font-size:.98rem;padding:.4rem 0}.series-group>summary{cursor:pointer;list-style:none;display:flex;gap:.45rem;align-items:center}.series-group>summary::-webkit-details-marker{display:none}.chapter-list{list-style:none;margin:.1rem 0 .7rem;padding:0 0 0 1.35rem}
 .chapter-list a{color:var(--ink-soft);text-decoration:none}.chapter-list a:hover{color:var(--teal);text-decoration:underline;text-decoration-color:var(--gold)}
 .chapter-list li.last-read{background:rgba(182,154,92,.14);border-radius:8px;padding-left:.5rem;margin-left:-.5rem}
 .chapter-list li.last-read a{font-weight:700;color:var(--ink)}

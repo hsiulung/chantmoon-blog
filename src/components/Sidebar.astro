@@ -87,7 +87,7 @@ const icons: Record<string, string> = {
                         </summary>
                         <ul class="sub-list part-list">
                           {partCounts.get(sub)!.map(([tag, label, c]) => (
-                            <li><a href={tagUrl(`${sub}/${tag}`)}>{label}</a><span class="count">{c}</span></li>
+                            <li><a href={`${catUrl([top, sub])}#group-${label}`}>{label}</a><span class="count">{c}</span></li>
                           ))}
                         </ul>
                       </details>
