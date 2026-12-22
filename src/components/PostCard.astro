@@ -1,8 +1,10 @@
 ---
 import { catParts, catUrl, fmt, tagUrl, tagLabel } from '../lib/blog';
-import { list } from '../config';
+import { list, volumeOrder } from '../config';
 const { post } = Astro.props;
 const parts = catParts(post.data.category);
+const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
+const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 ---
 <article class="post">
 {list.showThumbnail && post.data.heroImage && <img class="post-thumb" src={post.data.heroImage} alt="" loading="lazy" />}
@@ -12,7 +14,7 @@ const parts = catParts(post.data.category);
   <span>{fmt(post.data.pubDate)}</span>
   <span>·</span>
   <a class="cat-link" href={catUrl(parts)}>{parts.join(' / ')}</a>
-  {post.data.series && <span>· {post.data.series}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}${volLabel}` : ''}{volIdx >= 0 && post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
 <p>{post.data.description}</p>

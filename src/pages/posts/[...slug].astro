@@ -56,7 +56,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   <span>{fmt(post.data.pubDate)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
-  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}${volLabel}` : ''}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}${volLabel}` : ''}{volIdx >= 0 && post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (

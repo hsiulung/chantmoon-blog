@@ -7,9 +7,9 @@ tags:
 category: 小說/南都冒險譚
 series: 南都冒險譚
 episode: 403
-volume: 南都系列外傳
+volume: 南都冒險譚外傳
 r18: true
-unlisted: true
+unlisted: false
 ---
 > 「親愛的魔女小姐」第十一點五話。
 

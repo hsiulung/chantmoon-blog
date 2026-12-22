@@ -7,9 +7,9 @@ tags:
 category: 小說/南都冒險譚
 series: 南都冒險譚
 episode: 401
-volume: 南都系列外傳
+volume: 南都冒險譚外傳
 r18: true
-unlisted: true
+unlisted: false
 ---
 完成時間：2026年10月 / 最後修改日：2026年12月 / 字數：16,639
 

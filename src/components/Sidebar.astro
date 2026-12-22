@@ -1,11 +1,21 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import { authorLinks, waline, seriesIcons, seriesDisplay } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
 const recent = posts.slice(0, 5);
+// 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
+const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'],['系列簡介','系列簡介']] as const;
+const partCounts = new Map<string, [string, string, number][]>();
+for (const [top, node] of tree) {
+  if (top !== '小說') continue;
+  for (const sub of node.subs.keys()) {
+    const rows = partDefs.map(([tag, label]) => [tag, label, posts.filter(p => p.data.tags.includes(`${sub}/${tag}`)).length] as [string,string,number]).filter(r => r[2] > 0);
+    if (rows.length > 1) partCounts.set(sub, rows);
+  }
+}
 const icons: Record<string, string> = {
   home: '<path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3z"/>',
   note: '<path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.5V8h4.5zM8 12h8v2H8zm0 4h8v2H8z"/>',
@@ -46,7 +56,23 @@ const icons: Record<string, string> = {
               </summary>
               <ul class="sub-list">
                 {[...node.subs.entries()].map(([sub, n]) => (
-                  <li><a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span></li>
+                  <li class="sub-item">
+                    {partCounts.has(sub) ? (
+                      <details open={sub === '藍月'}>
+                        <summary>
+                          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
+                          <a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span>
+                        </summary>
+                        <ul class="sub-list part-list">
+                          {partCounts.get(sub)!.map(([tag, label, c]) => (
+                            <li><a href={tagUrl(`${sub}/${tag}`)}>{label}</a><span class="count">{c}</span></li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <span class="sub-row"><a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span></span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </details>
