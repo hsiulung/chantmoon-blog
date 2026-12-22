@@ -154,6 +154,14 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
       { label: '罪衍・悠久之暗', titlePrefix: '罪衍．悠久之暗' },
       { label: '犬與貓', titlePrefix: '犬與貓' } ] },
     { label: '風之華', subs: [{ label: '風之華', match: ['風之華'] }] },
+    { label: '女武神的黑玫瑰', subs: [
+      { label: '女武神', titlePrefix: '女武神，' },
+      { label: '黑玫瑰．夢魘', titlePrefix: '黑玫瑰．夢魘' },
+      { label: '黑玫瑰．年少', titlePrefix: '黑玫瑰．年少' },
+      { label: '黑玫瑰．在晨曦中等待', titlePrefix: '黑玫瑰．在晨曦中等待' } ] },
+    { label: 'Pure Snow', subs: [
+      { label: 'Pure Snow', titlePrefix: 'PureSnow．' },
+      { label: '初雪', titlePrefix: '初雪．' } ] },
   ] }, { group: '後傳', items: [
     { label: '異端精靈與無名龍王', badges: ['GL'], subs: [
       { label: '異端精靈與無名龍王', match: ['後傳・異端精靈與無名龍王'], excludeTitlePrefix: '後傳・此愛異端' },
@@ -169,6 +177,14 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
     { label: '神之子與魔女', subs: [
       { label: '神之子的戀愛學分', titlePrefix: '後傳・神之子的戀愛學分' },
       { label: '神之子來自深淵', titlePrefix: '後傳・神之子來自深淵' } ] },
+  ] }],
+  '南都冒險譚': [{ group: '外傳', items: [
+    { label: '南都冒險譚外傳', subs: [
+      { label: '魔女閣下的安眠藥方', titleRegex: '^\\[外傳01\\]' },
+      { label: '我們的英雄王', titleRegex: '^\\[外傳02\\]' },
+      { label: '消失的那三日', titleRegex: '^\\[外傳03\\]' },
+      { label: '影之精靈王：諾姆．萊茵斯外傳', titleRegex: '^\\[外傳04\\]' },
+      { label: '賽西亞的長夜', titleRegex: '^\\[外傳05\\]' } ] },
   ] }],
   '獻給人偶的安魂曲': [{ group: '外傳', items: [
     { label: '番外與設定短篇', subs: [{ label: '番外與設定短篇', match: ['番外與設定短篇'] }] },
