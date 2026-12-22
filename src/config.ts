@@ -60,8 +60,8 @@ export const categories = {
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '冥王的契約渡鴉': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '坎提西諾爾': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '費南伊連的新娘': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '坎提西諾爾': { cover: '', eyebrow: 'CANTISYNOR', title: '坎提西諾爾', status: '三部曲完結・約 20–30 萬字', quote: '「被背叛踐踏的魔族毒師遇見神族完美繼承人；多年後，家族少女亦戴起責任的面具。」', intro: '《藍月》衍生破籠三部曲：籠中鳥（BL・換攻）、雪櫻 Out of Cage 與 Canary（BG・乙女向），含番外與特典。', chips: ['奇幻','戀愛','BL','BG','完結','換攻','傲嬌女伯爵','破籠自由'], wiki: '', lengthTag: '中長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
+    '費南伊連的新娘': { cover: '', eyebrow: 'BRIDE OF FENAN ILIEN', title: '費南伊連的新娘', status: '三部曲與後傳完結・約 20–30 萬字', quote: '「一場沒有新郎的政治聯姻婚禮上，遭全國漫不經心相待的新娘卻異常平靜。」', intro: '長篇商業委託：原作與大綱抹茶雪酪、小說撰寫森千琉。從異國王宮試探、五十四日孤城防衛到返國復興加冕。', chips: ['長篇委託','宮廷權謀','戀愛','BG','大女主','完結','原作抹茶雪酪'], wiki: '', lengthTag: '長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
   } as Record<string, { cover: string; intro: string; eyebrow?: string; title?: string; status?: string; quote?: string; chips?: string[]; wiki?: string; lengthTag?: string; badge?: string; ebook?: string; links: { label: string; href: string }[] }>,
 };
 
@@ -70,13 +70,15 @@ export const volumeOrder: Record<string, string[]> = {
   '藍月': ['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市', '混沌之子', '不滅的龍', '水都的亡靈', '聖女的回歸', '掌心裡的暖陽', '黎明的號角', '遲暮的獅子', '奧羅拉的晨曦', '深淵的凝視', '群魔的盛宴', '霧都的紅色惡靈', '滄雨的魔王陛下', '神代的終焉'],
   '獻給人偶的安魂曲': ['人偶王子與夏之公主', '獻給您的鎮魂歌', '只為你盛開的人造花', '其名為神之劍', '最後的聖者', '聖者的漫步'],
   '南都冒險譚': ['遺失的聖劍', '親愛的瑟爾芬陛下', '安息之森的魔女閣下', '親愛的魔女小姐', '黑街二部曲'],
+  '坎提西諾爾': ['Cageling 籠中鳥', '雪櫻 Out of Cage', 'Canary 金絲雀'],
+  '費南伊連的新娘': ['海利王宮與毒茶篇', '五十四日守城與帝國玫瑰軍團篇', '返國政變與女王加冕篇'],
 };
 
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
 export const articleId = {
   enabled: true,
   digits: 5,
-  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '獻給人偶的安魂曲': 'M', '南都冒險譚': 'S' } as Record<string, string>,
+  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '獻給人偶的安魂曲': 'M', '南都冒險譚': 'S', '坎提西諾爾': 'K', '費南伊連的新娘': 'F' } as Record<string, string>,
   byCategory: { '工具': 'T', '技術': 'T', '日誌': 'D', '生活日誌': 'D' } as Record<string, string>,
   default: 'B',
 };
@@ -112,11 +114,14 @@ export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', t
 export const tagHierarchy = {
   autoSeriesVolume: false, // 各冊不顯示在 TAG（琉 2026-12-22 定）
   cloudCollapsed: true, // 標籤雲預設只顯示母標籤
-  parents: ['藍月', '獻給人偶的安魂曲', '南都冒險譚', '南都', '安魂曲', '主題', '技術', '生活'],
+  parents: ['藍月', '獻給人偶的安魂曲', '南都冒險譚', '坎提西諾爾', '費南伊連的新娘', '委託與二創', '南都', '安魂曲', '主題', '技術', '生活'],
   children: {
     '藍月': ['本篇', '外篇', '後傳', '系列簡介', '角色', 'CP', '主題'],
     '獻給人偶的安魂曲': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '南都冒險譚': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '坎提西諾爾': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '費南伊連的新娘': ['本篇', '後傳', '系列簡介', '角色', 'CP', '主題'],
+    '委託與二創': ['委託', '二創'],
     '南都': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '安魂曲': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '主題': ['創作感想', '小說雜談', '世界觀', '寫作方法', '公告'],
@@ -177,7 +182,7 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
     { label: '魔王陛下想要退休', subs: [
       { label: '魔王陛下的休息日', match: ['後傳・魔王陛下的休息日'] },
       { label: '聖女大人的煩惱', match: ['後傳・聖女大人的煩惱'] },
-      { label: '魔族大皇后的八卦指南', match: ['後傳・魔族大皇后的八卦指南'] } ] },
+      { label: '騎士團長的勳章', match: ['後傳・騎士團長的勳章'] } ] },
     { label: '神之子與魔女', subs: [
       { label: '神之子的戀愛學分', titlePrefix: '後傳・神之子的戀愛學分' },
       { label: '神之子來自深淵', titlePrefix: '後傳・神之子來自深淵' } ] },
@@ -192,5 +197,11 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
   ] }],
   '獻給人偶的安魂曲': [{ group: '外傳', items: [
     { label: '番外與設定短篇', subs: [{ label: '番外與設定短篇', match: ['番外與設定短篇'] }] },
+  ] }],
+  '坎提西諾爾': [{ group: '外傳', items: [
+    { label: '前傳與番外', subs: [
+      { label: '莎洛美的贈禮', titlePrefix: '莎洛美的贈禮' },
+      { label: 'Canary SP', titlePrefix: 'Canary SP．' },
+      { label: '深い森・豆腐', titlePrefix: '深い森・豆腐' } ] },
   ] }],
 };

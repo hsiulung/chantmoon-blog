@@ -4,7 +4,7 @@ description: 水之都的魔法工藝年會前一天。
 pubDate: '2012-09-20'
 tags:
 - 藍月/外篇
-- 藍月/主題/BL
+- 藍月/主題/BG
 - 藍月/角色/神代雪
 category: 小說/藍月
 series: 藍月

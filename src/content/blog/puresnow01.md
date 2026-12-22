@@ -4,6 +4,7 @@ description: 我們的開始是有點莫名其妙的，就跟我們兩人走到�
 pubDate: '2012-09-20'
 tags:
 - 藍月/外篇
+- 藍月/主題/BG
 - 藍月/角色/由希堤葉
 category: 小說/藍月
 series: 藍月
