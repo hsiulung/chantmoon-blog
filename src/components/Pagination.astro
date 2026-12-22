@@ -1,14 +1,28 @@
 ---
 const { current, total } = Astro.props;
 const href = (n: number) => n === 1 ? '/' : `/${n}/`;
-const pages = Array.from({ length: total }, (_, i) => i + 1);
+// 只顯示目前所在的 9 頁頁碼窗（1–9、10–18、19–27……）。
+const start = Math.min(Math.floor((current - 1) / 9) * 9 + 1, Math.max(1, total - 8));
+const end = Math.min(start + 8, total);
+const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+const prevTen = Math.max(1, current - 10);
+const nextTen = Math.min(total, current + 10);
 ---
 {total > 1 && (
 <nav class="pagination" aria-label="分頁">
-  {current > 1 && <a class="page-btn" href={href(current - 1)} aria-label="上一頁">‹</a>}
+  {current > 1
+    ? <a class="page-btn page-jump" href={href(prevTen)} aria-label="上十頁">&lt;&lt;</a>
+    : <span class="page-btn page-jump disabled" aria-hidden="true">&lt;&lt;</span>}
+  {current > 1
+    ? <a class="page-btn" href={href(current - 1)} aria-label="上一頁">&lt;</a>
+    : <span class="page-btn disabled" aria-hidden="true">&lt;</span>}
   {pages.map(n => n === current
     ? <span class="page-btn current page-num" aria-current="page">{n}</span>
     : <a class="page-btn page-num" href={href(n)}>{n}</a>)}
-  <span class="page-info">第 {current} / {total} 頁</span>
-  {current < total && <a class="page-btn" href={href(current + 1)} aria-label="下一頁">›</a>}
+  {current < total
+    ? <a class="page-btn" href={href(current + 1)} aria-label="下一頁">&gt;</a>
+    : <span class="page-btn disabled" aria-hidden="true">&gt;</span>}
+  {current < total
+    ? <a class="page-btn page-jump" href={href(nextTen)} aria-label="下十頁">&gt;&gt;</a>
+    : <span class="page-btn page-jump disabled" aria-hidden="true">&gt;&gt;</span>}
 </nav>)}
