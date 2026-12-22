@@ -133,7 +133,7 @@ export const tagHierarchy = {
 // ---- 六大系列顯示名與圖示（分類列/系列卡用，琉可直接改圖示）----
 export const seriesIcons: Record<string, string> = {
   '藍月': '☾', '藍月傳說': '☾', '南都冒險譚': '⚔', '獻給人偶的安魂曲': '♪',
-  '冥王的契約渡鴉': '🪶', '坎提西諾爾': '❄', '費南伊連的新娘': '🌹',
+  '冥王的契約渡鴉': '🪶', '坎提西諾爾': '🌸', '費南伊連的新娘': '🌹',
 };
 export const seriesBadge: Record<string, { label: string; color: string }> = {
   '藍月': { label: '藍月', color: '#274b73' }, '南都冒險譚': { label: '南都', color: '#1f5c50' },
