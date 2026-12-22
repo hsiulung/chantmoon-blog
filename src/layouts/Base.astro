@@ -14,6 +14,7 @@ const navIcons: Record<string, string> = {
   game: '<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/>',
   tool: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
   rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
 };
 ---
 <!doctype html>
@@ -456,7 +457,7 @@ nav.main a,.works-btn{height:34px;display:inline-flex;align-items:center;padding
 .toc a.active{color:var(--ink);font-weight:900;border-bottom:1.5px solid var(--gold)}
 .toc li a{display:flex;align-items:baseline;gap:.5rem;white-space:nowrap}
 .toc-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-.toc-num{margin-left:auto;color:var(--gold-text);font-size:.78rem;font-weight:700;flex:none}
+.toc-num{color:var(--gold-text);font-size:.78rem;font-weight:700;flex:none}
 @media (min-width:901px){
   article.body:has(.toc){padding-right:calc(clamp(1.3rem,5vw,3rem) + 196px)}
   .toc{float:right;width:168px;margin:.15rem -196px 1rem 1.2rem;position:sticky;top:72px}
@@ -662,7 +663,7 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
 <main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
 <footer class="site"><div class="foot-line">
   <span>© 森千琉</span><span aria-hidden="true">·</span>
-  <a href="https://chantmoon.loc.cc/">森千琉的書房</a><span aria-hidden="true">·</span>
+  <a href="https://chantmoon.loc.cc/">個人網站</a><span aria-hidden="true">·</span>
   <a href="/rss.xml">RSS 訂閱</a>
   {footerAdminLinks.map(l => <><span aria-hidden="true">·</span><a href={l.href}>{l.label.replace(' 管理','').replace(' 後台','')}</a></>)}
 </div></footer>

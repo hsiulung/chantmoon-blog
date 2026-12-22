@@ -22,6 +22,7 @@ export const list = {
 // icon：book 書 / game 遊戲 / tool 工具 / rss 訂閱（頁首小圖＋簡短文字，比照主站）
 export const worksMenu = [
   { label: '小說創作', href: 'https://chantmoon.loc.cc/', disabled: false, icon: 'book' },
+  { label: '個人網站', href: 'https://chantmoon.loc.cc/', disabled: false, icon: 'home' },
   { label: '遊戲作品', href: '', disabled: true, icon: 'game' },
   { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false, icon: 'tool' },
 ];

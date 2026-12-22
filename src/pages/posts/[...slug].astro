@@ -12,12 +12,18 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const parts = catParts(post.data.category);
 const crumbs = parts.map((seg: string, i: number) => ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>`).join('');
-// TOC：重複標題去重（留第一個）；編號拆出靠右顯示，標題單行截斷
+// TOC：重複標題去重（留第一個）；編號在前、標題在後，單行截斷
 const tocSeen = new Set<string>();
 const toc = headings.filter(h => (h.depth === 2 || h.depth === 3) && h.text.trim() !== '目錄')
   .filter(h => { const k = h.text.trim(); if (tocSeen.has(k)) return false; tocSeen.add(k); return true; })
-  .map(h => { const m = h.text.trim().match(/^([0-9]+[\.、．]?|第[^\s]{1,6}[話章節回])\s*(.*)$/);
-    return { ...h, num: m ? m[1].replace(/\.$/, '') : '', label: m && m[2] ? m[2] : h.text.trim() }; });
+  .map(h => {
+    const text = h.text.trim();
+    const prefix = text.match(/^([0-9]+[\.、．]?|第[一二三四五六七八九十百千零〇兩0-9]+[話章節回])[\s、．.:：-]*(.*)$/);
+    if (prefix) return { ...h, num: prefix[1].replace(/[\.、．]$/, ''), label: prefix[2] || '' };
+    const suffix = text.match(/^(.+?)\s*[·・]\s*([0-9]+)$/);
+    if (suffix) return { ...h, num: suffix[2], label: suffix[1] };
+    return { ...h, num: '', label: text };
+  });
 
 const all = assignIds(await getCollection('blog'))
   .filter(p => !p.data.unlisted && !p.data.draft)
@@ -76,7 +82,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="toc-toggle-text">收合</span>
       </button>
     </div>
-    <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}><span class="toc-label">{h.label}</span>{h.num && <span class="toc-num">{h.num}</span>}</a></li>)}</ul>
+    <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}>{h.num && <span class="toc-num">{h.num}</span>}<span class="toc-label">{h.label}</span></a></li>)}</ul>
   </nav>)}
 <Content />
 <script is:inline>
