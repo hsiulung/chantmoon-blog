@@ -319,9 +319,9 @@ html[data-theme="dark"] .id-badge{color:#d8c08a}
 .author-icons svg{width:16px;height:16px;fill:currentColor}
 .cat-list summary{list-style:none}
 .cat-list summary::-webkit-details-marker{display:none}
-.chev{width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .25s;color:#8a7140}
-.chev svg{width:11px;height:11px}
-.cat-list details[open] .chev{transform:rotate(90deg)}
+.chev{width:14px;height:14px;display:inline-grid;place-items:center;flex:none;transition:transform .25s;color:var(--muted,#8a7140);opacity:.75}
+.chev svg{width:12px;height:12px}
+.cat-list details[open]>summary .chev,.volume[open]>summary .chev,.archive-year[open]>summary .chev{transform:rotate(90deg)}
 .hero-split{max-width:1280px;margin:2.2rem auto 0;padding:0 1.25rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;text-align:left}
 .hero-split h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:.16em;margin:.4rem 0}
 .hero-split .kicker{letter-spacing:.42em;font-size:.72rem;color:var(--gold);font-weight:700}
@@ -373,19 +373,24 @@ article.body img{cursor:zoom-in}
 .archive-month h3{font-size:1rem;color:#8a7140;margin:.7rem 0 .3rem}
 .archive-month ul{list-style:none;margin:0;padding:0 0 0 .4rem;border-left:1px solid var(--gold-soft)}
 .archive-month li{margin:.3rem 0;padding-left:.8rem}
-.volume summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1rem 0 .4rem}
+.volume summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.05rem;list-style:none;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:0;padding:.55rem 0}
 .volume summary::-webkit-details-marker{display:none}
-.series-group{margin:.6rem 0 1.2rem}
-.series-group>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1.2rem 0 .2rem}
-.series-group>summary::-webkit-details-marker{display:none}
-.series-group .volume{margin-left:1.8rem}
-.chapter-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:.8rem 1.1rem;margin:.4rem 0 .8rem 1.8rem}
-.chapter-head{margin:0 0 .5rem;font-weight:700;color:var(--gold)}
-.chapter-list{margin:0;padding-left:1.6rem}
-.chapter-list li{padding:.28rem 0;border-bottom:1px dashed var(--border)}
+.series-group{margin:.4rem 0 1.4rem}
+.group-head{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap;margin:1.3rem 0 .3rem;color:var(--gold-text,#8a7140)}
+
+.series-group .volume{margin-left:.2rem;border-bottom:1px dashed var(--border)}
+
+
+.chapter-list{list-style:none;margin:.1rem 0 .7rem;padding:0 0 0 1.35rem}
+.chapter-list a{color:var(--ink-soft);text-decoration:none}.chapter-list a:hover{color:var(--teal);text-decoration:underline;text-decoration-color:var(--gold)}
+.chapter-list li.last-read{background:rgba(182,154,92,.14);border-radius:8px;padding-left:.5rem;margin-left:-.5rem}
+.chapter-list li.last-read a{font-weight:700;color:var(--ink)}
+.last-read-chip{font-size:.78rem;font-weight:400;color:var(--gold-text,#8a7140);background:rgba(182,154,92,.16);border-radius:999px;padding:.08rem .6rem}
+.theme-badge.small{font-size:.72rem;padding:.02rem .35rem}
+.chapter-list li{padding:.3rem 0;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
 .chapter-list li:last-child{border-bottom:none}
-.chapter-meta{float:right;display:inline-flex;gap:.5rem;align-items:center}
-@media (max-width:640px){.chapter-box{margin-left:.2rem}}
+.chapter-meta{display:inline-flex;gap:.5rem;align-items:center;flex:none}
+@media (max-width:640px){.chapter-list{padding-left:.6rem}}
 .group-count{font-size:.82rem;font-weight:400;color:var(--muted,#8a7140)}
 /* 系列頁 WIKI 風格（參考主站 WIKI 白面板 V2：eyebrow＋金線，不嵌入 WIKI code 避免雙份維護） */
 .series-head{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 1.4rem;background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);padding:1.3rem 1.5rem}
@@ -569,7 +574,7 @@ article.body{transition:padding .35s ease}
 .tag-tree{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
 .tag-tree summary{display:flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none}
 .tag-tree summary::-webkit-details-marker{display:none}
-.tag-tree .chev{display:inline-flex;width:14px;height:14px;color:var(--gold);transition:transform .25s}
+.tag-tree .chev{color:var(--muted,#8a7140)}
 .tag-tree details[open]>summary .chev{transform:rotate(90deg)}
 .tag-tree .tag-parent{font-weight:700}
 .tag-tree .count{font-size:.78rem}
@@ -647,9 +652,9 @@ html[data-theme="dark"] .series-chip{color:var(--muted)}html[data-theme="dark"] 
 .series-wiki-btn{text-align:center;border:1.5px solid var(--gold);color:var(--gold-text,#8a7140);border-radius:10px;padding:.55rem 1rem;text-decoration:none;font-weight:700;transition:.45s}
 .series-wiki-btn:hover{background:var(--gold);color:#fff}
 @media(max-width:760px){.series-card{flex-direction:column}.series-card-side{width:100%}}
-.series-group{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:.4rem 1.2rem 1rem;margin:0 0 1.1rem;box-shadow:var(--shadow)}
-.series-group>summary{border-bottom:1px solid var(--gold-soft);padding-bottom:.55rem}
-.series-group .volume{margin-left:.4rem;border-bottom:1px dashed var(--border);padding-bottom:.4rem}
+
+
+
 .series-group .volume:last-child{border-bottom:none}
 /* link 卡深色對比 */
 .hexo-link-card{color:var(--ink);background:var(--panel)}

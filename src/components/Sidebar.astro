@@ -75,8 +75,7 @@ const icons: Record<string, string> = {
           {node.subs.size ? (
             <details open={top === '小說'}>
               <summary>
-                <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
-                <svg class="nav-icon cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={catIcon(top)} /><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span>
+                <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span>
               </summary>
               <ul class="sub-list">
                 {[...node.subs.entries()].map(([sub, n]) => (
@@ -84,8 +83,7 @@ const icons: Record<string, string> = {
                     {partCounts.has(sub) ? (
                       <details open={sub === '藍月'}>
                         <summary>
-                          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
-                          <a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span>
+                          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span>
                         </summary>
                         <ul class="sub-list part-list">
                           {partCounts.get(sub)!.map(([tag, label, c]) => (
@@ -108,8 +106,7 @@ const icons: Record<string, string> = {
         <li>
           <details>
             <summary>
-              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
-              <svg class="nav-icon cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={catIcon('小說簡介')} /><a href={tagUrl('藍月/系列簡介')}>小說簡介</a><span class="count">{introTotal}</span>
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><a href={tagUrl('藍月/系列簡介')}>小說簡介</a><span class="count">{introTotal}</span>
             </summary>
             <ul class="sub-list">
               {introRows.map(([sub, c]) => (

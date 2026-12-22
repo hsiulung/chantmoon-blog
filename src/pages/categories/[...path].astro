@@ -49,23 +49,49 @@ const volumesOf = (name: string) => {
   }
   return [...vols.entries()];
 };
-// 系列階層：本傳（volumeOrder 冊序，Vol.N 冊名）> 外傳（其餘作品）> 後傳 > 系列簡介/未分冊
+// 系列階層：第一層只列本冊/外傳篇名（Vol.01 塔內的王子、01 罪詠 × 罪衍【BL】），展開才看話數
+type VolItem = { label: string; raw: string; posts: any[]; badges: string[] };
+const badgesOf = (ps: any[]) => [...new Set(ps.flatMap((x: any) => themeBadges(x)))];
+const cleanVol = (v: string) => v.replace(/^後傳・/, '').replace(/系列$/, '');
+const splitSide = (vol: string, ps: any[]): VolItem[] => {
+  // 南都外傳這類一冊含多篇：依標題 [外傳01] 篇名 拆成篇名第一層
+  const by = new Map<string, any[]>();
+  for (const x of ps) {
+    const m = x.data.title.match(/^\[外傳(\d+)\]\s*(.+?)(?=\s+第[一二三四五六七八九十百0-9]+話|\s+幕間|\s+[^\s]+\[R1[58]\]|$)/);
+    const key = m ? `${m[1]}|${m[2].trim()}` : '';
+    if (!by.has(key)) by.set(key, []);
+    by.get(key)!.push(x);
+  }
+  if (by.size <= 1 || by.has('')) return [{ label: cleanVol(vol), raw: vol, posts: ps, badges: badgesOf(ps) }];
+  return [...by.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([key, xs]) => ({ label: key.split('|')[1], raw: vol, posts: xs, badges: badgesOf(xs) }));
+};
+const epTitle = (x: any, item: VolItem) => {
+  let t = cleanTitle(x.data.title).replace(/\[END\]/g, '').trim();
+  t = t.replace(/^\[外傳\d+\]\s*/, '');
+  for (const pre of [item.label, cleanVol(item.raw), item.raw]) {
+    if (pre && t.startsWith(pre)) { t = t.slice(pre.length).replace(/^[\s・:：、，,．.-]+/, ''); break; }
+  }
+  t = t.replace(/^後傳・\S+\s*/, '').replace(/^(藍月|南都冒險譚|獻給人偶的安魂曲)[，,]\s*/, '');
+  return t || cleanTitle(x.data.title);
+};
 const groupsOf = (name: string) => {
   const vols = volumesOf(name);
   const order = volumeOrder[name] || [];
-  const main = order.filter(v => vols.some(([x]) => x === v))
-    .map(v => [`Vol.${order.indexOf(v) + 1} ${v}`, vols.find(([x]) => x === v)![1]] as [string, any[]]);
+  const main: VolItem[] = order.filter(v => vols.some(([x]) => x === v))
+    .map(v => { const ps = vols.find(([x]) => x === v)![1];
+      return { label: `Vol.${String(order.indexOf(v) + 1).padStart(2, '0')} ${v}`, raw: v, posts: ps, badges: badgesOf(ps) }; });
   const rest = vols.filter(([v]) => v && !order.includes(v));
-  const sequel = rest.filter(([v]) => v.includes('後傳'));
-  const side = rest.filter(([v]) => !v.includes('後傳') && v !== '系列簡介');
+  const sequel = rest.filter(([v]) => v.includes('後傳')).flatMap(([v, ps]) => splitSide(v, ps));
+  const side = rest.filter(([v]) => !v.includes('後傳') && v !== '系列簡介').flatMap(([v, ps]) => splitSide(v, ps));
   const intro = rest.filter(([v]) => v === '系列簡介');
-  const loose = vols.filter(([v]) => !v);
-  const groups: [string, [string, any[]][]][] = [];
-  if (intro.length) groups.push(['系列簡介', intro]);
-  if (main.length) groups.push([`${name}本傳`, main]);
-  if (side.length) groups.push([`${name}外傳`, side]);
-  if (sequel.length) groups.push([`${name}後傳`, sequel]);
-  if (loose.length) groups.push(['未分冊', loose]);
+  const loose = vols.filter(([v]) => !v).flatMap(([, ps]) => ps);
+  const groups: { group: string; items: VolItem[]; intro?: any[]; loose?: any[] }[] = [];
+  if (intro.length) groups.push({ group: '系列簡介', items: [], intro: intro.flatMap(([, ps]) => ps) });
+  if (main.length) groups.push({ group: '本傳', items: main });
+  if (side.length) groups.push({ group: '外傳', items: side });
+  if (sequel.length) groups.push({ group: '後傳', items: sequel });
+  if (loose.length) groups.push({ group: '未分冊', items: [], loose });
   return groups;
 };
 ---
@@ -96,20 +122,34 @@ const groupsOf = (name: string) => {
         {info?.cover && <a class="series-logo" style={`--card-c:${seriesBadge[name]?.color || '#274b73'}`} href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 封面`} />{info?.lengthTag && <span class={`series-length-tag ${lengthClass(info.lengthTag)}`}>{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>}
       </div>}
     </div>
-    {groupsOf(name).map(([group, vols]) => (
-      <details class="series-group" open>
-        <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{group}<span class="group-count">{vols.length} 冊・{vols.reduce((n, [, ps]) => n + ps.length, 0)} 話・看完{fmtMins(minsOf(vols.flatMap(([, ps]) => ps)))}</span></summary>
-        {(group === '系列簡介') ? vols.flatMap(([, ps]) => ps).map((p: any) => <PostCard post={p} />) : vols.map(([vol, ps]) => vol ? (
-          <details class="volume">
-            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}<span class="group-count">{ps.length} 話・看完{fmtMins(minsOf(ps))}</span></summary>
-            <div class="chapter-box">
-              <p class="chapter-head">收錄篇章（{ps.length} 篇・看完{fmtMins(minsOf(ps))}）</p>
-              <ol class="chapter-list">{ps.map((p: any) => (
-                <li><a href={`/posts/${p.id}/`}>{cleanTitle(p.data.title)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
-              </ol>
-            </div>
-          </details>) : ps.map((p: any) => <PostCard post={p} />))}
-      </details>))}
+    {groupsOf(name).map(({ group, items, intro, loose }) => (
+      <div class="series-group">
+        {!(items.length === 1 && items[0].label === group) && <h3 class="group-head">{group}{items.length > 0 && <span class="group-count">{items.length} {group === '本傳' ? '冊' : '篇'}・{items.reduce((n, it) => n + it.posts.length, 0)} 話・看完{fmtMins(minsOf(items.flatMap(it => it.posts)))}</span>}</h3>}
+        {intro && intro.map((p: any) => <PostCard post={p} />)}
+        {loose && loose.map((p: any) => <PostCard post={p} />)}
+        {items.map((it, i) => (
+          <details class="volume" data-progress-key={`${name}|${it.raw}`}>
+            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{group === '本傳' ? it.label : `${String(i + 1).padStart(2, '0')} ${it.label}`}</span>{it.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">【{b}】</span>)}<span class="group-count">{it.posts.length} 話・看完{fmtMins(minsOf(it.posts))}</span><span class="last-read-chip" hidden></span></summary>
+            <ul class="chapter-list">{it.posts.map((p: any) => (
+              <li><a href={`/posts/${p.id}/`} data-post-url={`/posts/${p.id}/`}>{epTitle(p, it)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && !p.data.title.includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
+            </ul>
+          </details>))}
+      </div>))}
   </section>);
 }) : posts.map((p: any) => <PostCard post={p} />)}
+{isNovelCat && (
+<script is:inline>
+// 閱讀進度：文章頁存 localStorage，這裡標出每冊上次看到哪一話並自動展開該冊
+(function(){
+  var prog={}; try{prog=JSON.parse(localStorage.getItem('chantmoon:reading-progress')||'{}')}catch(e){}
+  document.querySelectorAll('details.volume[data-progress-key]').forEach(function(d){
+    var rec=prog[d.dataset.progressKey]; if(!rec||!rec.url) return;
+    var a=d.querySelector('a[data-post-url="'+rec.url+'"]'); if(!a) return;
+    var li=a.closest('li'); if(li) li.classList.add('last-read');
+    var chip=d.querySelector('.last-read-chip');
+    if(chip){chip.hidden=false;chip.textContent='上次看到：'+a.textContent.trim();}
+    d.open=true;
+  });
+})();
+</script>)}
 </Base>
