@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPosts, catParts, catUrl, sortForCategory, seriesOrder, wordCount, themeBadges } from '../../lib/blog';
-import { categories as catCfg, protection, volumeOrder, seriesBadge, volumeGroups } from '../../config';
+import { categories as catCfg, protection, volumeOrder, seriesBadge, seriesIcons, volumeGroups } from '../../config';
 const lengthClass = (tag?: string) => tag === '委託' ? 'is-commission' : tag === '長篇' ? 'is-long' : tag === '中長篇' ? 'is-mlong' : tag === '中篇' ? 'is-medium' : 'is-short';
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -127,7 +127,7 @@ const groupsOf = (name: string) => {
     <div class="series-card">
       <div class="series-card-main">
         {info?.eyebrow && <div class="series-eyebrow">{info.eyebrow}</div>}
-        <div class="series-title-row"><span class="series-moon" aria-hidden="true"></span><h2 class="series-name"><a class="series-card-link" href={catUrl(['小說', name])}>{info?.title || name}</a></h2>{info?.status && <span class="series-status">{info.status}</span>}</div>
+        <div class="series-title-row"><span class="series-moon" aria-hidden="true">{seriesIcons[name] || '☾'}</span><h2 class="series-name"><a class="series-card-link" href={catUrl(['小說', name])}>{info?.title || name}</a></h2>{info?.status && <span class="series-status">{info.status}</span>}</div>
         {info?.quote && <p class="series-quote">{info.quote}</p>}
         {info?.intro && <p class="series-intro">{info.intro}</p>}
         <div class="series-icon-row">
@@ -139,9 +139,9 @@ const groupsOf = (name: string) => {
         {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>#{c.replace(/\s+/g, '')}</span>)}</div>}
         {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
       </div>
-      {(info?.cover || info?.wiki) && <div class="series-card-side">
-        {info?.cover && <a class="series-logo" style={`--card-c:${seriesBadge[name]?.color || '#274b73'}`} href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 封面`} />{info?.lengthTag && <span class={`series-length-tag ${lengthClass(info.lengthTag)}`}>{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>}
-      </div>}
+      <div class="series-card-side">
+        <a class="series-logo" style={`--card-c:${seriesBadge[name]?.color || '#274b73'}`} href={catUrl(['小說', name])}>{info?.cover ? <img src={info.cover} alt={`${info?.title || name} 封面`} /> : <span class="series-cover-icon" aria-hidden="true">{seriesIcons[name] || '☾'}</span>}{info?.lengthTag && <span class={`series-length-tag ${lengthClass(info.lengthTag)}`}>{info.lengthTag}</span>}{info?.badge && <span class="series-badge">{info.badge}</span>}</a>
+      </div>
     </div>
     {groupsOf(name).map(({ group, items, intro, loose }) => (
       <details class="series-group" id={`group-${group}`} open>

@@ -9,14 +9,14 @@ const recent = posts.slice(0, 5);
 // 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
 const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'], ] as const;
 // 系列簡介：每系列一篇、無子分類，直連該篇
-const introSeries = ['藍月','南都冒險譚','獻給人偶的安魂曲','坎提西諾爾','費南伊連的新娘','冥王的契約渡鴉'];
+const introSeries = ['藍月','南都冒險譚','獻給人偶的安魂曲','坎提西諾爾','費南伊連的新娘','冥王的契約渡鴉','二次創作','早期作品'];
 const introRows = introSeries.map(sub => {
   const post = posts.find(p => p.data.series === sub && p.data.volume === '系列簡介');
   return post ? [sub, post.id] as [string, string] : null;
 }).filter(Boolean) as [string, string][];
 const introTotal = introRows.length;
 // 獨立系列（鋼筆 icon 分組）：費南伊連/委託二創/冥王契約渡鴉
-const independentSeries = ['費南伊連的新娘','冥王的契約渡鴉'];
+const independentSeries = ['費南伊連的新娘','冥王的契約渡鴉','二次創作','早期作品'];
 const commissionCount = posts.filter(p => p.data.tags.includes('委託與二創/委託')).length;
 const partCounts = new Map<string, [string, string, number][]>();
 for (const [top, node] of tree) {
@@ -114,7 +114,6 @@ const icons: Record<string, string> = {
                       {independentSeries.map(sub => (
                         <li><a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{node.subs.get(sub) || 0}</span></li>
                       ))}
-                      <li><a href={tagUrl('委託與二創')}>委託與二創</a><span class="count">{commissionCount}</span></li>
                     </ul>
                   </details>
                 </li>)}
@@ -124,19 +123,8 @@ const icons: Record<string, string> = {
             <div class="cat-row"><svg class="nav-icon cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={catIcon(top)} /><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span></div>
           )}
         </li>
-        {top === '公告' && introTotal > 0 && (
-        <li>
-          <details>
-            <summary>
-              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><a href={tagUrl('藍月/系列簡介')}>系列簡介</a><span class="count">{introTotal}</span>
-            </summary>
-            <ul class="sub-list">
-              {introRows.map(([sub, id]) => (
-                <li><a href={`/posts/${id}/`}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a></li>
-              ))}
-            </ul>
-          </details>
-        </li>)}
+        {top === '公告' && introRows.map(([sub, id]) => (
+        <li><div class="cat-row"><a href={`/posts/${id}/`}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}簡介與目錄</a></div></li>))}
       </>))}
     </ul>
   </section>

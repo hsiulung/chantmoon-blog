@@ -71,7 +71,7 @@ export function sortForCategory(posts: any[], top: string) {
     (a.data.episode - b.data.episode) || a.id.localeCompare(b.id));
 }
 
-export const seriesOrder = ['藍月', '南都冒險譚', '獻給人偶的安魂曲', '冥王的契約渡鴉', '坎提西諾爾', '費南伊連的新娘'];
+export const seriesOrder = ['藍月', '南都冒險譚', '獻給人偶的安魂曲', '坎提西諾爾', '費南伊連的新娘', '冥王的契約渡鴉', '二次創作', '早期作品'];
 export function categoryTree(posts: any[]) {
   const tree = new Map<string, { count: number; subs: Map<string, number> }>();
   for (const p of posts) {

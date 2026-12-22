@@ -59,7 +59,9 @@ export const categories = {
     '獻給人偶的安魂曲': { cover: 'https://chantmoon.loc.cc/atlas/assets/covers/cover-requiem.svg', eyebrow: 'REQUIEM FOR THE MARIONETTES', title: '獻給人偶的安魂曲', status: '完結・約 50–60 萬字', quote: '「人偶學院德曼首席畢業的少女，提著舊皮箱敲響怪人「人偶王子」的工房大門。」', intro: '帝都滅亡十年後，實習少女芙妮塔跟隨人偶師「人偶王子」伊羅處理失控人偶委託，在鐘錶齒輪、歌魔法與哥德灰霧間，緩慢靠近百年前帝都滅亡的秘密。', chips: ['乙女向','職人','奇幻','戀愛','完結','慢熱治癒'], wiki: 'https://chantmoon.loc.cc/shelf/', lengthTag: '中長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '冥王的契約渡鴉': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '冥王的契約渡鴉': { cover: '', eyebrow: "HADES' CONTRACT RAVEN", title: '冥王的契約渡鴉', status: '全一冊完結・約 5–10 萬字', quote: '「苦撐外賣生計的九命少年，為籌救援金簽下每天替冥王煮湯的奇妙契約。」', intro: '融合凱爾特神話幽雪傳說與煙火家常料理的微 BL 療癒單本：九命少年格溫為籌救援金簽下契約，代價是每天為失去白鹿之冠的冥王艾利歐格煮一鍋熱湯。', chips: ['凱爾特神話','微BL','料理治癒','完結','待擴張'], wiki: '', lengthTag: '中篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
+    '二次創作': { cover: '', eyebrow: 'COMMISSIONS & FAN WORKS', title: '二次創作', status: '轉蛋・點文・委託短篇', quote: '「轉蛋、點文與委託，2020–2023。」', intro: '轉蛋、點文與委託短篇，分 2020／2021／2023 三年，含原創委託與二次創作；另收早期二創短篇。二創原作權利歸原作者所有。', chips: ['委託','轉蛋','點文','二創','短篇'], wiki: '', lengthTag: '委託', badge: '', ebook: '', links: [] as { label: string; href: string }[] },
+    '早期作品': { cover: '', eyebrow: 'EARLY WORKS', title: '早期作品', status: '2005–2014 獨立短篇與長中篇', quote: '「早期作品，保留當年原貌。」', intro: '2005–2014 年間的獨立短篇與長中篇：Alias 木偶們的奇遇、盜王、最後的貴族、雙界、那米諾斯、百題挑戰與各式短篇集。部分長篇未完，續寫完結版另標。', chips: ['早期作品','短篇','奇幻','未完坑','續寫完結'], wiki: '', lengthTag: '短篇', badge: '', ebook: '', links: [] as { label: string; href: string }[] },
     '坎提西諾爾': { cover: '', eyebrow: 'CANTISYNOR', title: '坎提西諾爾', status: '三部曲完結・約 20–30 萬字', quote: '「被背叛踐踏的魔族毒師遇見神族完美繼承人；多年後，家族少女亦戴起責任的面具。」', intro: '《藍月》衍生破籠三部曲：籠中鳥（BL・換攻）、雪櫻 Out of Cage 與 Canary（BG・乙女向），含番外與特典。', chips: ['奇幻','戀愛','BL','BG','完結','換攻','傲嬌女伯爵','破籠自由'], wiki: '', lengthTag: '中長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
     '費南伊連的新娘': { cover: '', eyebrow: 'BRIDE OF FENAN ILIEN', title: '費南伊連的新娘', status: '三部曲與後傳完結・約 20–30 萬字', quote: '「一場沒有新郎的政治聯姻婚禮上，遭全國漫不經心相待的新娘卻異常平靜。」', intro: '長篇商業委託：原作與大綱抹茶雪酪、小說撰寫森千琉。從異國王宮試探、五十四日孤城防衛到返國復興加冕。', chips: ['長篇委託','宮廷權謀','戀愛','BG','大女主','完結','原作抹茶雪酪'], wiki: '', lengthTag: '長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
   } as Record<string, { cover: string; intro: string; eyebrow?: string; title?: string; status?: string; quote?: string; chips?: string[]; wiki?: string; lengthTag?: string; badge?: string; ebook?: string; links: { label: string; href: string }[] }>,
@@ -72,13 +74,14 @@ export const volumeOrder: Record<string, string[]> = {
   '南都冒險譚': ['遺失的聖劍', '親愛的瑟爾芬陛下', '安息之森的魔女閣下', '親愛的魔女小姐', '黑街二部曲'],
   '坎提西諾爾': ['Cageling 籠中鳥', '雪櫻 Out of Cage', 'Canary 金絲雀'],
   '費南伊連的新娘': ['海利王宮與毒茶篇', '五十四日守城與帝國玫瑰軍團篇', '返國政變與女王加冕篇'],
+  '冥王的契約渡鴉': ['現世契約與安農冥界篇'],
 };
 
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
 export const articleId = {
   enabled: true,
   digits: 5,
-  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '獻給人偶的安魂曲': 'M', '南都冒險譚': 'S', '坎提西諾爾': 'K', '費南伊連的新娘': 'F' } as Record<string, string>,
+  bySeries: { '藍月': 'LM', '南都': 'ND', '安魂曲': 'AR', '獻給人偶的安魂曲': 'M', '南都冒險譚': 'S', '坎提西諾爾': 'K', '費南伊連的新娘': 'F', '冥王的契約渡鴉': 'R', '二次創作': 'FC', '早期作品': 'E' } as Record<string, string>,
   byCategory: { '工具': 'T', '技術': 'T', '日誌': 'D', '生活日誌': 'D' } as Record<string, string>,
   default: 'B',
 };
@@ -114,13 +117,16 @@ export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', t
 export const tagHierarchy = {
   autoSeriesVolume: false, // 各冊不顯示在 TAG（琉 2026-12-22 定）
   cloudCollapsed: true, // 標籤雲預設只顯示母標籤
-  parents: ['藍月', '獻給人偶的安魂曲', '南都冒險譚', '坎提西諾爾', '費南伊連的新娘', '委託與二創', '南都', '安魂曲', '主題', '技術', '生活'],
+  parents: ['藍月', '獻給人偶的安魂曲', '南都冒險譚', '坎提西諾爾', '費南伊連的新娘', '冥王的契約渡鴉', '二次創作', '早期作品', '委託與二創', '南都', '安魂曲', '主題', '技術', '生活'],
   children: {
     '藍月': ['本篇', '外篇', '後傳', '系列簡介', '角色', 'CP', '主題'],
     '獻給人偶的安魂曲': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '南都冒險譚': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '坎提西諾爾': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '費南伊連的新娘': ['本篇', '後傳', '系列簡介', '角色', 'CP', '主題'],
+    '冥王的契約渡鴉': ['本篇', '系列簡介', '角色', 'CP', '主題'],
+    '二次創作': ['委託', '外篇', '系列簡介', '主題'],
+    '早期作品': ['本篇', '系列簡介', '主題'],
     '委託與二創': ['委託', '二創'],
     '南都': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '安魂曲': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
@@ -133,16 +139,17 @@ export const tagHierarchy = {
 // ---- 六大系列顯示名與圖示（分類列/系列卡用，琉可直接改圖示）----
 export const seriesIcons: Record<string, string> = {
   '藍月': '☾', '藍月傳說': '☾', '南都冒險譚': '⚔', '獻給人偶的安魂曲': '♪',
-  '冥王的契約渡鴉': '🪶', '坎提西諾爾': '🌸', '費南伊連的新娘': '🌹',
+  '冥王的契約渡鴉': '🪶', '坎提西諾爾': '🌸', '費南伊連的新娘': '🌹', '二次創作': '🎨', '早期作品': '📚',
 };
 export const seriesBadge: Record<string, { label: string; color: string }> = {
   '藍月': { label: '藍月', color: '#274b73' }, '南都冒險譚': { label: '南都', color: '#1f5c50' },
   '獻給人偶的安魂曲': { label: '安魂曲', color: '#6e2f4f' }, '冥王的契約渡鴉': { label: '冥王', color: '#334155' },
   '坎提西諾爾': { label: '坎提西諾爾', color: '#5b4a7a' }, '費南伊連的新娘': { label: '費南伊連', color: '#7a2e35' },
+  '二次創作': { label: '二創', color: '#8a5a2b' }, '早期作品': { label: '早期', color: '#5c6650' },
 };
 export const seriesDisplay: Record<string, string> = {
   '藍月': '藍月傳說', '南都冒險譚': '南都冒險譚', '獻給人偶的安魂曲': '獻給人偶的安魂曲',
-  '冥王的契約渡鴉': '冥王的契約渡鴉', '坎提西諾爾': '坎提西諾爾', '費南伊連的新娘': '費南伊連的新娘',
+  '冥王的契約渡鴉': '冥王的契約渡鴉', '坎提西諾爾': '坎提西諾爾', '費南伊連的新娘': '費南伊連的新娘', '二次創作': '二次創作', '早期作品': '早期作品',
 };
 
 // ---- 子篇章群組：冊/篇名第一層下再分子篇章（琉 2026-12-22 定）----
