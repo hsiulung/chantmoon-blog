@@ -52,7 +52,7 @@ export const heroStyle: 'none' | 'full' | 'compact' | 'split' = 'none'; // none=
 
 // ---- 分類：順序與各分類排序（sort: desc 新到舊 / asc 舊到新）----
 export const categories = {
-  order: ['小說', '公告', '技術', '投資筆記', 'AI研究', '日誌', '生活日誌'],
+  order: ['公告', '小說', '技術', '投資筆記', 'AI研究', '日誌', '生活日誌'],
   sort: { '小說': 'asc' } as Record<string, 'asc' | 'desc'>,
   novelSeries: {
     '藍月': { cover: 'https://chantmoon.loc.cc/atlas/assets/covers/cover-bluemoon.svg', eyebrow: 'MOON SAGA', title: '藍月傳說', status: '完結・約 200 萬字以上', quote: '「混有神魔血統，高塔中的「幽靈王子」，在十五歲生日前夕遇見了與自己容貌如出一轍的「聖王」。」', intro: '長篇西方奇幻。主線為「幽靈王子」亞德從聖都高塔踏入五界風暴的成長軌跡（BG），外傳與後傳涵蓋 BG、BL、GL 多元路線，全系列本傳完結。', chips: ['奇幻','冒險','宮廷權謀','含 R18','BG','成長','慢熱','完結'], wiki: 'https://chantmoon.loc.cc/shelf/#s=bluemoon', links: [] as { label: string; href: string }[] },

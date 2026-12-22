@@ -7,7 +7,9 @@ const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
 const recent = posts.slice(0, 5);
 // 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
-const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'],['系列簡介','系列簡介']] as const;
+const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'], ] as const;
+const introRows = ['藍月','南都冒險譚','獻給人偶的安魂曲'].map(sub => [sub, posts.filter(p => p.data.tags.includes(`${sub}/系列簡介`)).length] as [string, number]).filter(r => r[1] > 0);
+const introTotal = introRows.reduce((a, r) => a + r[1], 0);
 const partCounts = new Map<string, [string, string, number][]>();
 for (const [top, node] of tree) {
   if (top !== '小說') continue;
@@ -46,10 +48,10 @@ const icons: Record<string, string> = {
   <section class="side-card">
     <h3 class="side-title">分類</h3>
     <ul class="cat-list">
-      {tree.map(([top, node], i) => (
+      {tree.map(([top, node], i) => (<>
         <li>
           {node.subs.size ? (
-            <details open={i === 0}>
+            <details open={top === '小說'}>
               <summary>
                 <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
                 <a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span>
@@ -80,7 +82,21 @@ const icons: Record<string, string> = {
             <div class="cat-row"><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span></div>
           )}
         </li>
-      ))}
+        {top === '公告' && introTotal > 0 && (
+        <li>
+          <details>
+            <summary>
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
+              <a href={tagUrl('藍月/系列簡介')}>小說簡介</a><span class="count">{introTotal}</span>
+            </summary>
+            <ul class="sub-list">
+              {introRows.map(([sub, c]) => (
+                <li><a href={tagUrl(`${sub}/系列簡介`)}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}簡介</a><span class="count">{c}</span></li>
+              ))}
+            </ul>
+          </details>
+        </li>)}
+      </>))}
     </ul>
   </section>
   <section class="side-card">
