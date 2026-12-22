@@ -1,36 +1,19 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
-import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries } from '../config';
-import { Icon } from 'astro-icon/components';
+import { authorLinks, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
-// 標籤 B 版：#主題 #技術 #投資 #生活 四大類，純 # 文字連結不用按鈕
-const tagGroups = ['主題','技術','投資','生活'].map(name => {
+// 標籤：#主題（*/主題/*）／#CP／#角色（*/角色/* 依 config cpTagNames 拆）彙總在前，
+// 其後 #技術 #投資 #生活；純 # 文字連結不用按鈕，每組露前 6、其餘「更多…」隱藏
+const tagGroups = ['主題','CP','角色','技術','投資','生活'].map(name => {
+  if (name === '主題' || name === 'CP' || name === '角色') return aggTagGroup(posts, name);
   if (name === '投資') {
     const life = tagNodes.find(n => n.name === '生活');
     const inv = life?.children.get('投資筆記');
     return { name, path: '生活/投資筆記', count: inv?.count || 0, children: [] as [string,string,number][] };
-  }
-  if (name === '主題') {
-    // #主題 彙總各系列小說主題（*/主題/*：BL/BG/GL/R18…）與 CP（*/角色/*），依篇數排序
-    // 以標籤名彙總（跨系列同名 BG/BL/R18 合併計數，一篇只算一次），連到彙總標籤頁 主題/<名>
-    const agg = new Map<string, [string,string,number]>();
-    for (const p of posts) {
-      const labels = new Set<string>();
-      for (const t of p.data.tags) {
-        const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
-        if (m) labels.add(m[1]);
-      }
-      for (const label of labels) {
-        const cur = agg.get(label) || [label, `主題/${label}`, 0] as [string,string,number];
-        cur[2]++; agg.set(label, cur);
-      }
-    }
-    const children = [...agg.values()].sort((a,b) => b[2]-a[2]);
-    return { name, path: name, count: children.reduce((s,c) => s+c[2], 0), children };
   }
   const node = tagNodes.find(n => n.name === name);
   return { name, path: name, count: node?.count || 0,
@@ -99,7 +82,6 @@ const icons: Record<string, string> = {
   plurk: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 5h2v5h3v2h-5z"/>',
   instagram: '<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.8 5.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
   facebook: '<path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V22h3.5v-7.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/>',
-  waline: '<path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 5V4a1 1 0 0 1 1-1zm3 5v2h10V8zm0 4v2h6v-2z"/>',
 };
 ---
 <aside class="sidebar">
@@ -116,9 +98,6 @@ const icons: Record<string, string> = {
         </a>))}
     </div>
   </section>}
-  <section class="side-card series-index-card">
-    <a class="series-index-row" href="/posts/series-index/"><Icon name="book" size=16 />系列目錄<span class="count">八系列總覽</span></a>
-  </section>
   <section class="side-card">
     <div class="side-tabs" role="tablist" data-tab-group="read">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
@@ -235,33 +214,5 @@ const icons: Record<string, string> = {
     });
   })();
   </script>
-  {waline.enabled && waline.serverURL && (
-  <section class="side-card" id="recent-comments-card" hidden data-server-url={waline.serverURL}>
-    <h3 class="side-title">最新留言</h3>
-    <ul class="recent-comments" id="recent-comments"></ul>
-  </section>)}
 </aside>
 
-<script is:inline>
-(function(){
-  var card=document.getElementById('recent-comments-card'); if(!card) return;
-  var list=document.getElementById('recent-comments');
-  fetch(card.dataset.serverUrl+'/api/comment?type=recent&count=5&lang=zh-TW')
-    .then(function(r){return r.json()})
-    .then(function(d){
-      var items=(d&&d.data)||[]; if(!items.length) return;
-      items.slice(0,5).forEach(function(c){
-        var li=document.createElement('li');
-        var a=document.createElement('a');
-        var url=String(c.url||'');
-        a.href=/^\/posts\/[^\s"'<>]+\/$/.test(url)?url:'/';
-        var nick=document.createElement('strong'); nick.textContent=String(c.nick||'訪客');
-        var text=document.createElement('span');
-        var tmp=document.createElement('div'); tmp.innerHTML=String(c.comment||'');
-        text.textContent=(tmp.textContent||'').trim().slice(0,42);
-        a.append(nick,text); li.appendChild(a); list.appendChild(li);
-      });
-      if(list.children.length) card.hidden=false;
-    }).catch(function(){});
-})();
-</script>

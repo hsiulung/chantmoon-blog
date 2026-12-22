@@ -1,27 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts, hasTag, tagAncestors, tagParts, tagUrl } from '../../lib/blog';
+import { getPosts, hasTag, hasAggTag, aggTagOf, tagAncestors, tagParts, tagUrl } from '../../lib/blog';
 export async function getStaticPaths() {
   const posts = await getPosts();
-  const paths = [...new Set(posts.flatMap(p => [...tagAncestors(p)]))];
-  // 主題彙總頁：主題/BG、主題/BL…跨系列同名主題/CP 合併（右欄標籤彙總連結用）
-  const aggLabels = new Set<string>();
+  const paths = new Set<string>(posts.flatMap(p => [...tagAncestors(p)]));
+  // 彙總標籤頁：主題/<名>、CP/<名>、角色/<名>（跨系列同名合併）；
+  // 舊連結 主題/<角色或CP名> 保留相容（hasAggTag 主題組不分來源），不 404。
+  const aggPaths = new Set<string>();
   for (const p of posts) for (const t of p.data.tags) {
-    const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
-    if (m) aggLabels.add(m[1]);
+    const a = aggTagOf(t);
+    if (a) { aggPaths.add(`${a.group}/${a.label}`); aggPaths.add(`主題/${a.label}`); }
   }
-  const aggPaths = [...aggLabels].map(l => `主題/${l}`).filter(t => !paths.includes(t));
-  const hasAgg = (p: any, label: string) => p.data.tags.some((t: string) => {
-    const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
-    return m && m[1] === label;
+  const all = [...new Set([...paths, ...aggPaths])];
+  return all.map(tag => {
+    const parts = tagParts(tag);
+    const isAgg = parts.length === 2 && ['主題', 'CP', '角色'].includes(parts[0]) && aggPaths.has(tag);
+    return {
+      params: { tag },
+      props: { posts: posts.filter(p =>
+        (isAgg && hasAggTag(p, parts[0], parts[1])) || hasTag(p, tag)) },
+    };
   });
-  return [...paths, ...aggPaths].map(tag => ({
-    params: { tag },
-    props: { posts: aggPaths.includes(tag)
-      ? posts.filter(p => hasAgg(p, tag.slice(3)))
-      : posts.filter(p => hasTag(p, tag)) },
-  }));
 }
 const { tag } = Astro.params; const { posts } = Astro.props;
 const parts = tagParts(tag as string);

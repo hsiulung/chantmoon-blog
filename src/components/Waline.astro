@@ -28,7 +28,7 @@ const active = waline.enabled && waline.serverURL;
       meta: ['nick', 'mail', 'link'],
       requiredMeta: ['nick'],
       comment: true,
-      pageview: true,
+      pageview: false, // 閱讀計數已移除（琉 2026-12-22）
     });
   }
 </script>)}

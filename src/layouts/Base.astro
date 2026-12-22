@@ -2,7 +2,7 @@
 import Sidebar from '../components/Sidebar.astro';
 import FilterBar from '../components/FilterBar.astro';
 import { Icon } from 'astro-icon/components';
-import { nav, worksMenu, footerAdminLinks, article as articleCfg, waline } from '../config';
+import { nav, worksMenu, footerAdminLinks, article as articleCfg } from '../config';
 const { title, pagefind = false, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
@@ -410,13 +410,6 @@ article.body img{cursor:zoom-in}
 .theme-badge{border:1px solid #b06a4a;color:#9c4a2f;font-weight:700;font-size:.72rem;border-radius:999px;padding:.05rem .55rem;letter-spacing:.05em;white-space:nowrap}
 html[data-theme="dark"] .theme-badge{color:#d89a78;border-color:#8a5a40}
 .r18-badge.small{font-size:.68rem;padding:.02rem .45rem;vertical-align:middle}
-.post-stats{display:flex;gap:1.1rem;align-items:center;font-size:.82rem;color:var(--muted);position:relative;z-index:2}
-.post-stats .stat{display:inline-flex;gap:.3rem;align-items:center;white-space:nowrap}
-.post-stats .stat b{font-weight:700;color:var(--ink-soft)}
-.post-stats .like{cursor:pointer;border:none;background:none;padding:0;font:inherit;color:var(--muted)}
-.post-stats .like:hover{color:#b03a3a}
-.post-stats .like.liked{color:#b03a3a}
-.post-stats .like.liked .heart{color:#b03a3a}
 /* 小說列 C 左色條：只顯示系列徽章/標題，R18 靠右 */
 .post.novel-row{display:flex;align-items:center;gap:1rem;padding:.65rem 1rem .65rem 1.1rem;margin:0 0 .45rem;border-left:6px solid var(--series-c,var(--gold));border-radius:4px}
 .novel-badge{flex:0 0 auto;min-width:5.2rem;font-size:.85rem;font-weight:700;color:var(--gold-text,#a8842c);text-decoration:none;letter-spacing:.03em}
@@ -515,13 +508,6 @@ footer.site a{color:var(--muted)}
 html[data-theme="dark"] .tag,html[data-theme="dark"] .tag-chip{color:var(--gold-text)}
 html[data-theme="dark"] .tag:hover,html[data-theme="dark"] .tag-chip.on{background:#c9a961;color:#141f1b}
 html[data-theme="dark"] .author-links a,html[data-theme="dark"] .count{color:var(--gold-text)}
-/* 最新留言框 */
-.recent-comments{list-style:none;margin:0;padding:0}
-.recent-comments li{margin:.55rem 0}
-.recent-comments a{display:block;color:var(--ink-soft);text-decoration:none;font-size:.88rem;line-height:1.55;
-  border-left:2px solid var(--gold-soft);padding-left:.65rem;transition:border-color .2s,color .2s}
-.recent-comments a:hover{border-left-color:var(--gold);color:var(--ink)}
-.recent-comments strong{display:block;color:var(--ink);font-size:.85rem}
 /* footer V3 極簡一行 */
 footer.site{padding:1.15rem 1rem 1.5rem;font-size:.84rem}
 footer.site .foot-line{display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap}
@@ -678,11 +664,7 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
 .series-card-link{color:inherit;text-decoration:none}.series-card-link:hover{color:var(--gold-text,#8a7140)}.series-logo{display:block}
 .series-card-side{order:-1;width:220px}.series-card-main{flex:1;min-width:0}@media(max-width:760px){.series-card-side{width:100%}}
 
-/* 右欄 UX v3：系列目錄置頂列＋TAB 文字金底線（不用圓形藥丸） */
-.series-index-card{padding:.7rem 1.1rem}
-.series-index-row{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--ink);text-decoration:none}
-.series-index-row .count{margin-left:auto}
-.series-index-row:hover{color:var(--gold-text,#8a7140)}
+/* 右欄 TAB 文字金底線（不用圓形藥丸） */
 .archive-side-year summary{display:flex;align-items:center;gap:.35rem;cursor:pointer;padding:.25rem 0;font-weight:700}
 .archive-side-year summary .count{margin-left:auto}
 .archive-side-year .chev{display:inline-grid;transition:.2s}
@@ -694,6 +676,53 @@ ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4
 .timeline-item::before{content:"";position:absolute;left:-1.6rem;top:.55rem;width:.9rem;height:.9rem;margin-left:0;border-radius:50%;background:var(--panel,#fff);border:2.5px solid var(--gold,#b69a5c);box-sizing:border-box}
 .timeline-date{display:block;font-weight:700;color:var(--gold-text,#8a7140);font-size:.9rem;letter-spacing:.05em}
 .timeline-body{display:block}
+
+/* ---- 手機抽屜（≤900px）：頁首只留品牌＋漢堡；主導覽/深淺色/字級/搜尋/整個右欄收進右上抽屜 ---- */
+#menu-btn{display:none}
+#mobile-drawer,#drawer-backdrop{display:none}
+@media (max-width:900px){
+  header.site{z-index:65}
+  header.site .bar{height:52px;min-height:52px;flex-wrap:nowrap;justify-content:space-between;padding:0 .9rem}
+  .brand .sub{display:none}
+  #menu-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    border:1.5px solid var(--gold);background:var(--panel);color:var(--gold-text);cursor:pointer;flex:none}
+  /* 未搬移前先隱藏，避免閃現兩列；搬進抽屜後由 #mobile-drawer 規則顯示（同一份 DOM，不複製） */
+  nav.main,.nav-controls,.sidebar{display:none}
+  .layout{display:block}
+  .content{width:100%}
+  main{padding-top:1rem}
+  #drawer-backdrop{display:block;position:fixed;left:0;right:0;top:52px;bottom:0;z-index:55;
+    background:rgba(10,18,15,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+  body.drawer-open #drawer-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+  #mobile-drawer{display:block;position:fixed;top:52px;right:0;bottom:0;z-index:60;
+    width:min(88vw,360px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--bg);border-left:1px solid var(--gold-soft);
+    box-shadow:-18px 0 44px rgba(41,72,63,.22);padding:.9rem .95rem 2.2rem;
+    transform:translateX(106%);visibility:hidden;
+    transition:transform .32s ease,visibility 0s linear .32s}
+  body.drawer-open #mobile-drawer{transform:none;visibility:visible;transition-delay:0s}
+  body.drawer-open{overflow:hidden}
+  .drawer-label{font-size:.72rem;font-weight:700;letter-spacing:.3em;color:var(--gold-text);
+    margin:1rem 0 .45rem;padding-bottom:.3rem;border-bottom:1px solid var(--gold-soft)}
+  .drawer-label:first-child{margin-top:.1rem}
+  #mobile-drawer nav.main{display:flex;flex-direction:column;align-items:stretch;gap:.15rem;height:auto}
+  #mobile-drawer nav.main a,#mobile-drawer .works-btn{height:42px;padding:0 .7rem;font-size:1rem;border-radius:10px;width:100%}
+  #mobile-drawer .works-menu{display:block}
+  #mobile-drawer .works-drop{position:static;box-shadow:none;border:none;border-top:none;
+    background:transparent;padding:.1rem 0 .3rem 1.4rem;min-width:0}
+  #mobile-drawer .works-menu:not(.open) .works-drop{display:none}
+  #mobile-drawer .works-item{padding:.5rem .7rem;font-size:.98rem}
+  #mobile-drawer .nav-controls{display:flex;gap:.55rem;align-items:center;padding:.15rem .2rem}
+  #mobile-drawer .ctl-btn{width:40px;height:40px;font-size:.95rem}
+  #mobile-drawer .font-aa .font-small{font-size:.78rem}
+  #mobile-drawer .font-aa .font-large{font-size:1.2rem}
+  #mobile-drawer .sidebar{display:flex;flex-direction:column;gap:1rem;position:static;
+    max-height:none;overflow:visible;padding-right:0;width:100%}
+}
+@media (max-width:560px){
+  header.site .bar{justify-content:space-between;text-align:left}
+  .brand .name{font-size:1.02rem}
+}
 </style>
 </head>
 <body data-pagefind-ignore={pagefind ? undefined : "all"}>
@@ -719,7 +748,16 @@ ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4
     <span class="font-aa" role="group" aria-label="文字大小"><button class="ctl-btn font-small" id="font-dec" type="button" title="縮小文字" aria-label="縮小文字">A</button><button class="ctl-btn font-large" id="font-inc" type="button" title="放大文字" aria-label="放大文字">A</button></span>
     <button class="ctl-btn" id="search-btn" type="button" title="搜尋與篩選" aria-label="搜尋與篩選"><Icon name="search" size={16} /></button>
   </div>
+  <button id="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-drawer">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
 </div><div class="filter-wrap"><FilterBar /></div></header>
+<div id="drawer-backdrop" aria-hidden="true"></div>
+<div id="mobile-drawer" role="dialog" aria-label="選單" aria-hidden="true" inert>
+  <p class="drawer-label">導覽</p><div id="drawer-nav"></div>
+  <p class="drawer-label">顯示與搜尋</p><div id="drawer-controls"></div>
+  <p class="drawer-label">文章與標籤</p><div id="drawer-side"></div>
+</div>
 <slot name="hero" />
 <main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
 <footer class="site"><div class="foot-line">
@@ -800,7 +838,7 @@ ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4
     var setWorks=function(open){worksMenuEl.classList.toggle('open',open);
       worksBtn.setAttribute('aria-expanded',open?'true':'false');};
     worksBtn.addEventListener('click',function(e){
-      if(matchMedia('(hover: none)').matches||innerWidth<=760){
+      if(matchMedia('(hover: none)').matches||innerWidth<=900){
         e.stopPropagation();setWorks(!worksMenuEl.classList.contains('open'));}});
     document.addEventListener('click',function(e){
       if(!worksMenuEl.contains(e.target))setWorks(false);});
@@ -815,41 +853,62 @@ ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4
   }
 })();
 </script>
-<script is:inline define:vars={{ walineServer: waline.enabled ? waline.serverURL : '' }}>
+
+<script is:inline>
 (function(){
-  // 閱讀（pageview time）/留言數：列表與文章 meta 同一列，批次唯讀查詢
-  var server=walineServer; if(!server) return;
-  function fill(path,like,read,comment){
-    document.querySelectorAll('[data-stats-path="'+path+'"]').forEach(function(el){
-      var l=el.querySelector('[data-stat="like"]'),r=el.querySelector('[data-stat="read"]'),c=el.querySelector('[data-stat="comment"]');
-      if(l&&like!=null)l.textContent=like;
-      if(r&&read!=null)r.textContent=read;
-      if(c&&comment!=null)c.textContent=comment;
-    });
+  // 手機抽屜：把主導覽/nav-controls/右欄「搬移」進抽屜（同一份 DOM，TAB/事件不重複），桌面還原原位
+  var mq=matchMedia('(max-width:900px)');
+  var drawer=document.getElementById('mobile-drawer');
+  var backdrop=document.getElementById('drawer-backdrop');
+  var menuBtn=document.getElementById('menu-btn');
+  if(!drawer||!menuBtn) return;
+  var slots=[['nav.main','drawer-nav'],['.nav-controls','drawer-controls'],['aside.sidebar','drawer-side']]
+    .map(function(pair){return {el:document.querySelector(pair[0]),slot:document.getElementById(pair[1]),mark:null};})
+    .filter(function(x){return x.el&&x.slot;});
+  var moved=false;
+  function setOpen(open){
+    document.body.classList.toggle('drawer-open',open);
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+    drawer.setAttribute('aria-hidden',open?'false':'true');
+    if(open){drawer.removeAttribute('inert');}else{drawer.setAttribute('inert','');}
   }
-  window.__fillStats=fill;
-  // 文章頁：Waline 初始化會 +1 閱讀數，頁首唯讀查詢跑在它之前會少 1；延遲重查同步
-  window.__refetchStats=function(path){
-    fetch(server+'/api/article?path='+encodeURIComponent(path)+'&type=time').then(function(r){return r.json()}).then(function(d){
-      var row=(d.data||[])[0]; if(row) fill(path,null,row.time||0,null);
-    }).catch(function(){});
-  };
-  var art=document.querySelector('article[data-path]');
-  if(art){ setTimeout(function(){window.__refetchStats(art.dataset.path)},2500);
-           setTimeout(function(){window.__refetchStats(art.dataset.path)},6000); }
-  var paths=[...new Set([...document.querySelectorAll('[data-stats-path]')].map(function(e){return e.dataset.statsPath}))];
-  for(var i=0;i<paths.length;i+=40){
-    (function(chunk){
-      var q=chunk.map(function(p){return 'path='+encodeURIComponent(p)}).join('&');
-      fetch(server+'/api/article?'+q+'&type=time').then(function(r){return r.json()}).then(function(d){
-        (d.data||[]).forEach(function(row,j){fill(chunk[j],null,row.time||0,null)});
-      }).catch(function(){});
-      var q2=chunk.map(function(p){return 'url='+encodeURIComponent(p)}).join('&');
-      fetch(server+'/api/comment?type=count&'+q2+'&lang=zh-TW').then(function(r){return r.json()}).then(function(d){
-        (d.data||[]).forEach(function(n,j){fill(chunk[j],null,null,n||0)});
-      }).catch(function(){});
-    })(paths.slice(i,i+40));
+  function apply(){
+    if(mq.matches&&!moved){
+      slots.forEach(function(x){
+        x.mark=document.createComment('drawer-slot');
+        x.el.parentNode.insertBefore(x.mark,x.el);
+        x.slot.appendChild(x.el);
+      });
+      moved=true;
+    }else if(!mq.matches&&moved){
+      setOpen(false);
+      slots.forEach(function(x){
+        if(x.mark&&x.mark.parentNode){x.mark.parentNode.insertBefore(x.el,x.mark);x.mark.remove();}
+        x.mark=null;
+      });
+      moved=false;
+    }
   }
+  apply();
+  if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
+  menuBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    setOpen(!document.body.classList.contains('drawer-open'));
+  });
+  backdrop.addEventListener('click',function(){setOpen(false);});
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('drawer-open'))setOpen(false);
+  });
+  // 抽屜內點搜尋：先關抽屜，搜尋浮層照常開（FilterBar handler 同步觸發）
+  var searchBtn=document.getElementById('search-btn');
+  if(searchBtn)searchBtn.addEventListener('click',function(){
+    if(document.body.classList.contains('drawer-open'))setOpen(false);
+  });
+  // 抽屜內點一般連結跳頁前先關（同頁錨點也收起）
+  drawer.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(a)setOpen(false);
   });
 })();
 </script>

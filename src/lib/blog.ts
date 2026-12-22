@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { articleId as idCfg, categories as catCfg, protection } from '../config';
+import { articleId as idCfg, categories as catCfg, protection, cpTagNames } from '../config';
 
 export const catParts = (c: string) => c.split('/').map(s => s.trim()).filter(Boolean);
 export const catUrl = (parts: string[]) => '/categories/' + parts.map(encodeURIComponent).join('/') + '/';
@@ -161,4 +161,43 @@ export function tagTree(posts: any[]): TagNode[] {
     }).map(n => ({ ...n, children: new Map(sortNodes([...n.children.values()], n.path).map(c => [c.name, c])) }));
   };
   return sortNodes([...roots.values()], '');
+}
+
+// ---- 右欄標籤彙總分組：主題 / CP / 角色 ----
+// */主題/<名> → 主題；*/CP/<名> → CP；*/角色/<名> → 名在 cpTagNames 歸 CP、其餘歸角色。
+export type AggGroup = '主題' | 'CP' | '角色';
+export function aggTagOf(tag: string): { group: AggGroup; label: string } | null {
+  const parts = tagParts(tag);
+  if (parts.length < 3) return null;
+  const label = parts.slice(2).join('/');
+  if (parts[1] === '主題') return { group: '主題', label };
+  if (parts[1] === 'CP') return { group: 'CP', label };
+  if (parts[1] === '角色') return { group: cpTagNames.includes(label) ? 'CP' : '角色', label };
+  return null;
+}
+// 彙總計數：跨系列同名合併、一篇只算一次；children 依篇數排序
+export function aggTagGroup(posts: any[], group: AggGroup) {
+  const counts = new Map<string, number>();
+  let total = 0;
+  for (const p of posts) {
+    const labels = new Set<string>();
+    for (const t of (p.data.tags || [])) {
+      const a = aggTagOf(t);
+      if (a && a.group === group) labels.add(a.label);
+    }
+    if (labels.size) total++;
+    for (const label of labels) counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  const children = [...counts.entries()]
+    .map(([label, c]) => [label, `${group}/${label}`, c] as [string, string, number])
+    .sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0], 'zh-TW'));
+  return { name: group, path: group, count: total, children };
+}
+// 彙總標籤頁判定：主題/<名> 含舊連結相容（舊版角色/CP 也掛在主題下）；CP/<名>、角色/<名> 依分組
+export function hasAggTag(p: any, group: string, label: string): boolean {
+  return (p.data.tags || []).some((t: string) => {
+    const a = aggTagOf(t);
+    if (!a || a.label !== label) return false;
+    return group === '主題' ? true : a.group === group;
+  });
 }

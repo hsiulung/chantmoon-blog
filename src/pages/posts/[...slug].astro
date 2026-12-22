@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
 import { assignIds, catParts, catUrl, displayTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
-import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons, waline } from '../../config';
+import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 export async function getStaticPaths() {
   const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
@@ -188,7 +188,7 @@ try{
 }catch(e){}
 </script>)}
 {novel && chainNext && (
-<div id="continuous-next" class="continuous-next" aria-live="polite" data-waline-server={waline.serverURL}>
+<div id="continuous-next" class="continuous-next" aria-live="polite">
   <p class="continuous-hint">往下捲，自動載入下一話</p>
 </div>
 <script is:inline>
@@ -205,7 +205,6 @@ window.__saveProgress(document.querySelector('article.body'));
 // Penana 式連續閱讀：捲近文末自動 fetch 下一篇內文接續，更新網址與標題，可連續載入
 (function(){
   var box=document.getElementById('continuous-next'); if(!box) return;
-  var WALINE_SERVER=box.dataset.walineServer||'';
   var loading=false;
   function nextInfo(){
     var arts=document.querySelectorAll('article.body[data-next-url]');
@@ -226,18 +225,6 @@ window.__saveProgress(document.querySelector('article.body'));
       var toc=art.querySelector('.toc'); if(toc) toc.remove();
       var sec=document.createElement('section'); sec.className='continuous-episode';
       sec.appendChild(art); box.before(sec); if(window.__saveProgress)window.__saveProgress(art);
-      // 接續篇點閱計數（Waline pageview inc）＋喜歡/留言數唯讀補齊
-      fetch(WALINE_SERVER+'/api/article',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({path:info.url,type:'time',action:'inc'})})
-        .then(function(r){return r.json()}).then(function(d){
-          var n=d&&d.data&&d.data[0]&&d.data[0].time;
-          if(n!=null&&window.__fillStats)window.__fillStats(info.url,null,n,null);
-        }).catch(function(){});
-      fetch(WALINE_SERVER+'/api/article?path='+encodeURIComponent(info.url)+'&type=reaction0')
-        .then(function(r){return r.json()}).then(function(d){
-          var n=d&&d.data&&d.data[0]&&d.data[0].reaction0;
-          if(n!=null&&window.__fillStats)window.__fillStats(info.url,n,null,null);
-        }).catch(function(){});
       history.replaceState(null,'',info.url);
       document.title=doc.title;
       loading=false;

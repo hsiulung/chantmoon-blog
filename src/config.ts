@@ -21,6 +21,7 @@ export const list = {
 // ---- 導覽列：作品展開選單＋RSS（找文章走右上角放大鏡篩選面板）----
 // icon：book 書 / game 遊戲 / tool 工具 / rss 訂閱（頁首小圖＋簡短文字，比照主站）
 export const worksMenu = [
+  { label: '系列目錄', href: '/posts/series-index/', disabled: false, icon: 'book' },
   { label: '遊戲作品', href: '', disabled: true, icon: 'game' },
   { label: '實用工具', href: 'https://tools.chantmoon.loc.cc/', disabled: false, icon: 'tool' },
 ];
@@ -139,6 +140,11 @@ export const tagHierarchy = {
     '生活': ['日誌', '週記', '投資筆記'],
   } as Record<string, string[]>,
 };
+
+// ---- 右欄標籤彙總：#主題（*/主題/*）／#CP／#角色（*/角色/* 拆分）----
+// CP 組名名單（琉可改）：*/角色/<名> 中屬於 CP 的組名歸 #CP，其餘角色名歸 #角色；
+// 未來手填 */CP/<名> 也自動歸 #CP。黑森林先歸角色。
+export const cpTagNames = ['魔王組', '花組', '冰火組', '龍組', '公主騎士', '聖者魔女', '雙子'];
 
 // ---- 六大系列顯示名與圖示（分類列/系列卡用，琉可直接改圖示）----
 export const seriesIcons: Record<string, string> = {
