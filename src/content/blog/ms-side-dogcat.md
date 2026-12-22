@@ -7,7 +7,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 902
-volume: 犬與貓
+volume: 罪詠 × 罪衍
 r18: false
 unlisted: false
 ---

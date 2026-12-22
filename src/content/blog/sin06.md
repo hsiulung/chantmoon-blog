@@ -8,7 +8,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 6
-volume: 罪詠
+volume: 罪詠 × 罪衍
 r18: false
 unlisted: false
 ---

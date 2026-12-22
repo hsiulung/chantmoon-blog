@@ -7,7 +7,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 903
-volume: 罪衍
+volume: 罪詠 × 罪衍
 r18: false
 unlisted: false
 ---

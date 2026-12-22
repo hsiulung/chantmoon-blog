@@ -10,7 +10,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 13
-volume: 罪詠
+volume: 罪詠 × 罪衍
 r18: true
 unlisted: true
 ---
