@@ -65,3 +65,4 @@ category: 公告
 
 - 部落格「琉的大圖書館」開站（Astro），綁定 blog.chantmoon.loc.cc。
 - 分類與標籤、文章列表、深淺色模式上線。
+
