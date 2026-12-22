@@ -1,16 +1,17 @@
 ---
-title: "外傳・神之子與魔女"
-description: "title: 最初的聖者與魔女 author: 森千琉 tags: 03_小說/08CP/黑森林 categories: 藍月外篇 date"
-pubDate: '2025-10-05'
+title: "後傳・神之子與魔女"
+description: "--- title: 最初的聖者與魔女 author: 森千琉 tags: - 03_小說/08-CP/黑森林 categories: - "
+pubDate: '2025-10-11'
 tags:
-- 藍月/外篇
+- 藍月/後傳
 category: 小說/藍月
 series: 藍月
-episode: 905
-volume: 神之子與魔女
+episode: 920
+volume: 後傳・神之子
 r18: false
 unlisted: false
 ---
+
 ---
 title: 最初的聖者與魔女
 author: 森千琉

@@ -1,16 +1,17 @@
 ---
 title: "後傳・常悠的國王陛下"
-description: "title: 藍月後傳02001常悠的國王陛下 categories: 藍月後傳 tags: 03_小說/09角色/聖 03_小說/03藍月"
-pubDate: '2025-10-12'
+description: "--- title: 藍月後傳02-001-常悠的國王陛下 categories: - 藍月後傳 tags: - 03_小說/09-角色/聖"
+pubDate: '2025-10-04'
 tags:
 - 藍月/後傳
 category: 小說/藍月
 series: 藍月
-episode: 911
-volume: 後傳・常悠的國王陛下
+episode: 913
+volume: 後傳・常悠的龍妃大人系列
 r18: false
 unlisted: false
 ---
+
 ---
 title: 藍月後傳02-001-常悠的國王陛下
 categories:
