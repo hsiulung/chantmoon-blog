@@ -1,7 +1,7 @@
 ---
 import { getPosts, categoryTree, catUrl, tagTree } from '../lib/blog';
 import TagTree from './TagTree.astro';
-import { authorLinks, waline } from '../config';
+import { authorLinks, waline, seriesIcons, seriesDisplay } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
@@ -46,7 +46,7 @@ const icons: Record<string, string> = {
               </summary>
               <ul class="sub-list">
                 {[...node.subs.entries()].map(([sub, n]) => (
-                  <li><a href={catUrl([top, sub])}>{sub}</a><span class="count">{n}</span></li>
+                  <li><a href={catUrl([top, sub])}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}</a><span class="count">{n}</span></li>
                 ))}
               </ul>
             </details>
