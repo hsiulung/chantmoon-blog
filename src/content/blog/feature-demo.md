@@ -1,5 +1,5 @@
 ---
-title: 功能範例文（逐項驗證）
+title: Markdown功能範例
 description: 2026-12-19 批次功能範例：目錄、劇透、註腳、程式碼行號、mermaid、嵌入與 og 卡。
 pubDate: 2026-12-19
 updatedDate: 2026-12-19
@@ -10,6 +10,8 @@ tags:
 category: 技術/工具
 heroImage: /og.png
 ---
+
+# Markdown功能範例
 
 這篇是功能範例文，驗證完可刪。句中裸網址會自動抓標題：https://astro.build 看看效果。參照式連結也支援：[Astro 文件][1]，游標停留看 title。
 
