@@ -400,16 +400,15 @@ html[data-theme="dark"] .theme-badge{color:#d89a78;border-color:#8a5a40}
 .post-stats .like:hover{color:#b03a3a}
 .post-stats .like.liked{color:#b03a3a}
 .post-stats .like.liked .heart{color:#b03a3a}
-/* 小說列：左邊小資訊欄＋只顯示標題＋喜歡/閱讀/留言同一列、無圖片 */
-.post.novel-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:.9rem;padding:.8rem 1.1rem;margin:0 0 .55rem;align-items:start}
-.novel-side{font-size:.72rem;color:var(--muted);line-height:1.55;display:flex;flex-direction:column;gap:.18rem;border-right:1px solid var(--gold-soft);padding-right:.7rem}
-.novel-side .seq{font-weight:700;color:var(--gold-text,#7a5c1e);letter-spacing:.04em}
-.novel-side .badges{display:flex;flex-wrap:wrap;gap:.25rem}
-.novel-main{min-width:0}
-.post.novel-row h2{font-size:1.08rem;margin:.05rem 0 .35rem}
-.vol-short{display:none}
-@media (max-width:640px){.post.novel-row{grid-template-columns:88px minmax(0,1fr);gap:.65rem;padding:.7rem .85rem}
-.vol-full{display:none}.vol-short{display:inline}}
+/* 小說列 C 左色條：只顯示系列徽章/標題，R18 靠右 */
+.post.novel-row{display:flex;align-items:center;gap:1rem;padding:.65rem 1rem .65rem 1.1rem;margin:0 0 .45rem;border-left:6px solid var(--series-c,var(--gold));border-radius:4px}
+.novel-badge{flex:0 0 auto;min-width:5.2rem;font-size:.85rem;font-weight:700;color:var(--gold-text,#a8842c);text-decoration:none;letter-spacing:.03em}
+.novel-badge:hover{text-decoration:underline}
+.post.novel-row h2{flex:1;min-width:0;font-size:1.05rem;margin:0;line-height:1.45}
+.novel-r18{flex:0 0 auto;margin-left:auto}
+.r15-badge{background:#e8d5c4;color:#8a5a3b;font-weight:700;font-size:.68rem;border-radius:999px;padding:.02rem .45rem;letter-spacing:.06em}
+html[data-theme="dark"] .r15-badge{background:#4a382a;color:#e0c3a3}
+@media (max-width:640px){.post.novel-row{gap:.6rem;padding:.55rem .7rem .55rem .8rem}.novel-badge{min-width:0;font-size:.78rem}.post.novel-row h2{font-size:.98rem}}
 details.callout-spoiler summary .chev{display:inline-grid;vertical-align:-5px;margin-right:.4rem}
 
 

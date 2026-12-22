@@ -45,7 +45,7 @@ export function themeBadges(p: any): string[] {
   const out: string[] = [];
   for (const t of (p.data.tags || [])) {
     const last = tagParts(t).pop() || '';
-    if (['BL', 'GL', 'BG', 'R18'].includes(last) && !out.includes(last)) out.push(last);
+    if (['BL', 'GL', 'BG', 'R18', 'R15'].includes(last) && !out.includes(last)) out.push(last);
   }
   if (p.data.r18 && !out.includes('R18')) out.unshift('R18');
   return out.sort((a, b) => (a === 'R18' ? -1 : b === 'R18' ? 1 : 0));

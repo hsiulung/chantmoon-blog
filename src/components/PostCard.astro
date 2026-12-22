@@ -12,26 +12,15 @@ const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
 const shortTag = (t: string) => { const l = tagLabel(t); return post.data.series && l.startsWith(post.data.series) && l.length > post.data.series.length ? l.slice(post.data.series.length) : l; };
 const themes = themeBadges(post);
 const path = `/posts/${post.id}/`;
+const isR15 = post.data.title.includes('R15') || themes.includes('R15');
+const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
 ---
 {novel ? (
-<article class="post novel-row">
-  <div class="novel-side">
-    {post.data.articleId && <span class="seq">#{post.data.articleId}</span>}
-    {badge && <span>{seriesIcons[post.data.series]} {badge.label}</span>}
-    {seriesVol && <span><span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}</span>}
-    <span>{fmt(post.data.pubDate)}</span>
-    {themes.length > 0 && <span class="badges">{themes.map((t: string) => t === 'R18'
-      ? <span class="r18-badge small">R18</span> : <span class="theme-badge">{t}</span>)}</span>}
-    {post.data.tags.filter((t: string) => !themes.some((x: string) => t.endsWith('/' + x))).map((t: string) => <span>#{shortTag(t)}</span>)}
-  </div>
-  <div class="novel-main">
-    <h2><a href={path}>{post.data.title}</a></h2>
-    <div class="post-stats" data-stats-path={path}>
-      <button class="stat like" type="button" data-like-path={path} aria-label="喜歡"><span class="heart">♥</span>喜歡 <b data-stat="like">0</b></button>
-      <span class="stat">👁閱讀 <b data-stat="read">0</b></span>
-      <span class="stat">💬留言 <b data-stat="comment">0</b></span>
-    </div>
-  </div>
+<article class="post novel-row" style={badge ? `--series-c:${badge.color}` : ''}>
+  {badge && <a class="novel-badge" href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
+  <h2><a href={path}>{displayTitle}</a></h2>
+  {isR15 && <span class="r15-badge small novel-r18">R15</span>}
+  {themes.includes('R18') && !post.data.title.includes('R18') && <span class="r18-badge small novel-r18">R18</span>}
 </article>
 ) : (
 <article class="post">
