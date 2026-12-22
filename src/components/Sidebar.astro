@@ -13,9 +13,21 @@ const tagGroups = ['主題','技術','投資','生活'].map(name => {
     const inv = life?.children.get('投資筆記');
     return { name, path: '生活/投資筆記', count: inv?.count || 0, children: [] as [string,string,number][] };
   }
+  if (name === '主題') {
+    // #主題 彙總各系列小說主題（*/主題/*：BL/BG/GL/R18…）與 CP（*/角色/*），依篇數排序
+    const agg = new Map<string, [string,string,number]>();
+    for (const p of posts) for (const t of p.data.tags) {
+      const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
+      if (!m) continue;
+      const cur = agg.get(t) || [m[1], t, 0] as [string,string,number];
+      cur[2]++; agg.set(t, cur);
+    }
+    const children = [...agg.values()].sort((a,b) => b[2]-a[2]);
+    return { name, path: name, count: children.reduce((s,c) => s+c[2], 0), children };
+  }
   const node = tagNodes.find(n => n.name === name);
   return { name, path: name, count: node?.count || 0,
-    children: node ? [...node.children.values()].map(c => [c.name, c.path, c.count] as [string,string,number]) : [] };
+    children: node ? [...node.children.values()].map(c => [c.name, c.path, c.count] as [string,string,number]).sort((a,b) => b[2]-a[2]) : [] };
 });
 const recent = posts.slice(0, 5);
 // 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
@@ -159,7 +171,7 @@ const icons: Record<string, string> = {
     {tagGroups.map(g => (
       <div class="tag-group">
         <a class="tag-group-head" href={tagUrl(g.path)}>#{g.name}</a><span class="count">{g.count}</span>
-        {g.children.length > 0 && <div class="tag-group-children">{g.children.map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}</div>}
+        {g.children.length > 0 && <div class="tag-group-children">{g.children.slice(0,6).map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}{g.children.length > 6 && <details class="tag-more"><summary>展開全部（{g.children.length}）</summary>{g.children.slice(6).map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}</details>}</div>}
       </div>))}
   </section>
   {waline.enabled && waline.serverURL && (
