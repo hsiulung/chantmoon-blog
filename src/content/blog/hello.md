@@ -21,3 +21,16 @@ pinned: true
 - **Astro**：靜態站產生器，文章用 Markdown 寫，push 後自動部署到 GitHub Pages。
 - **Waline**：自架留言系統（Vercel＋Neon 資料庫），免登入即可留言。
 - 其他：@astrojs/rss 產生 RSS、@astrojs/sitemap 產生 sitemap、remark-gfm 支援 GitHub 風格 Markdown。
+
+## 小說系列目錄
+
+八個系列的簡介與目錄總覽：[系列目錄](https://blog.chantmoon.loc.cc/posts/series-index/)
+
+- ☾ [藍月傳說](/posts/ms00/)
+- ⚔ [南都冒險譚](/posts/elf000/)
+- ♪ [獻給人偶的安魂曲](/posts/marionette00/)
+- 🌸 [坎提西諾爾](/posts/kanti00/)
+- 🌹 [費南伊連的新娘](/posts/bride00/)
+- 🪶 [冥王的契約渡鴉](/posts/raven00/)
+- 🎨 [二次創作](/posts/fan00/)
+- 📚 [早期作品](/posts/early00/)

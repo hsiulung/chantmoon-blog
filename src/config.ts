@@ -224,4 +224,29 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
       { label: 'Canary SP', titlePrefix: 'Canary SP．' },
       { label: '深い森・豆腐', titlePrefix: '深い森・豆腐' } ] },
   ] }],
+  '早期作品': [{ group: '外傳', items: [
+    { label: 'Alias 木偶們的奇遇', subs: [
+      { label: 'Alias《一》木偶們的奇遇(1)', match: ['Alias《一》木偶們的奇遇(1)'] },
+      { label: 'Alias《一》木偶們的奇遇(2)', match: ['Alias《一》木偶們的奇遇(2)'] },
+      { label: 'Alias《一》木偶們的奇遇(3)', match: ['Alias《一》木偶們的奇遇(3)'] },
+      { label: 'Alias《二》伊卡路斯之翼(1)', match: ['Alias《二》伊卡路斯之翼(1)'] },
+      { label: 'Alias《二》伊卡路斯之翼(2)', match: ['Alias《二》伊卡路斯之翼(2)'] },
+      { label: 'Alias《二》伊卡路斯之翼(3)', match: ['Alias《二》伊卡路斯之翼(3)'] },
+      { label: 'Alias《三》雙胞胎', match: ['Alias《三》雙胞胎'] },
+      { label: 'Alias《四》雙生之翼——續寫完結篇', match: ['Alias《四》雙生之翼——續寫完結篇'] } ] },
+    { label: '盜王', subs: [
+      { label: '盜王（1）', match: ['盜王（1）'] }, { label: '盜王（2）', match: ['盜王（2）'] },
+      { label: '盜王（3）', match: ['盜王（3）'] }, { label: '盜王（4）', match: ['盜王（4）'] },
+      { label: '盜王（5）', match: ['盜王（5）'] }, { label: '盜王（6）', match: ['盜王（6）'] },
+      { label: '盜王（終篇）', match: ['盜王（終篇）'] } ] },
+    { label: '最後的貴族', badges: ['BL'], subs: [
+      { label: '最後的貴族(1)', match: ['最後的貴族(1) -坑'] },
+      { label: '最後的貴族(2)', match: ['最後的貴族(2) -坑'] },
+      { label: '最後的貴族(3)', match: ['最後的貴族(3) -坑'] },
+      { label: '最後的貴族（四）——續寫完結篇', match: ['最後的貴族（四）——續寫完結篇'] } ] },
+    { label: '100題挑戰', subs: [
+      { label: '100題挑戰1', match: ['100題挑戰1'] }, { label: '100題挑戰2', match: ['100題挑戰2'] },
+      { label: '100題挑戰3', match: ['100題挑戰3'] }, { label: '100題挑戰4', match: ['100題挑戰4'] },
+      { label: '100題挑戰5', match: ['100題挑戰5'] } ] },
+  ] }]
 };

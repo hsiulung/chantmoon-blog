@@ -6,6 +6,17 @@ import { authorLinks, waline, seriesIcons, seriesDisplay } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
+// 標籤 B 版：#主題 #技術 #投資 #生活 四大類，純 # 文字連結不用按鈕
+const tagGroups = ['主題','技術','投資','生活'].map(name => {
+  if (name === '投資') {
+    const life = tagNodes.find(n => n.name === '生活');
+    const inv = life?.children.get('投資筆記');
+    return { name, path: '生活/投資筆記', count: inv?.count || 0, children: [] as [string,string,number][] };
+  }
+  const node = tagNodes.find(n => n.name === name);
+  return { name, path: name, count: node?.count || 0,
+    children: node ? [...node.children.values()].map(c => [c.name, c.path, c.count] as [string,string,number]) : [] };
+});
 const recent = posts.slice(0, 5);
 // 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
 const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'], ] as const;
@@ -68,15 +79,30 @@ const icons: Record<string, string> = {
     </div>
   </section>
   <section class="side-card">
-    <h3 class="side-title">最新文章</h3>
-    <ul class="recent">
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
+      <button type="button" class="side-tab" data-tab="intro" role="tab" aria-selected="false">系列簡介</button>
+    </div>
+    <ul class="recent" data-panel="recent">
       {recent.map(p => (
         <li><a href={`/posts/${p.id}/`} title={p.data.title}>
         <span class="recent-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
         <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
+    <ul class="recent" data-panel="intro" hidden>
+      {introRows.map(([sub, id]) => (
+        <li><a href={`/posts/${id}/`}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}簡介與目錄</a></li>
+      ))}
+      <li><a href="/posts/series-index/">系列目錄（八系列總覽）</a></li>
+    </ul>
   </section>
+  <script is:inline>
+  (function(){var tabs=document.querySelectorAll('.side-tab');tabs.forEach(function(t){t.onclick=function(){
+    tabs.forEach(function(x){x.classList.toggle('is-active',x===t);x.setAttribute('aria-selected',x===t?'true':'false')});
+    document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.tab});
+  }})})();
+  </script>
   <section class="side-card">
     <h3 class="side-title">分類</h3>
     <ul class="cat-list">
@@ -125,14 +151,16 @@ const icons: Record<string, string> = {
             <div class="cat-row"><svg class="nav-icon cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={catIcon(top)} /><a href={catUrl([top])}>{top}</a><span class="count">{node.count}</span></div>
           )}
         </li>
-        {top === '公告' && introRows.map(([sub, id]) => (
-        <li><div class="cat-row"><a href={`/posts/${id}/`}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}簡介與目錄</a></div></li>))}
       </>))}
     </ul>
   </section>
   <section class="side-card">
     <h3 class="side-title">標籤</h3>
-    <TagTree nodes={tagNodes} />
+    {tagGroups.map(g => (
+      <div class="tag-group">
+        <a class="tag-group-head" href={tagUrl(g.path)}>#{g.name}</a><span class="count">{g.count}</span>
+        {g.children.length > 0 && <div class="tag-group-children">{g.children.map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}</div>}
+      </div>))}
   </section>
   {waline.enabled && waline.serverURL && (
   <section class="side-card" id="recent-comments-card" hidden data-server-url={waline.serverURL}>

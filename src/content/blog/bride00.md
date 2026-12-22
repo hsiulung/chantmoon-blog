@@ -13,7 +13,7 @@ r18: false
 unlisted: false
 ---
 
-![費南伊連的新娘封面](/covers/cover-bride.svg)
+<img src="/covers/cover-bride.svg" alt="費南伊連的新娘封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 ## 簡介
 
 一場沒有新郎的政治聯姻婚禮上，遭全國漫不經心相待的新娘卻異常平靜。

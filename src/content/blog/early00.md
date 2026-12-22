@@ -12,7 +12,7 @@ r18: false
 unlisted: false
 ---
 
-![早期作品封面](/covers/cover-early.svg)
+<img src="/covers/cover-early.svg" alt="早期作品封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 ## 簡介
 
 2005–2014 年間寫下的獨立短篇與長中篇，標為**早期作品**收錄於此。文筆與設定保留當年原貌，部分長篇為未完坑，續寫完結版另標。

@@ -621,6 +621,8 @@ article.body{transition:padding .35s ease}
 .series-card{display:flex;gap:1.6rem;justify-content:space-between;margin:0 0 1.6rem;background:transparent;border:none;box-shadow:none;padding:.4rem 0}
 .series-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.42em;color:var(--gold-text,#8a7140)}
 .series-title-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.45rem 0 .7rem}
+.side-tabs{display:flex;gap:1rem;border-bottom:1px solid var(--border);margin-bottom:.6rem}.side-tab{background:none;border:none;padding:.2rem 0 .5rem;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}.side-tab.is-active{color:var(--ink);border-bottom-color:var(--gold)}
+.tag-group{margin:.35rem 0}.tag-group-head{font-weight:700;color:var(--ink);text-decoration:none}.tag-group-children{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin:.2rem 0 .4rem .9rem}.tag-group-children a{color:var(--muted);text-decoration:none;font-size:.86rem}.tag-group-children a:hover,.tag-group-head:hover{color:var(--gold-text,#8a7140)}
 .series-mini-icon{display:inline-grid;place-items:center;width:1.45em;height:1.45em;margin-right:.45em;border:1px solid var(--gold);border-radius:50%;font-size:.85em;vertical-align:-.32em;background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .series-moon{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;position:relative;flex:none;display:grid;place-items:center;font-size:1.35rem;color:var(--gold-text,#8a7140)}
 .series-cover-icon{display:grid;place-items:center;aspect-ratio:3/4;font-size:5rem;background:linear-gradient(160deg,color-mix(in srgb,var(--card-c) 22%,#f7f1df),color-mix(in srgb,var(--card-c) 45%,#f7f1df));border-radius:10px}
@@ -804,6 +806,15 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
     });
   }
   window.__fillStats=fill;
+  // 文章頁：Waline 初始化會 +1 閱讀數，頁首唯讀查詢跑在它之前會少 1；延遲重查同步
+  window.__refetchStats=function(path){
+    fetch(server+'/api/article?path='+encodeURIComponent(path)+'&type=time').then(function(r){return r.json()}).then(function(d){
+      var row=(d.data||[])[0]; if(row) fill(path,null,row.time||0,null);
+    }).catch(function(){});
+  };
+  var art=document.querySelector('article[data-path]');
+  if(art){ setTimeout(function(){window.__refetchStats(art.dataset.path)},2500);
+           setTimeout(function(){window.__refetchStats(art.dataset.path)},6000); }
   var paths=[...new Set([...document.querySelectorAll('[data-stats-path]')].map(function(e){return e.dataset.statsPath}))];
   for(var i=0;i<paths.length;i+=40){
     (function(chunk){

@@ -12,7 +12,7 @@ r18: false
 unlisted: false
 ---
 
-![獻給人偶的安魂曲封面](https://chantmoon.loc.cc/atlas/assets/covers/cover-requiem.svg)
+<img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-requiem.svg" alt="獻給人偶的安魂曲封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 
 ## 第一部簡介
 

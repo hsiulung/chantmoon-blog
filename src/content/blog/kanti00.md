@@ -12,7 +12,7 @@ r18: false
 unlisted: false
 ---
 
-![坎提西諾爾封面](/covers/cover-kanti.svg)
+<img src="/covers/cover-kanti.svg" alt="坎提西諾爾封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 ## 簡介
 
 被背叛踐踏的魔族毒師遇見神族完美繼承人；多年後，家族少女亦戴起責任的面具。

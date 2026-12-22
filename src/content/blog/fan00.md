@@ -13,7 +13,7 @@ r18: false
 unlisted: false
 ---
 
-![委託與二創封面](https://chantmoon.loc.cc/atlas/assets/covers/cover-commission-2020.svg)
+<img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-commission-2020.svg" alt="委託與二創封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 ## 簡介
 
 轉蛋、點文與委託短篇收錄於此，分 2020／2021／2023 三年；含原創委託與二次創作，標題保留原委託標註（原創／二創／CP）。另收早期二創短篇（V 家等）。

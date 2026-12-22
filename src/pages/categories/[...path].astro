@@ -111,7 +111,8 @@ const groupsOf = (name: string) => {
   const groups: { group: string; items: VolItem[]; intro?: any[]; loose?: any[] }[] = [];
   if (intro.length) groups.push({ group: '系列簡介', items: [], intro: intro.flatMap(([, ps]) => ps) });
   if (main.length) groups.push({ group: '本傳', items: main });
-  if (side.length) groups.push({ group: '外傳', items: side });
+  if (name === '早期作品') side.sort((a, b) => b.posts.reduce((n, x) => n + wordCount(x.body || ''), 0) - a.posts.reduce((n, x) => n + wordCount(x.body || ''), 0));
+  if (side.length) groups.push({ group: name === '早期作品' ? '作品' : '外傳', items: side });
   if (sequel.length) groups.push({ group: '後傳', items: sequel });
   if (loose.length) groups.push({ group: '未分冊', items: [], loose });
   return groups;

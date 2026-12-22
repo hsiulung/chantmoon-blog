@@ -9,17 +9,8 @@ articleId: T00001
 category: 技術/工具
 ---
 
-相關連結：[chantmoon-blog repo](https://github.com/hsiulung/chantmoon-blog)、[Astro 文件](https://docs.astro.build)、[GitHub Pages 文件](https://docs.github.com/pages)。另附[文字檔版指引](/files/blog-guide.txt)，可直接下載保存。
+相關連結見文末註腳[^repo][^astro][^pages]。另附文字檔版指引[^guide]，可直接下載保存。
 
-## 目錄
-
-- [1. 手動新增部署 workflow](#1-手動新增部署-workflow讓-push-自動部署)
-- [2. 手動發文](#2-手動發文)
-- [3. 本機開發](#3-本機開發)
-- [4. 綁自訂域名](#4-綁自訂域名)
-- [5. 置頂與提示框](#5-置頂與提示框hackmd-式容器)
-- [6. TG 發文](#6-tg-發文)
-- [7. 設定在哪改（config.ts）](#7-設定在哪改configts)
 
 ## 1. 手動新增部署 workflow（讓 push 自動部署）
 
@@ -169,3 +160,23 @@ category: 技術/工具
 所有可調參數集中在 **`src/config.ts`** 一頁（中文註解分區），改完 push、重新部署約 1 分鐘生效。改 private 後，設定在**私人來源 repo 的 `src/config.ts`**，公開部署 repo 不用碰。
 
 可改項目：每頁篇數、nav 入口（NAVI/games）、作者卡連結、heroStyle（full/compact/split）、分類順序與排序、小說系列封面簡介、文章編號前綴對照表（LM/ND/AR/T/D/B）、文章頁開關、防護開關（小說防收錄／字體混淆／R18 密碼／付費連結）、Waline 留言 serverURL。
+
+[^repo]: [chantmoon-blog repo](https://github.com/hsiulung/chantmoon-blog)
+[^astro]: [Astro 文件](https://docs.astro.build)
+[^pages]: [GitHub Pages 文件](https://docs.github.com/pages)
+[^guide]: [文字檔版指引](/files/blog-guide.txt)
+
+## 8. Astro 指引精簡彙整
+
+- **專案結構**：`src/content/blog/*.md` 文章（frontmatter 控制標題/分類/標籤/系列）、`src/config.ts` 唯一設定頁、`src/pages/` 路由、`src/components/` 元件、`public/` 靜態檔（原樣輸出到根目錄）。
+- **發文**：新增 md → push main → GitHub Actions 自動 build 部署，約 1–3 分鐘上線；frontmatter 必填 `title`、`description`、`pubDate`、`category`，小說另填 `series`、`episode`、`volume`。
+- **本機**：`npm install` 後 `npm run dev` 預覽（localhost:4321）、`npm run build` 產出 `dist/` 檢查錯誤；build 失敗先看終端第一個錯誤，通常是 frontmatter 格式或未閉合標籤。
+- **常用改法**：改站名/導覽/系列卡/標籤階層都在 `src/config.ts`；改版面在 `src/layouts/Base.astro`（CSS）與 `src/components/Sidebar.astro`（右欄）。
+- **注意**：檔名即網址 slug（英文小寫加連字號）；圖片放 `public/` 用絕對路徑引用（如 `/covers/cover-raven.svg`）；不要直接改 `dist/`。
+
+## 9. Yunamo 域名與 DNS 設定
+
+- **域名**：`chantmoon.loc.cc` 為 Yunamo 免費子域名（平台控制的二級子域名，非自有頂級域名），主站指向 GitHub Pages `hsiulung.github.io`，blog 用子域名 `blog.chantmoon.loc.cc`、工具站 `tools.chantmoon.loc.cc`。
+- **DNS 設定（Yunamo 後台手動）**：根域名與各子域名各加一筆 `CNAME` 指向 `hsiulung.github.io`；GitHub repo Settings → Pages → Custom domain 填對應域名，DNS 驗證通過後勾 **Enforce HTTPS** 等憑證核發。
+- **注意**：免費子域名有回收風險（宣傳稱 30 天內須指向可用站點），重要內容另有 GitHub 原始 repo 可還原；改 DNS 後生效需數分鐘至數小時，期間勿重複修改。
+- **每月提醒**：每月 16 日檢查域名狀態與新域名領取佇列（hsiulung.loc.cc 等），總價 0 才送出、登入由本人操作。

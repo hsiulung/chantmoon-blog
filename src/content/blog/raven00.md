@@ -12,7 +12,7 @@ r18: false
 unlisted: false
 ---
 
-![冥王的契約渡鴉封面](/covers/cover-raven.svg)
+<img src="/covers/cover-raven.svg" alt="冥王的契約渡鴉封面" width="260" style="max-width:260px;height:auto;border-radius:10px" loading="lazy" />
 ## 簡介
 
 苦撐外賣生計的九命少年，為籌救援金簽下每天替冥王煮湯的奇妙契約。
