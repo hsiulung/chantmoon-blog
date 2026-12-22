@@ -1,8 +1,9 @@
 ---
 title: 安息者系列目錄
-description: timeline <!-- node 安息者第一部 -- 安息者本篇．[01-人偶王子與夏之公主](/tags/安息者01/) 有關人偶王子…
+description: 安息者系列目錄
 pubDate: '2020-05-11'
-tags: []
+tags:
+- 安息者/系列簡介
 category: 小說/安息者
 series: 安息者
 episode: 66

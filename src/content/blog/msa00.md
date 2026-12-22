@@ -1,8 +1,9 @@
 ---
 title: 藍月後傳．目錄
-description: 簡介 timeline <!-- node 📚龍組相關 -- 【02】常悠的國王陛下 【04】常悠的龍妃大人 【07】常悠的神聖龍 <!--…
+description: 藍月後傳目錄
 pubDate: '2012-09-20'
-tags: []
+tags:
+- 藍月/系列簡介
 category: 小說/藍月
 series: 藍月
 episode: 0

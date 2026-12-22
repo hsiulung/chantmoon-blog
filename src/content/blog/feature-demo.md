@@ -4,7 +4,9 @@ description: 2026-12-19 批次功能範例：目錄、劇透、註腳、程式�
 pubDate: 2026-12-19
 updatedDate: 2026-12-19
 updateLog: ["2026-12-19 建立範例文，逐項驗證批次功能"]
-tags: [blog, 範例]
+tags:
+- 技術/blog
+- 主題/範例
 category: 技術/工具
 heroImage: /og.png
 ---
@@ -56,3 +58,16 @@ https://chantmoon.loc.cc/
 ::: spoiler 劇透慎入
 details 摺疊與劇透遮罩統一美化。
 :::
+
+## Hexo 標籤外掛
+
+{% link https://readmoo.com/book/210114337000101 電子書 icon:https://cdn.readmoo.com/images/store/logo-xl.png %}
+
+{% timeline %}
+<!-- node 2026-12-19 -->
+blog 上線。
+<!-- endnode -->
+<!-- node 2026-12-22 -->
+Hexo 標籤外掛實作。
+<!-- endnode -->
+{% endtimeline %}

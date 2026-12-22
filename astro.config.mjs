@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import remarkDedupeTitle from './src/lib/remark-dedupe-title.mjs';
 import remarkCallouts from './src/lib/remark-callouts.mjs';
 import remarkEnhance from './src/lib/remark-enhance.mjs';
+import remarkHexoTags from './src/lib/remark-hexo-tags.mjs';
 
 // 小說分類不進 sitemap：掃 frontmatter category
 const novelSlugs = new Set();
@@ -18,5 +19,5 @@ try {
 export default defineConfig({
   site: 'https://blog.chantmoon.loc.cc',
   integrations: [sitemap({ filter: page => ![...novelSlugs].some(s => page.endsWith(s)) && !page.includes('/categories/%E5%B0%8F%E8%AA%AA') })],
-  markdown: { remarkPlugins: [remarkDedupeTitle, remarkCallouts, remarkEnhance] },
+  markdown: { remarkPlugins: [remarkDedupeTitle, remarkHexoTags, remarkCallouts, remarkEnhance] },
 });
