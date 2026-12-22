@@ -4,6 +4,7 @@ description: "December 09, 2020 時間點：亞藍與S初會後不久。 -- 首�
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

@@ -4,6 +4,7 @@ description: "November 07, 2020 # 38話剛交往之後，準備搬家 今天的�
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

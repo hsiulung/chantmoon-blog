@@ -4,6 +4,7 @@ description: "。時間點：離開迷宮，兩人成為副帝之後 。TAG：�
 pubDate: '2021-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

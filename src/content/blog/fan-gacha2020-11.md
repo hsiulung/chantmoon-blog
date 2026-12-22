@@ -4,6 +4,7 @@ description: "琉July 10, 2020 Taleswave EP1 CH5 -劇情衍生- 前情： 波里
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 - 二次創作/主題/BL
 category: 小說/二次創作

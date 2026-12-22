@@ -4,6 +4,7 @@ description: "October 01, 2020 01- 十月的盡頭，冬日的起點，天氣已
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

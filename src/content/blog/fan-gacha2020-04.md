@@ -4,6 +4,7 @@ description: "October 01, 2020 今天是十月三十一日。 在這個屬於黑
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

@@ -4,6 +4,7 @@ description: "December 10, 2020 戰友paro。 兩人認識，打過照面但不�
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

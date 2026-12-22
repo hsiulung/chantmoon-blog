@@ -1,6 +1,7 @@
 ---
 import { catParts, catUrl, fmt, shortVolume, tagUrl, tagLabel, themeBadges } from '../lib/blog';
 import { list, volumeOrder, seriesBadge, seriesIcons } from '../config';
+import SeriesIcon from './SeriesIcon.astro';
 const { post } = Astro.props;
 const parts = catParts(post.data.category);
 const novel = parts[0] === '小說';
@@ -17,7 +18,7 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
 ---
 {novel ? (
 <article class="post novel-row" style={badge ? `--series-c:${badge.color}` : ''}>
-  {badge && <a class="novel-badge" href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
+  {badge && <a class="novel-badge" href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   <h2><a href={path}>{displayTitle}</a></h2>
   {isR15 && <span class="r15-badge small novel-r18">R15</span>}
   {themes.includes('R18') && !post.data.title.includes('R18') && <span class="r18-badge small novel-r18">R18</span>}
@@ -27,7 +28,7 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
 {list.showThumbnail && post.data.heroImage && <img class="post-thumb" src={post.data.heroImage} alt="" loading="lazy" />}
 <div class="meta">
   {post.data.pinned && <span class="pin-badge"><svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-.4 1.6l-2.3.6-3.2 3.2.5 4.3a1 1 0 0 1-1.7.8L12 16.5l-5.2 5.2a1 1 0 0 1-1.4-1.4l5.2-5.2-1.3-1.6a1 1 0 0 1 .8-1.7l4.3.5 3.2-3.2.6-2.3A1 1 0 0 1 16 3z"/></svg> 置頂</span>}
-  {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
+  {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
   <span>{fmt(post.data.pubDate)}</span>
   {!badge && <><span>·</span><a class="cat-link" href={catUrl(parts)}>{parts.join(' / ')}</a></>}

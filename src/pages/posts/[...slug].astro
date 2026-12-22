@@ -4,6 +4,7 @@ import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
 import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
 import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons, waline } from '../../config';
+import SeriesIcon from '../../components/SeriesIcon.astro';
 export async function getStaticPaths() {
   const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
   return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
@@ -108,7 +109,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   data-next-url={novel && chainNext ? `/posts/${chainNext.id}/` : undefined}
   data-next-r18={novel && chainNext?.data.r18 ? '1' : undefined}>
 <div class="meta">
-  {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
+  {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
   <span>{fmt(post.data.pubDate)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}

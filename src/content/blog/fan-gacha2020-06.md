@@ -4,6 +4,7 @@ description: "November 03, 2020 時間點：白夜交往中 「兄弟啊，這�
 pubDate: '2020-12-31'
 tags:
 - 二次創作/委託
+- 二次創作/本篇
 - 委託與二創/委託
 category: 小說/二次創作
 series: 二次創作

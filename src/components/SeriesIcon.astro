@@ -1,0 +1,6 @@
+---
+import { seriesIconSvg } from '../config';
+const { name, size = 16 } = Astro.props;
+const paths = seriesIconSvg[name] || seriesIconSvg['藍月'];
+---
+<svg class="series-svg-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths} />

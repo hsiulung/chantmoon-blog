@@ -60,7 +60,7 @@ export const categories = {
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '冥王的契約渡鴉': { cover: '/covers/cover-raven.svg', eyebrow: "HADES' CONTRACT RAVEN", title: '冥王的契約渡鴉', status: '全一冊完結・約 5–10 萬字', quote: '「苦撐外賣生計的九命少年，為籌救援金簽下每天替冥王煮湯的奇妙契約。」', intro: '融合凱爾特神話幽雪傳說與煙火家常料理的微 BL 療癒單本：九命少年格溫為籌救援金簽下契約，代價是每天為失去白鹿之冠的冥王艾利歐格煮一鍋熱湯。', chips: ['凱爾特神話','微BL','料理治癒','完結','待擴張'], wiki: '', lengthTag: '中篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
-    '二次創作': { cover: '/covers/cover-fan.svg', eyebrow: 'COMMISSIONS & FAN WORKS', title: '二次創作', status: '轉蛋・點文・委託短篇', quote: '「轉蛋、點文與委託，2020–2023。」', intro: '轉蛋、點文與委託短篇，分 2020／2021／2023 三年，含原創委託與二次創作；另收早期二創短篇。二創原作權利歸原作者所有。', chips: ['委託','轉蛋','點文','二創','短篇'], wiki: '', lengthTag: '委託', badge: '', ebook: '', links: [] as { label: string; href: string }[] },
+    '二次創作': { cover: 'https://chantmoon.loc.cc/atlas/assets/covers/cover-commission-2020.svg', eyebrow: 'COMMISSIONS & FAN WORKS', title: '二次創作', status: '轉蛋・點文・委託短篇', quote: '「轉蛋、點文與委託，2020–2023。」', intro: '轉蛋、點文與委託短篇，分 2020／2021／2023 三年，含原創委託與二次創作；另收早期二創短篇。二創原作權利歸原作者所有。', chips: ['委託','轉蛋','點文','二創','短篇'], wiki: '', lengthTag: '委託', badge: '', ebook: '', links: [] as { label: string; href: string }[] },
     '早期作品': { cover: '/covers/cover-early.svg', eyebrow: 'EARLY WORKS', title: '早期作品', status: '2005–2014 獨立短篇與長中篇', quote: '「早期作品，保留當年原貌。」', intro: '2005–2014 年間的獨立短篇與長中篇：Alias 木偶們的奇遇、盜王、最後的貴族、雙界、那米諾斯、百題挑戰與各式短篇集。部分長篇未完，續寫完結版另標。', chips: ['早期作品','短篇','奇幻','未完坑','續寫完結'], wiki: '', lengthTag: '短篇', badge: '', ebook: '', links: [] as { label: string; href: string }[] },
     '坎提西諾爾': { cover: '/covers/cover-kanti.svg', eyebrow: 'CANTISYNOR', title: '坎提西諾爾', status: '三部曲完結・約 20–30 萬字', quote: '「被背叛踐踏的魔族毒師遇見神族完美繼承人；多年後，家族少女亦戴起責任的面具。」', intro: '《藍月》衍生破籠三部曲：籠中鳥（BL・換攻）、雪櫻 Out of Cage 與 Canary（BG・乙女向），含番外與特典。', chips: ['奇幻','戀愛','BL','BG','完結','換攻','傲嬌女伯爵','破籠自由'], wiki: '', lengthTag: '中長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
     '費南伊連的新娘': { cover: '/covers/cover-bride.svg', eyebrow: 'BRIDE OF FENAN ILIEN', title: '費南伊連的新娘', status: '三部曲與後傳完結・約 20–30 萬字', quote: '「一場沒有新郎的政治聯姻婚禮上，遭全國漫不經心相待的新娘卻異常平靜。」', intro: '長篇商業委託：原作與大綱抹茶雪酪、小說撰寫森千琉。從異國王宮試探、五十四日孤城防衛到返國復興加冕。', chips: ['長篇委託','宮廷權謀','戀愛','BG','大女主','完結','原作抹茶雪酪'], wiki: '', lengthTag: '長篇', badge: '完結', ebook: '', links: [] as { label: string; href: string }[] },
@@ -75,6 +75,7 @@ export const volumeOrder: Record<string, string[]> = {
   '坎提西諾爾': ['Cageling 籠中鳥', '雪櫻 Out of Cage', 'Canary 金絲雀'],
   '費南伊連的新娘': ['海利王宮與毒茶篇', '五十四日守城與帝國玫瑰軍團篇', '返國政變與女王加冕篇'],
   '冥王的契約渡鴉': ['現世契約與安農冥界篇'],
+  '二次創作': ['轉蛋與委託 2020', '轉蛋與委託 2021', '轉蛋與委託 2023'],
 };
 
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
@@ -140,6 +141,18 @@ export const tagHierarchy = {
 export const seriesIcons: Record<string, string> = {
   '藍月': '☾', '藍月傳說': '☾', '南都冒險譚': '⚔', '獻給人偶的安魂曲': '♪',
   '冥王的契約渡鴉': '🪶', '坎提西諾爾': '🌸', '費南伊連的新娘': '🌹', '二次創作': '🎨', '早期作品': '📚',
+};
+// 八系列統一風格 SVG icon（24 viewBox 線條，琉可直接改 path）
+export const seriesIconSvg: Record<string, string> = {
+  '藍月': '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>',
+  '藍月傳說': '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>',
+  '南都冒險譚': '<path d="M4 4l11 11M20 4L9 15"/><path d="M4 4v4M4 4h4M20 4v4M20 4h-4"/><path d="M13.5 13.5L20 20M10.5 13.5L4 20"/><path d="M15.5 15.5l3-3M8.5 15.5l-3-3"/>',
+  '獻給人偶的安魂曲': '<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+  '坎提西諾爾': '<path d="M12 3c1.8 2.2 1.8 5 0 7-1.8-2-1.8-4.8 0-7z"/><path d="M20 8c-2.8.4-4.8 2.2-5.2 5 2.6-.2 4.6-2 5.2-5z"/><path d="M4 8c2.8.4 4.8 2.2 5.2 5C6.6 12.8 4.6 11 4 8z"/><path d="M7 20c1-2.6 2.8-4.2 5-4.6 2.2.4 4 2 5 4.6-3.2 1-6.8 1-10 0z"/><circle cx="12" cy="13.5" r="1.4"/>',
+  '費南伊連的新娘': '<circle cx="12" cy="9" r="4.5"/><path d="M12 5.5c1.6 1 1.6 3.4 0 4.4-1.6-1-1.6-3.4 0-4.4z"/><path d="M12 13.5V21"/><path d="M12 17c-2.4.2-4-1-4.8-3.2C9.6 13.6 11.4 14.8 12 17z"/><path d="M12 19c2.4.2 4-1 4.8-3.2C14.4 15.6 12.6 16.8 12 19z"/>',
+  '冥王的契約渡鴉': '<path d="M20 4c-6 .5-11 4-13.5 10L4 20l1.5-2.5C11 15 17 11 20 4z"/><path d="M20 4c.3 6-2.5 11.5-8 14.5"/><path d="M6.5 17.5L16 8"/>',
+  '二次創作': '<path d="M12 3l4.5 9L12 21l-4.5-9z"/><circle cx="12" cy="12" r="1.6"/><path d="M7.5 12H3M21 12h-4.5"/>',
+  '早期作品': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8 8h8M8 11.5h5"/>',
 };
 export const seriesBadge: Record<string, { label: string; color: string }> = {
   '藍月': { label: '藍月', color: '#274b73' }, '南都冒險譚': { label: '南都', color: '#1f5c50' },
