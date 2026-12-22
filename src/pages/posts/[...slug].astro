@@ -29,15 +29,30 @@ const all = assignIds(await getCollection('blog'))
   .filter(p => !p.data.unlisted && !p.data.draft)
   .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const idx = all.findIndex(p => p.id === post.id);
-// 系列前後篇（同 series 依話數），無系列用全站前後篇
+// 系列前後篇：本傳冊（volumeOrder 內）跨冊連續；外傳/後傳以同 volume 為一組依話數，避免與本傳話數相撞
+const inMainVolumes = post.data.series && post.data.volume
+  && (volumeOrder[post.data.series] || []).includes(post.data.volume);
 const seriesPosts = post.data.series
-  ? all.filter(p => p.data.series === post.data.series)
-      .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+  ? all.filter(p => p.data.series === post.data.series
+      && (inMainVolumes
+        ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
+        : p.data.volume === post.data.volume))
+      .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id))
   : null;
 const sIdx = seriesPosts ? seriesPosts.findIndex(p => p.id === post.id) : -1;
 const prev = post.data.unlisted ? null : seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
 const next = post.data.unlisted ? null : seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
   : (idx < all.length - 1 ? all[idx + 1] : null);
+// 連續閱讀下一篇（含 unlisted，如 R18 話，避免閱讀中斷；draft 不產生頁面故排除）
+const chainPosts = post.data.series
+  ? assignIds(await getCollection('blog')).filter(p => !p.data.draft && p.data.series === post.data.series
+      && (inMainVolumes
+        ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
+        : p.data.volume === post.data.volume))
+      .sort((a, b) => a.data.episode - b.data.episode || a.id.localeCompare(b.id))
+  : [];
+const chainIdx = chainPosts.findIndex(p => p.id === post.id);
+const chainNext = chainIdx >= 0 && chainIdx < chainPosts.length - 1 ? chainPosts[chainIdx + 1] : null;
 const prevLabel = seriesPosts ? '← 上一話' : '← 上一篇';
 const nextLabel = seriesPosts ? '下一話 →' : '下一篇 →';
 
@@ -64,7 +79,9 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 <Base title={post.data.title} description={post.data.description} type="article"
   noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
-<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}>
+<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}
+  data-next-url={novel && chainNext ? `/posts/${chainNext.id}/` : undefined}
+  data-next-r18={novel && chainNext?.data.r18 ? '1' : undefined}>
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
   {post.data.r18 && <span class="r18-badge">R18</span>}
@@ -123,6 +140,51 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
     <ul>{post.data.updateLog.map((u: string) => <li>{u}</li>)}</ul></div>)}
 </article>
 
+{novel && chainNext && (
+<div id="continuous-next" class="continuous-next" aria-live="polite">
+  <p class="continuous-hint">往下捲，自動載入下一話</p>
+</div>
+<script is:inline>
+// Penana 式連續閱讀：捲近文末自動 fetch 下一篇內文接續，更新網址與標題，可連續載入
+(function(){
+  var box=document.getElementById('continuous-next'); if(!box) return;
+  var loading=false;
+  function nextInfo(){
+    var arts=document.querySelectorAll('article.body[data-next-url]');
+    var last=arts[arts.length-1];
+    return last?{url:last.dataset.nextUrl,r18:last.dataset.nextR18==='1'}:null;
+  }
+  function load(){
+    var info=nextInfo(); if(!info||loading) return;
+    if(info.r18 && localStorage.getItem('r18-ok')!=='1'){
+      box.innerHTML='<p class="continuous-hint">下一話為 R18 內容，<a href="'+info.url+'">點此前往並確認年齡</a></p>';
+      return;
+    }
+    loading=true;
+    box.innerHTML='<p class="continuous-hint">載入下一話中…</p>';
+    fetch(info.url).then(function(r){return r.text()}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var art=doc.querySelector('article.body'); if(!art) throw new Error('no article');
+      var toc=art.querySelector('.toc'); if(toc) toc.remove();
+      var sec=document.createElement('section'); sec.className='continuous-episode';
+      sec.appendChild(art); box.before(sec);
+      history.replaceState(null,'',info.url);
+      document.title=doc.title;
+      loading=false;
+      if(nextInfo()){ box.innerHTML='<p class="continuous-hint">往下捲，自動載入下一話</p>'; observe(); }
+      else box.innerHTML='<p class="continuous-hint">— 本冊到此為止 —</p>';
+    }).catch(function(){
+      loading=false;
+      box.innerHTML='<p class="continuous-hint">自動載入失敗，<a href="'+info.url+'">點此前往下一話</a></p>';
+    });
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); load(); } });
+  },{rootMargin:'600px 0px'});
+  function observe(){ io.observe(box); }
+  observe();
+})();
+</script>)}
 {(prev || next) && (
   <nav class="prev-next" aria-label="前後篇">
     {prev ? (
