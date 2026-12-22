@@ -50,6 +50,7 @@ export function sortForCategory(posts: any[], top: string) {
     (a.data.episode - b.data.episode) || a.id.localeCompare(b.id));
 }
 
+export const seriesOrder = ['藍月', '南都冒險譚', '獻給人偶的安魂曲', '冥王的契約渡鴉', '坎提西諾爾', '費南伊連的新娘'];
 export function categoryTree(posts: any[]) {
   const tree = new Map<string, { count: number; subs: Map<string, number> }>();
   for (const p of posts) {
@@ -57,6 +58,12 @@ export function categoryTree(posts: any[]) {
     if (!tree.has(top)) tree.set(top, { count: 0, subs: new Map() });
     const node = tree.get(top)!; node.count++;
     if (sub) node.subs.set(sub, (node.subs.get(sub) ?? 0) + 1);
+  }
+  for (const node of tree.values()) {
+    node.subs = new Map([...node.subs.entries()].sort((a, b) => {
+      const ia = seriesOrder.indexOf(a[0]), ib = seriesOrder.indexOf(b[0]);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a[0].localeCompare(b[0], 'zh-TW');
+    }));
   }
   const order = catCfg.order;
   return [...tree.entries()].sort((a, b) => {
