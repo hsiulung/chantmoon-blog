@@ -78,9 +78,14 @@ const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
 const epLabel = post.data.episodeLabel ?? post.data.episode;
 const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
+const searchChips = [
+  ...(post.data.volume === '系列簡介' ? ['系列簡介'] : []),
+  ...(post.data.tags.some((t: string) => /\/(角色|CP)\//.test(t)) ? ['CP'] : []),
+  ...themeBadges(post).filter(t => ['BG','BL','GL','R18'].includes(t)),
+];
 const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]);
 ---
-<Base title={post.data.title} description={post.data.description} type="article"
+<Base title={post.data.title} description={post.data.description} type="article" pagefind={!post.data.unlisted}
   noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
 {post.data.r18 && (
 <div id="r18-gate" role="dialog" aria-label="年齡確認">
@@ -107,7 +112,12 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   data-path={`/posts/${post.id}/`}
   data-series={post.data.series || undefined} data-volume={post.data.volume || undefined} data-title={post.data.title}
   data-next-url={novel && chainNext ? `/posts/${chainNext.id}/` : undefined}
-  data-next-r18={novel && chainNext?.data.r18 ? '1' : undefined}>
+  data-next-r18={novel && chainNext?.data.r18 ? '1' : undefined}
+  data-pagefind-body={post.data.unlisted ? undefined : true}
+  data-pagefind-meta={post.data.unlisted ? undefined : `title:${post.data.title}`}>
+{!post.data.unlisted && searchChips.map(c => <span hidden data-pagefind-filter={`chip:${c}`}></span>)}
+{!post.data.unlisted && <span hidden data-pagefind-meta={`date:${fmt(post.data.pubDate)}`}></span>}
+{!post.data.unlisted && <span hidden data-pagefind-meta={`category:${post.data.category}`}></span>}
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
@@ -115,10 +125,6 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
   {seriesVol && <span>· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
-</div>
-<div class="post-stats" data-stats-path={`/posts/${post.id}/`} style="margin:.2rem 0 .6rem">
-  <span class="stat">👁閱讀 <b class="waline-pageview-count" data-stat="read">0</b></span>
-  <span class="stat">💬留言 <b data-stat="comment">0</b></span>
 </div>
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (

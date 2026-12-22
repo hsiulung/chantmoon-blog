@@ -1,8 +1,9 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import FilterBar from '../components/FilterBar.astro';
+import { Icon } from 'astro-icon/components';
 import { nav, worksMenu, footerAdminLinks, article as articleCfg, waline } from '../config';
-const { title, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
+const { title, pagefind = false, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
 const ogTitle = title === '文章' ? '琉的大圖書館｜chantmoon 創作筆記' : `${title}｜琉的大圖書館`;
@@ -676,9 +677,26 @@ html[data-theme="dark"] .hexo-link-url{color:#d8c08a}
 html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
 .series-card-link{color:inherit;text-decoration:none}.series-card-link:hover{color:var(--gold-text,#8a7140)}.series-logo{display:block}
 .series-card-side{order:-1;width:220px}.series-card-main{flex:1;min-width:0}@media(max-width:760px){.series-card-side{width:100%}}
+
+/* 右欄 UX v3：系列目錄置頂列＋TAB 文字金底線（不用圓形藥丸） */
+.series-index-card{padding:.7rem 1.1rem}
+.series-index-row{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--ink);text-decoration:none}
+.series-index-row .count{margin-left:auto}
+.series-index-row:hover{color:var(--gold-text,#8a7140)}
+.archive-side-year summary{display:flex;align-items:center;gap:.35rem;cursor:pointer;padding:.25rem 0;font-weight:700}
+.archive-side-year summary .count{margin-left:auto}
+.archive-side-year .chev{display:inline-grid;transition:.2s}
+.archive-side-year[open ] .chev{transform:rotate(90deg)}
+/* ::: timeline 直式時間軸 */
+ol.timeline{list-style:none;margin:1.4rem 0;padding:0 0 0 1.6rem;position:relative}
+ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:var(--gold-soft,#d9c48f)}
+.timeline-item{position:relative;padding:.35rem 0 .9rem}
+.timeline-item::before{content:"";position:absolute;left:-1.6rem;top:.55rem;width:.9rem;height:.9rem;margin-left:0;border-radius:50%;background:var(--panel,#fff);border:2.5px solid var(--gold,#b69a5c);box-sizing:border-box}
+.timeline-date{display:block;font-weight:700;color:var(--gold-text,#8a7140);font-size:.9rem;letter-spacing:.05em}
+.timeline-body{display:block}
 </style>
 </head>
-<body>
+<body data-pagefind-ignore={pagefind ? undefined : "all"}>
 {articleCfg.progressBar && <div id="progress"></div>}
 <header class="site"><div class="bar">
   <a class="brand" href="/">
@@ -699,7 +717,7 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
   <div class="nav-controls">
     <button class="ctl-btn" id="theme-btn" type="button" title="深淺色：自動" aria-label="切換深淺色">◐</button>
     <span class="font-aa" role="group" aria-label="文字大小"><button class="ctl-btn font-small" id="font-dec" type="button" title="縮小文字" aria-label="縮小文字">A</button><button class="ctl-btn font-large" id="font-inc" type="button" title="放大文字" aria-label="放大文字">A</button></span>
-    <button class="ctl-btn" id="search-btn" type="button" title="搜尋與篩選" aria-label="搜尋與篩選"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+    <button class="ctl-btn" id="search-btn" type="button" title="搜尋與篩選" aria-label="搜尋與篩選"><Icon name="search" size={16} /></button>
   </div>
 </div><div class="filter-wrap"><FilterBar /></div></header>
 <slot name="hero" />

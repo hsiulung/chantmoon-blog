@@ -120,8 +120,7 @@ const groupsOf = (name: string) => {
 ---
 <Base title={`分類：${parts.join(' / ')}`} noindex={isNovelCat && protection.novelNoindex}>
 <nav class="breadcrumb"><a href="/">首頁</a> / <a href="/categories/">分類</a><span set:html={crumbs} /></nav>
-<h1 class="page-title">{parts.join(' / ')}</h1>
-{isNovelCat && <p class="sort-toggle"><button type="button" id="sort-toggle" aria-pressed="false">排序：1→10 順序（點切換最新在前）</button></p>}
+{!isNovelCat && <h1 class="page-title">{parts.join(' / ')}</h1>}
 {posts.length === 0 && <p>這個分類還沒有文章。</p>}
 {isNovelCat ? seriesNames.map((name: string) => {
   const info = catCfg.novelSeries[name];
@@ -169,18 +168,6 @@ const groupsOf = (name: string) => {
 }) : posts.map((p: any) => <PostCard post={p} />)}
 {isNovelCat && (
 <script is:inline>
-// 排序切換：分類預設 1→10 順序，點切換最新在前（反轉話數清單）
-(function(){
-  var btn=document.getElementById('sort-toggle'); if(!btn) return;
-  btn.onclick=function(){
-    document.querySelectorAll('ul.chapter-list').forEach(function(ul){
-      [...ul.children].reverse().forEach(function(li){ul.appendChild(li)});
-    });
-    var newest=btn.getAttribute('aria-pressed')!=='true';
-    btn.setAttribute('aria-pressed',newest?'true':'false');
-    btn.textContent=newest?'排序：最新在前（點切換 1→10 順序）':'排序：1→10 順序（點切換最新在前）';
-  };
-})();
 // 閱讀進度：文章頁存 localStorage，這裡標出每冊上次看到哪一話並自動展開該冊
 (function(){
   var prog={}; try{prog=JSON.parse(localStorage.getItem('chantmoon:reading-progress')||'{}')}catch(e){}

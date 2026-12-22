@@ -2,7 +2,8 @@
 import { getPosts, categoryTree, catUrl, tagTree, tagUrl } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
-import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorCard } from '../config';
+import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries } from '../config';
+import { Icon } from 'astro-icon/components';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
@@ -15,12 +16,18 @@ const tagGroups = ['主題','技術','投資','生活'].map(name => {
   }
   if (name === '主題') {
     // #主題 彙總各系列小說主題（*/主題/*：BL/BG/GL/R18…）與 CP（*/角色/*），依篇數排序
+    // 以標籤名彙總（跨系列同名 BG/BL/R18 合併計數，一篇只算一次），連到彙總標籤頁 主題/<名>
     const agg = new Map<string, [string,string,number]>();
-    for (const p of posts) for (const t of p.data.tags) {
-      const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
-      if (!m) continue;
-      const cur = agg.get(t) || [m[1], t, 0] as [string,string,number];
-      cur[2]++; agg.set(t, cur);
+    for (const p of posts) {
+      const labels = new Set<string>();
+      for (const t of p.data.tags) {
+        const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
+        if (m) labels.add(m[1]);
+      }
+      for (const label of labels) {
+        const cur = agg.get(label) || [label, `主題/${label}`, 0] as [string,string,number];
+        cur[2]++; agg.set(label, cur);
+      }
     }
     const children = [...agg.values()].sort((a,b) => b[2]-a[2]);
     return { name, path: name, count: children.reduce((s,c) => s+c[2], 0), children };
@@ -51,6 +58,25 @@ for (const [top, node] of tree) {
     if (rows.length > 1) partCounts.set(sub, rows);
   }
 }
+
+// 推薦閱讀：置頂優先，其次系列簡介
+const recommendedReading = [...posts.filter(p => p.data.pinned),
+  ...posts.filter(p => !p.data.pinned && p.data.volume === '系列簡介')].slice(0, 5);
+// 推薦系列（config 指定，連系列簡介文，無則連分類頁）
+const recSeriesRows = recommendedSeries.map(sub => {
+  const post = posts.find(p => p.data.series === sub && p.data.volume === '系列簡介');
+  return { sub, href: post ? `/posts/${post.id}/` : catUrl(['小說', sub]) };
+});
+// 歸檔：年 > 月（篇數），點月進歸檔頁篩選
+const archiveMap = new Map<number, Map<number, number>>();
+for (const p of posts) {
+  const y = p.data.pubDate.getFullYear(), m = p.data.pubDate.getMonth() + 1;
+  if (!archiveMap.has(y)) archiveMap.set(y, new Map());
+  const mm = archiveMap.get(y)!; mm.set(m, (mm.get(m) || 0) + 1);
+}
+const archiveYears = [...archiveMap.entries()].sort((a, b) => b[0] - a[0])
+  .map(([y, mm]) => ({ y, total: [...mm.values()].reduce((a, b) => a + b, 0),
+    months: [...mm.entries()].sort((a, b) => b[0] - a[0]) }));
 const catIcons: Record<string, string> = {
   '公告': '<path d="M3 11v3l4 1 2 5h2l-2-5 9 4V5L7 10H3z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
   '小說': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
@@ -90,10 +116,13 @@ const icons: Record<string, string> = {
         </a>))}
     </div>
   </section>}
+  <section class="side-card series-index-card">
+    <a class="series-index-row" href="/posts/series-index/"><Icon name="book" size=16 />系列目錄<span class="count">八系列總覽</span></a>
+  </section>
   <section class="side-card">
-    <div class="side-tabs" role="tablist">
+    <div class="side-tabs" role="tablist" data-tab-group="read">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
-      <button type="button" class="side-tab" data-tab="intro" role="tab" aria-selected="false">系列簡介</button>
+      <button type="button" class="side-tab" data-tab="recommended" role="tab" aria-selected="false">推薦閱讀</button>
     </div>
     <ul class="recent" data-panel="recent">
       {recent.map(p => (
@@ -102,21 +131,29 @@ const icons: Record<string, string> = {
         <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
-    <ul class="recent" data-panel="intro" hidden>
-      {introRows.map(([sub, id]) => (
-        <li><a href={`/posts/${id}/`}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}簡介與目錄</a></li>
+    <ul class="recent" data-panel="recommended" hidden>
+      {recommendedReading.map(p => (
+        <li><a href={`/posts/${p.id}/`} title={p.data.title}>
+        <span class="recent-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
+        <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
-      <li><a href="/posts/series-index/">系列目錄（八系列總覽）</a></li>
     </ul>
   </section>
-  <script is:inline>
-  (function(){var tabs=document.querySelectorAll('.side-tab');tabs.forEach(function(t){t.onclick=function(){
-    tabs.forEach(function(x){x.classList.toggle('is-active',x===t);x.setAttribute('aria-selected',x===t?'true':'false')});
-    document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.tab});
-  }})})();
-  </script>
   <section class="side-card">
-    <h3 class="side-title">分類</h3>
+    <h3 class="side-title">推薦系列</h3>
+    <ul class="recent">
+      {recSeriesRows.map(({ sub, href }) => (
+        <li><a href={href}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}</a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="side-card">
+    <div class="side-tabs" role="tablist" data-tab-group="browse">
+      <button type="button" class="side-tab is-active" data-tab="cats" role="tab" aria-selected="true">分類</button>
+      <button type="button" class="side-tab" data-tab="tags" role="tab" aria-selected="false">標籤</button>
+      <button type="button" class="side-tab" data-tab="archive" role="tab" aria-selected="false">歸檔</button>
+    </div>
+    <div data-panel="cats">
     <ul class="cat-list">
       {tree.map(([top, node], i) => (<>
         <li>
@@ -165,15 +202,39 @@ const icons: Record<string, string> = {
         </li>
       </>))}
     </ul>
-  </section>
-  <section class="side-card">
-    <h3 class="side-title">標籤</h3>
+    </div>
+    <div data-panel="tags" hidden>
     {tagGroups.map(g => (
       <div class="tag-group">
         <a class="tag-group-head" href={tagUrl(g.path)}>#{g.name}</a><span class="count">{g.count}</span>
         {g.children.length > 0 && <div class="tag-group-children">{g.children.slice(0,6).map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}{g.children.length > 6 && <details class="tag-more"><summary>更多…</summary>{g.children.slice(6).map(([n, path, c]) => <a href={tagUrl(path)}>#{n}<span class="count">{c}</span></a>)}</details>}</div>}
       </div>))}
+    </div>
+    <div data-panel="archive" hidden>
+      {archiveYears.map(({ y, total, months }, yi) => (
+        <details class="archive-side-year" open={yi === 0}>
+          <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span>{y} 年<span class="count">{total}</span></summary>
+          <ul class="sub-list">
+            {months.map(([m, c]) => (
+              <li><a href={`/archive/?y=${y}&m=${m}`}>{m} 月</a><span class="count">{c}</span></li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
   </section>
+  <script is:inline>
+  (function(){
+    document.querySelectorAll('[data-tab-group]').forEach(function(group){
+      var tabs=group.querySelectorAll('.side-tab');
+      var card=group.closest('.side-card');
+      tabs.forEach(function(t){t.onclick=function(){
+        tabs.forEach(function(x){x.classList.toggle('is-active',x===t);x.setAttribute('aria-selected',x===t?'true':'false')});
+        card.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.tab});
+      }});
+    });
+  })();
+  </script>
   {waline.enabled && waline.serverURL && (
   <section class="side-card" id="recent-comments-card" hidden data-server-url={waline.serverURL}>
     <h3 class="side-title">最新留言</h3>

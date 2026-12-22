@@ -1,6 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
+import pagefind from 'astro-pagefind';
+import icon from 'astro-icon';
+import compress from 'astro-compress';
+import expressiveCode from 'astro-expressive-code';
 import remarkDedupeTitle from './src/lib/remark-dedupe-title.mjs';
 import remarkCallouts from './src/lib/remark-callouts.mjs';
 import remarkEnhance from './src/lib/remark-enhance.mjs';
@@ -18,6 +22,16 @@ try {
 
 export default defineConfig({
   site: 'https://blog.chantmoon.loc.cc',
-  integrations: [sitemap({ filter: page => ![...novelSlugs].some(s => page.endsWith(s)) && !page.includes('/categories/%E5%B0%8F%E8%AA%AA') })],
+  integrations: [
+    expressiveCode({
+      themes: ['github-light', 'github-dark'],
+      themeCssSelector: (theme) => theme.name === 'github-dark' ? 'html[data-theme="dark"]' : 'html:not([data-theme="dark"])',
+    }),
+    icon(),
+    sitemap({ filter: page => ![...novelSlugs].some(s => page.endsWith(s)) && !page.includes('/categories/%E5%B0%8F%E8%AA%AA') }),
+    pagefind(),
+    // 壓縮放最後；圖片/SVG/JSON 不動（封面與 Pagefind 索引保持原樣）
+    compress({ HTML: false, Image: false, SVG: false, JSON: false }), // HTML 全站 1900+ 頁壓縮逾 8 分鐘，只壓 CSS/JS
+  ],
   markdown: { remarkPlugins: [remarkDedupeTitle, remarkHexoTags, remarkCallouts, remarkEnhance] },
 });

@@ -1,44 +1,13 @@
 ---
-import { getPosts, catParts, tagTree } from '../lib/blog';
-const posts = await getPosts();
-const cats = [...new Set(posts.map(p => catParts(p.data.category)[0]))];
-const tagNodes = tagTree(posts);
-const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a, b) => b - a);
-// 每次部署換版本號，避免瀏覽器/CDN 拿舊 search-index.json 導致新文章搜不到。
-const searchVersion = Date.now().toString(36);
+const chips = ['系列簡介', 'CP', 'BG', 'BL', 'GL', 'R18'];
 ---
-<div class="filter-panel" id="filter-panel" data-search-version={searchVersion} hidden>
-  <div class="filter-head"><span>搜尋篩選</span><span class="filter-actions"><button id="f-clear" type="button">清除全部</button><button id="f-close" type="button" aria-label="關閉篩選">✕ 關閉</button></span></div>
+<div class="filter-panel" id="filter-panel" hidden>
+  <div class="filter-head"><span>搜尋</span><span class="filter-actions"><button id="f-clear" type="button">清除全部</button><button id="f-close" type="button" aria-label="關閉搜尋">✕ 關閉</button></span></div>
   <div class="filter-bar">
     <input id="f-q" type="search" placeholder="搜尋標題、內文、標籤…" aria-label="關鍵字搜尋" />
-    <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
-    <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tagNodes.map(n => (
-      <optgroup label={`# ${n.name}（含子標籤）`}>
-        <option value={n.path}>{n.name} 全部</option>
-        {[...n.children.values()].flatMap(c => [
-          <option value={c.path}>{n.name} / {c.name}</option>,
-          ...[...c.children.values()].map(g => <option value={g.path}>{n.name} / {c.name} / {g.name}</option>),
-        ])}
-      </optgroup>))}</select>
-    <select id="f-year" aria-label="年份"><option value="">全部年份</option>{years.map(y => <option value={y}>{y}</option>)}</select>
   </div>
-  <div class="tag-chips" aria-label="標籤（母標籤含子標籤，箭頭展開）">
-    {tagNodes.map(n => (
-      <span class="tag-chip-group">
-        <button class="tag-chip" type="button" data-tag={n.path}>{n.name}</button>
-        {n.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${n.name} 子標籤`} data-expand={n.path}>▾</button>}
-        <span class="tag-chip-children" hidden data-children={n.path}>
-          {[...n.children.values()].map(c => (
-            <span class="tag-chip-group">
-              <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{n.name}{c.name}</button>
-              {c.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${c.name}`} data-expand={c.path}>▾</button>}
-              {c.children.size > 0 && <span class="tag-chip-children" hidden data-children={c.path}>
-                {[...c.children.values()].map(g => <button class="tag-chip tag-chip-sub" type="button" data-tag={g.path}>{c.name} / {g.name}</button>)}
-              </span>}
-            </span>
-          ))}
-        </span>
-      </span>))}
+  <div class="tag-chips" aria-label="快速篩選">
+    {chips.map(c => <button class="tag-chip" type="button" data-chip={c}>{c}</button>)}
   </div>
   <div id="filter-results"></div>
 </div>
@@ -50,53 +19,53 @@ const searchVersion = Date.now().toString(36);
   if(btn)btn.onclick=function(e){e.stopPropagation();
     panel.hidden=!panel.hidden;
     btn.classList.toggle('active',!panel.hidden);
-    if(!panel.hidden){document.getElementById('f-q').focus();ensure();}
+    if(!panel.hidden)document.getElementById('f-q').focus();
   };
   document.getElementById('f-close').onclick=closePanel;
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)closePanel();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closePanel();});
-  var q=document.getElementById('f-q'),cat=document.getElementById('f-cat'),
-      tag=document.getElementById('f-tag'),year=document.getElementById('f-year'),
-      box=document.getElementById('filter-results'),index=null,loading=null;
-  var chips=[...document.querySelectorAll('.tag-chip')];
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function selectedTags(){return chips.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.dataset.tag})}
-  function render(){
-    if(!index)return;
-    var kws=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),sel=selectedTags();
-    if(!kws.length&&!cat.value&&!tag.value&&!year.value&&!sel.length){box.innerHTML='';return;}
-    var hits=index.filter(function(p){
-      if(!p._hay)p._hay=(p.text||(p.title+' '+p.description)).toLowerCase();
-      return kws.every(function(kw){return p._hay.includes(kw)})
-        &&(!cat.value||p.category.split('/')[0].trim()===cat.value)
-        &&(!tag.value||p.tags.includes(tag.value))
-        &&sel.every(function(t){return p.tags.includes(t)})
-        &&(!year.value||p.year===Number(year.value));});
-    box.innerHTML='<p class="breadcrumb">篩選結果 '+hits.length+' 篇（搜全部，不受分頁限制）</p>'+
-      hits.map(function(p){return '<article class="post"><div class="meta">'+(p.r18?'<span class="r18-badge">R18</span>':'')+'<span>'+esc(p.date)+'</span><span>·</span><span>'+esc(p.category)+'</span></div><h2><a href="'+p.url+'">'+esc(p.title)+'</a></h2><p>'+esc(p.description)+'</p></article>'}).join('');
-  }
+  var q=document.getElementById('f-q'),box=document.getElementById('filter-results');
+  var chips=[...document.querySelectorAll('.tag-chip[data-chip]')];
+  var pagefind=null,loading=null,seq=0;
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ensure(){
-    if(index){render();return;}
-    if(loading)return;
-    box.innerHTML='<p class="breadcrumb">搜尋索引載入中…</p>';
-    var v=panel.dataset.searchVersion||'';
-    loading=fetch('/search-index.json?v='+encodeURIComponent(v),{cache:'no-cache'})
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(d){index=d;loading=null;render();})
-      .catch(function(){loading=null;box.innerHTML='<p class="breadcrumb">搜尋索引載入失敗，請重新整理頁面後再試。</p>';});
+    if(pagefind)return Promise.resolve(pagefind);
+    if(!loading)loading=import('/pagefind/pagefind.js').then(function(m){pagefind=m;return m;});
+    return loading;
   }
-  [q,cat,tag,year].forEach(function(el){el.addEventListener('input',ensure);});
-  chips.forEach(function(c){c.onclick=function(){c.classList.toggle('on');ensure();};});
-  document.querySelectorAll('.tag-expand').forEach(function(b){b.onclick=function(){
-    var box=document.querySelector('[data-children="'+b.dataset.expand+'"]');
-    if(box){box.hidden=!box.hidden;b.textContent=box.hidden?'▾':'▴';}}});
+  async function render(){
+    var term=q.value.trim();
+    var sel=chips.filter(function(c){return c.classList.contains('on')}).map(function(c){return c.dataset.chip});
+    if(!term&&!sel.length){box.innerHTML='';return;}
+    var my=++seq;
+    box.innerHTML='<p class="breadcrumb">搜尋中…</p>';
+    try{
+      var pf=await ensure();
+      var opts=sel.length?{filters:{chip:sel}}:{};
+      var res=await pf.search(term||null,opts);
+      if(my!==seq)return;
+      var top=res.results.slice(0,50);
+      var data=await Promise.all(top.map(function(r){return r.data();}));
+      if(my!==seq)return;
+      box.innerHTML='<p class="breadcrumb">搜尋結果 '+res.results.length+' 篇'+(res.results.length>50?'（顯示前 50）':'')+'</p>'+
+        data.map(function(p){
+          var meta=p.meta||{};
+          var r18=(p.filters&&p.filters.chip&&p.filters.chip.includes('R18'));
+          return '<article class="post"><div class="meta">'+(r18?'<span class="r18-badge">R18</span>':'')+
+            '<span>'+esc(meta.date||'')+'</span>'+(meta.category?'<span>·</span><span>'+esc(meta.category)+'</span>':'')+
+            '</div><h2><a href="'+esc(p.url)+'">'+esc(meta.title||p.url)+'</a></h2><p>'+(p.excerpt||'')+'</p></article>';
+        }).join('');
+    }catch(e){
+      if(my===seq)box.innerHTML='<p class="breadcrumb">搜尋載入失敗，請重新整理頁面後再試。</p>';
+    }
+  }
+  var timer=null;
+  q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,250);});
+  chips.forEach(function(c){c.onclick=function(){c.classList.toggle('on');render();};});
   document.getElementById('f-clear').onclick=function(){
-    q.value='';cat.value='';tag.value='';year.value='';
-    chips.forEach(function(c){c.classList.remove('on')});
-    document.querySelectorAll('.tag-chip-children').forEach(function(b){b.hidden=true});
-    document.querySelectorAll('.tag-expand').forEach(function(b){b.textContent='▾'});
+    q.value='';chips.forEach(function(c){c.classList.remove('on')});
     box.innerHTML='';q.focus();};
   var heroQ=new URLSearchParams(location.search).get('q');
-  if(heroQ){panel.hidden=false;q.value=heroQ;ensure();}
+  if(heroQ){panel.hidden=false;q.value=heroQ;render();}
 })();
 </script>

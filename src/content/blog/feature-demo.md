@@ -73,3 +73,10 @@ blog 上線。
 Hexo 標籤外掛實作。
 <!-- endnode -->
 {% endtimeline %}
+
+## 直式時間軸
+
+::: timeline
+- 2026-12-19 | blog 上線
+- 2026-12-22 | 直式 timeline 上線
+:::

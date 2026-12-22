@@ -5,9 +5,22 @@ import { getPosts, hasTag, tagAncestors, tagParts, tagUrl } from '../../lib/blog
 export async function getStaticPaths() {
   const posts = await getPosts();
   const paths = [...new Set(posts.flatMap(p => [...tagAncestors(p)]))];
-  return paths.map(tag => ({
+  // 主題彙總頁：主題/BG、主題/BL…跨系列同名主題/CP 合併（右欄標籤彙總連結用）
+  const aggLabels = new Set<string>();
+  for (const p of posts) for (const t of p.data.tags) {
+    const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
+    if (m) aggLabels.add(m[1]);
+  }
+  const aggPaths = [...aggLabels].map(l => `主題/${l}`).filter(t => !paths.includes(t));
+  const hasAgg = (p: any, label: string) => p.data.tags.some((t: string) => {
+    const m = t.match(/^[^/]+\/(?:主題|角色)\/(.+)$/);
+    return m && m[1] === label;
+  });
+  return [...paths, ...aggPaths].map(tag => ({
     params: { tag },
-    props: { posts: posts.filter(p => hasTag(p, tag)) },
+    props: { posts: aggPaths.includes(tag)
+      ? posts.filter(p => hasAgg(p, tag.slice(3)))
+      : posts.filter(p => hasTag(p, tag)) },
   }));
 }
 const { tag } = Astro.params; const { posts } = Astro.props;

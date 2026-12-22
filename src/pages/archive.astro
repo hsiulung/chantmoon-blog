@@ -15,12 +15,27 @@ const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
 <Base title="歸檔">
 <h1 class="page-title">歸檔</h1>
 {years.map(([y, months], yi) => (
-  <details class="archive-year" open={yi === 0}>
+  <details class="archive-year" data-year={y} open={yi === 0}>
     <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{y} 年</summary>
     {[...months.entries()].sort((a, b) => b[0] - a[0]).map(([m, ps]) => (
-      <div class="archive-month">
+      <div class="archive-month" data-month={m}>
         <h3>{m} 月（{ps.length} 篇）</h3>
         <ul>{ps.map(p => <li>{p.data.r18 && <span class="r18-badge small">R18</span>} <a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmt(p.data.pubDate)}</span></li>)}</ul>
       </div>))}
   </details>))}
+<script is:inline>
+// 右欄歸檔點月：/archive/?y=2026&m=12 只顯示該月
+(function(){
+  var q=new URLSearchParams(location.search),y=q.get('y'),m=q.get('m');
+  if(!y)return;
+  document.querySelectorAll('.archive-year').forEach(function(d){
+    var match=d.dataset.year===y;
+    d.hidden=!match; if(match)d.open=true;
+    if(match&&m)d.querySelectorAll('.archive-month').forEach(function(div){
+      div.hidden=div.dataset.month!==m;});
+  });
+  var h=document.querySelector('.page-title');
+  if(h)h.textContent='歸檔：'+y+' 年'+(m?' '+m+' 月':'');
+})();
+</script>
 </Base>

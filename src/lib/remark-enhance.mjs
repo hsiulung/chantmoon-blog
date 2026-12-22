@@ -59,14 +59,12 @@ export default function remarkEnhance() {
           parent.children[index] = html(`<div class="mermaid-wrap"><pre class="mermaid">${esc(node.value)}</pre></div>`);
           return;
         }
+        // 交給 astro-expressive-code 渲染（複製鈕/語法高亮）；```js= 或 ```js=5 轉 EC 行號 meta
+        const langEq = (node.lang || '').match(/^([\w-]+)=(\d+)?$/);
         const m = meta.match(/^=(\d+)?/);
-        const start = m && m[1] ? parseInt(m[1], 10) : 1;
-        const showNums = !!m;
-        const lines = node.value.split('\n');
-        const body = lines.map((l, i) =>
-          `<span class="code-line">${showNums ? `<span class="line-no">${start + i}</span>` : ''}<span>${esc(l) || ' '}</span></span>`).join('');
-        parent.children[index] = html(
-          `<div class="code-block"><button class="copy-btn" type="button" data-copy aria-label="複製程式碼" title="複製"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><pre><code class="language-${esc(node.lang || 'text')}">${body}</code></pre></div>`);
+        if (langEq) node.lang = langEq[1];
+        const start = (langEq && langEq[2]) ? parseInt(langEq[2], 10) : (m && m[1] ? parseInt(m[1], 10) : 1);
+        if (langEq || m) node.meta = `showLineNumbers startLineNumber=${start}`;
         return;
       }
       // 圖片語法指到影音/PDF → 內嵌播放器
