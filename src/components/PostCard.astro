@@ -37,7 +37,6 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
 <p>{post.data.description}</p>
 <div class="card-foot"><div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={tagUrl(t)}>{shortTag(t)}</a>)}</div>
 <div class="post-stats" data-stats-path={path}>
-  <button class="stat like" type="button" data-like-path={path} aria-label="喜歡"><span class="heart">♥</span>喜歡 <b data-stat="like">0</b></button>
   <span class="stat">👁閱讀 <b data-stat="read">0</b></span>
   <span class="stat">💬留言 <b data-stat="comment">0</b></span>
 </div></div>

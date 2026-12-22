@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts, catParts, catUrl, sortForCategory, seriesOrder } from '../../lib/blog';
+import { getPosts, catParts, catUrl, sortForCategory, seriesOrder, wordCount, themeBadges } from '../../lib/blog';
 import { categories as catCfg, protection, volumeOrder, seriesBadge } from '../../config';
 const lengthClass = (tag?: string) => tag === '委託' ? 'is-commission' : tag === '長篇' ? 'is-long' : tag === '中長篇' ? 'is-mlong' : tag === '中篇' ? 'is-medium' : 'is-short';
 export async function getStaticPaths() {
@@ -24,6 +24,10 @@ export async function getStaticPaths() {
     }), parts[0]) },
   }));
 }
+
+const minsOf = (ps: any[]) => Math.max(1, Math.ceil(ps.reduce((n, x) => n + wordCount(x.body || ''), 0) / 400));
+const fmtMins = (m: number) => m >= 60 ? `約 ${Math.floor(m / 60)} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `約 ${m} 分鐘`;
+const cleanTitle = (t: string) => t.replace(/\s*\[R1[58]\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
 const { parts, posts } = Astro.props;
 const crumbs = parts.map((seg: string, i: number) => i < parts.length - 1
   ? ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>` : ` / ${seg}`).join('');
@@ -94,11 +98,16 @@ const groupsOf = (name: string) => {
     </div>
     {groupsOf(name).map(([group, vols]) => (
       <details class="series-group" open>
-        <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{group}<span class="group-count">{vols.length} 冊・{vols.reduce((n, [, ps]) => n + ps.length, 0)} 話</span></summary>
+        <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{group}<span class="group-count">{vols.length} 冊・{vols.reduce((n, [, ps]) => n + ps.length, 0)} 話・看完{fmtMins(minsOf(vols.flatMap(([, ps]) => ps)))}</span></summary>
         {(group === '系列簡介') ? vols.flatMap(([, ps]) => ps).map((p: any) => <PostCard post={p} />) : vols.map(([vol, ps]) => vol ? (
           <details class="volume">
-            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}<span class="group-count">{ps.length} 話</span></summary>
-            {ps.map((p: any) => <PostCard post={p} />)}
+            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}<span class="group-count">{ps.length} 話・看完{fmtMins(minsOf(ps))}</span></summary>
+            <div class="chapter-box">
+              <p class="chapter-head">收錄篇章（{ps.length} 篇・看完{fmtMins(minsOf(ps))}）</p>
+              <ol class="chapter-list">{ps.map((p: any) => (
+                <li><a href={`/posts/${p.id}/`}>{cleanTitle(p.data.title)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
+              </ol>
+            </div>
           </details>) : ps.map((p: any) => <PostCard post={p} />))}
       </details>))}
   </section>);

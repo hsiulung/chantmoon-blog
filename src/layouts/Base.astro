@@ -379,6 +379,13 @@ article.body img{cursor:zoom-in}
 .series-group>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;list-style:none;display:flex;gap:.6rem;align-items:center;margin:1.2rem 0 .2rem}
 .series-group>summary::-webkit-details-marker{display:none}
 .series-group .volume{margin-left:1.8rem}
+.chapter-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:.8rem 1.1rem;margin:.4rem 0 .8rem 1.8rem}
+.chapter-head{margin:0 0 .5rem;font-weight:700;color:var(--gold)}
+.chapter-list{margin:0;padding-left:1.6rem}
+.chapter-list li{padding:.28rem 0;border-bottom:1px dashed var(--border)}
+.chapter-list li:last-child{border-bottom:none}
+.chapter-meta{float:right;display:inline-flex;gap:.5rem;align-items:center}
+@media (max-width:640px){.chapter-box{margin-left:.2rem}}
 .group-count{font-size:.82rem;font-weight:400;color:var(--muted,#8a7140)}
 /* 系列頁 WIKI 風格（參考主站 WIKI 白面板 V2：eyebrow＋金線，不嵌入 WIKI code 避免雙份維護） */
 .series-head{display:flex;gap:1.4rem;flex-wrap:wrap;margin:0 0 1.4rem;background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);padding:1.3rem 1.5rem}
@@ -779,7 +786,7 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
 </script>
 <script is:inline define:vars={{ walineServer: waline.enabled ? waline.serverURL : '' }}>
 (function(){
-  // 喜歡（Waline reaction0）/閱讀（pageview time）/留言數：列表與文章 meta 同一列，批次唯讀查詢
+  // 閱讀（pageview time）/留言數：列表與文章 meta 同一列，批次唯讀查詢
   var server=walineServer; if(!server) return;
   function fill(path,like,read,comment){
     document.querySelectorAll('[data-stats-path="'+path+'"]').forEach(function(el){
@@ -794,8 +801,8 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
   for(var i=0;i<paths.length;i+=40){
     (function(chunk){
       var q=chunk.map(function(p){return 'path='+encodeURIComponent(p)}).join('&');
-      fetch(server+'/api/article?'+q+'&type=time,reaction0').then(function(r){return r.json()}).then(function(d){
-        (d.data||[]).forEach(function(row,j){fill(chunk[j],row.reaction0||0,row.time||0,null)});
+      fetch(server+'/api/article?'+q+'&type=time').then(function(r){return r.json()}).then(function(d){
+        (d.data||[]).forEach(function(row,j){fill(chunk[j],null,row.time||0,null)});
       }).catch(function(){});
       var q2=chunk.map(function(p){return 'url='+encodeURIComponent(p)}).join('&');
       fetch(server+'/api/comment?type=count&'+q2+'&lang=zh-TW').then(function(r){return r.json()}).then(function(d){
@@ -803,23 +810,6 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
       }).catch(function(){});
     })(paths.slice(i,i+40));
   }
-  // 喜歡按鈕（localStorage 記已按，再按取消）
-  document.querySelectorAll('[data-like-path]').forEach(function(btn){
-    var path=btn.dataset.likePath;
-    if(localStorage.getItem('liked:'+path)==='1')btn.classList.add('liked');
-    btn.addEventListener('click',function(e){
-      e.preventDefault();e.stopPropagation();
-      var liked=localStorage.getItem('liked:'+path)==='1';
-      var action=liked?'desc':'inc';
-      fetch(server+'/api/article',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({path:path,type:'reaction0',action:action})})
-        .then(function(r){return r.json()}).then(function(d){
-          var n=d&&d.data&&d.data[0]&&d.data[0].reaction0;
-          if(n!=null)fill(path,n,null,null);
-          if(liked){localStorage.removeItem('liked:'+path);btn.classList.remove('liked')}
-          else{localStorage.setItem('liked:'+path,'1');btn.classList.add('liked')}
-        }).catch(function(){});
-    });
   });
 })();
 </script>

@@ -115,7 +115,6 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   {seriesVol && <span>· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <div class="post-stats" data-stats-path={`/posts/${post.id}/`} style="margin:.2rem 0 .6rem">
-  <button class="stat like" type="button" data-like-path={`/posts/${post.id}/`} aria-label="喜歡"><span class="heart">♥</span>喜歡 <b data-stat="like">0</b></button>
   <span class="stat">👁閱讀 <b class="waline-pageview-count" data-stat="read">0</b></span>
   <span class="stat">💬留言 <b data-stat="comment">0</b></span>
 </div>
