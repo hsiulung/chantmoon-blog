@@ -35,7 +35,7 @@ export const footerAdminLinks = [
   { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
 ];
 
-export const showAuthorBio = false; // 右上角作者卡簡介顯示開關（false 隱藏）
+export const showAuthorCard = false; // 作者卡顯示開關（false 直接隱藏）
 // 作者卡社群連結（hover 顯示文字）：填 href 就自動套圖示，留空不顯示。
 // 可用 icon：threads / plurk / instagram / facebook / github / rss / mail
 export const authorLinks = [

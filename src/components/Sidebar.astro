@@ -2,7 +2,7 @@
 import { getPosts, categoryTree, catUrl, tagTree, tagUrl } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
-import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorBio } from '../config';
+import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorCard } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
@@ -77,19 +77,19 @@ const icons: Record<string, string> = {
 };
 ---
 <aside class="sidebar">
-  <section class="side-card author">
+  {showAuthorCard && <section class="side-card author">
     <div class="author-head">
       <img class="avatar" src="https://github.com/hsiulung.png" alt="森千琉頭像" width="44" height="44" loading="lazy" />
       <div class="author-id"><div class="author-name">森千琉</div><div class="author-sub">CHANTMOON</div></div>
     </div>
-    {showAuthorBio && <p class="author-bio">寫小說的人，也寫技術、工具與創作設定。</p>}
+    <p class="author-bio">寫小說的人，也寫技術、工具與創作設定。</p>
     <div class="author-icons">
       {authorLinks.filter(l => l.href).map(l => (
         <a href={l.href} data-label={l.label} aria-label={l.label} title={l.label}>
           <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[l.icon] || icons.home} />
         </a>))}
     </div>
-  </section>
+  </section>}
   <section class="side-card">
     <div class="side-tabs" role="tablist">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
