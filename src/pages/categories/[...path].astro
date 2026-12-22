@@ -79,7 +79,7 @@ const groupsOf = (name: string) => {
         <div class="series-title-row"><span class="series-moon" aria-hidden="true"></span><h2 class="series-name"><a class="series-card-link" href={catUrl(['小說', name])}>{info?.title || name}</a></h2>{info?.status && <span class="series-status">{info.status}</span>}</div>
         {info?.quote && <p class="series-quote">{info.quote}</p>}
         {info?.intro && <p class="series-intro">{info.intro}</p>}
-        {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>{c}</span>)}</div>}
+        {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>#{c.replace(/\s+/g, '')}</span>)}</div>}
         {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
       </div>
       {(info?.cover || info?.wiki) && <div class="series-card-side">
