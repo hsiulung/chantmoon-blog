@@ -3,9 +3,9 @@ title: 第三章、美好惡夢中駐足的人偶王子
 description: 今日的工作是修復，芙妮塔最早抵達工房。她挑了個安靜的地方開始今天的工作，沒多久，卻聽見貴族口音的標準聲音。
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 4
 volume: 人偶王子與夏之公主
 r18: false

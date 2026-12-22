@@ -3,9 +3,9 @@ title: 第十九章，初雪包覆的聖火中
 description: 秋去冬來，以初雪帶走秋季的日子開始，諾泰夏迎來為期三天的白銀祭。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 50
 volume: 其名為神之劍
 r18: false

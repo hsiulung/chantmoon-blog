@@ -56,10 +56,10 @@ const groupsOf = (name: string) => {
   const intro = rest.filter(([v]) => v === '系列簡介');
   const loose = vols.filter(([v]) => !v);
   const groups: [string, [string, any[]][]][] = [];
+  if (intro.length) groups.push(['系列簡介', intro]);
   if (main.length) groups.push([`${name}本傳`, main]);
   if (side.length) groups.push([`${name}外傳`, side]);
   if (sequel.length) groups.push([`${name}後傳`, sequel]);
-  if (intro.length) groups.push(['系列簡介', intro]);
   if (loose.length) groups.push(['未分冊', loose]);
   return groups;
 };
@@ -72,18 +72,24 @@ const groupsOf = (name: string) => {
   const info = catCfg.novelSeries[name];
   return (
   <section>
-    <div class="series-head">
-      {info?.cover && <img class="series-cover" src={info.cover} alt={`${name} 封面`} />}
-      <div>
-        <h2 class="section-title">{name}</h2>
-        {info?.intro && <p>{info.intro}</p>}
-        {info?.links?.length > 0 && <div class="tags">{info.links.map(l => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
+    <div class="series-card">
+      <div class="series-card-main">
+        {info?.eyebrow && <div class="series-eyebrow">{info.eyebrow}</div>}
+        <div class="series-title-row"><span class="series-moon" aria-hidden="true"></span><h2 class="series-name"><a class="series-card-link" href={catUrl(['小說', name])}>{info?.title || name}</a></h2>{info?.status && <span class="series-status">{info.status}</span>}</div>
+        {info?.quote && <p class="series-quote">{info.quote}</p>}
+        {info?.intro && <p class="series-intro">{info.intro}</p>}
+        {info?.chips?.length > 0 && <div class="series-chips">{info.chips.map((c: string) => <span class={c.includes('R18') ? 'series-chip r18' : 'series-chip'}>{c}</span>)}</div>}
+        {info?.links?.length > 0 && <div class="tags">{info.links.map((l: any) => <a class="tag" href={l.href}>{l.label}</a>)}</div>}
       </div>
+      {(info?.cover || info?.wiki) && <div class="series-card-side">
+        {info?.cover && <a class="series-logo" href={catUrl(['小說', name])}><img src={info.cover} alt={`${info?.title || name} 標誌`} /></a>}
+        {info?.wiki && <a class="series-wiki-btn" href={info.wiki}>前往 WIKI</a>}
+      </div>}
     </div>
     {groupsOf(name).map(([group, vols]) => (
       <details class="series-group" open>
         <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{group}<span class="group-count">{vols.length} 冊・{vols.reduce((n, [, ps]) => n + ps.length, 0)} 話</span></summary>
-        {vols.map(([vol, ps]) => vol ? (
+        {group === '系列簡介' ? vols.flatMap(([, ps]) => ps).map((p: any) => <PostCard post={p} />) : vols.map(([vol, ps]) => vol ? (
           <details class="volume">
             <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}<span class="group-count">{ps.length} 話</span></summary>
             {ps.map((p: any) => <PostCard post={p} />)}

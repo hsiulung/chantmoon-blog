@@ -3,9 +3,9 @@ title: 第十六章、魔女的骨骸
 description: 花了好段時間，一行人終於抵達帝都。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 47
 volume: 其名為神之劍
 r18: false

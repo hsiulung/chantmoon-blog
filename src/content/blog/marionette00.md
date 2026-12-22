@@ -3,9 +3,9 @@ title: 安息者第一部簡介
 description: 文案 十年前，諾泰夏帝都被殺戮人偶佔據，國王被斬首、人民棄都逃亡。 藉著結界的聖者維持永恆結界而獲得片刻安寧。
 pubDate: '2020-05-10'
 tags:
-- 安息者/系列簡介
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/系列簡介
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 0
 volume: 系列簡介
 r18: false

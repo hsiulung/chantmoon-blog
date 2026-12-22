@@ -76,6 +76,7 @@ export function readingMinutes(body: string) {
 // ---- 標籤母子階層 ----
 import { tagHierarchy } from '../config';
 export const tagParts = (t: string) => t.split('/').map(s => s.trim()).filter(Boolean);
+export const tagLabel = (t: string) => { const p = tagParts(t); return p.length === 2 ? p.join('') : p.join(' / '); };
 export const tagUrl = (t: string) => '/tags/' + tagParts(t).map(encodeURIComponent).join('/') + '/';
 // 文章有效標籤：手填 tags＋自動 系列/冊名（config 開關）
 export function effectiveTags(p: any): string[] {

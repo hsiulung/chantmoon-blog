@@ -3,9 +3,9 @@ title: 第七章、約定好的告白
 description: 萊斯特為了處理家族事務，提早前往梨約。眾人抵達時他已安排好住宿、嚮導與一週後前往東方的飛船。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 58
 volume: 最後的聖者
 r18: false

@@ -3,9 +3,9 @@ title: 第十三章，異端份子的告白
 description: 芙蕾雅喊了伊羅好幾次，直到兩人的背影完全消失在人群，才懊惱地跺腳。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 44
 volume: 其名為神之劍
 r18: false

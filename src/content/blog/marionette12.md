@@ -3,9 +3,9 @@ title: 第十一章、凝視著即將墜入深淵的你
 description: 不是所有的傷害都能被原諒
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 12
 volume: 獻給您的鎮魂歌
 r18: false

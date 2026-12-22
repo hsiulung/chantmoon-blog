@@ -3,9 +3,9 @@ title: 第七章、凍結於永不終結的凜冬
 description: 曖昧的距離是30公分
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 8
 volume: 人偶王子與夏之公主
 r18: false

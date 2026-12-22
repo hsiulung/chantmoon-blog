@@ -3,9 +3,9 @@ title: 第九章、成為人類的聖者
 description: 約定之日的告白 戴爾城已經入冬，國王博爾洛即位後的第一個白銀祭舉行在即。芙蕾雅提早搭了一班飛船，直接往艾昂的住處走。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 60
 volume: 最後的聖者
 r18: false

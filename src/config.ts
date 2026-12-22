@@ -55,19 +55,19 @@ export const categories = {
   order: ['小說', '公告', '技術', '投資筆記', 'AI研究', '日誌', '生活日誌'],
   sort: { '小說': 'asc' } as Record<string, 'asc' | 'desc'>,
   novelSeries: {
-    '藍月': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '南都冒險譚': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-    '安息者': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
+    '藍月': { cover: 'https://chantmoon.loc.cc/atlas/assets/covers/cover-bluemoon.svg', eyebrow: 'MOON SAGA', title: '藍月傳說', status: '完結・約 200 萬字以上', quote: '「混有神魔血統，高塔中的「幽靈王子」，在十五歲生日前夕遇見了與自己容貌如出一轍的「聖王」。」', intro: '長篇西方奇幻。主線為「幽靈王子」亞德從聖都高塔踏入五界風暴的成長軌跡（BG），外傳與後傳涵蓋 BG、BL、GL 多元路線，全系列本傳完結。', chips: ['奇幻','冒險','宮廷權謀','含 R18','BG','成長','慢熱','完結'], wiki: 'https://chantmoon.loc.cc/shelf/#s=bluemoon', links: [] as { label: string; href: string }[] },
+    '南都冒險譚': { cover: '', eyebrow: 'TALES OF SOUTHHEAVEN', title: '南都冒險譚', status: '本傳完結・外傳撰寫中・約 50–60 萬字', quote: '「黑街幼鼠成為女帝養子踏上副王之爭，菜鳥冒險者撿到貌似殺神精靈的黏液搭檔！」', intro: '出身黑街的少年曼德爾刺殺女帝失敗反被賜姓收為養子，在鋼鐵城堡南都捲入副王之爭；公會另一端，菜鳥冒險者克洛托撿到會溝通、做家事、還能將盜賊釘上牆的黏液魔物。', chips: ['冒險','死對頭','青梅竹馬','奇幻職人','完結','外傳撰寫中'], wiki: 'https://chantmoon.loc.cc/shelf/#s=nandu', links: [] as { label: string; href: string }[] },
+    '安息者': { cover: '', eyebrow: 'REQUIEM FOR THE MARIONETTES', title: '獻給人偶的安魂曲', status: '完結・約 50–60 萬字', quote: '「天生擁有靈視之眼的學院少女，提著舊皮箱敲響怪人「人偶王子」的工房大門。」', intro: '帝都滅亡十年後，實習少女芙妮塔跟隨人偶師「人偶王子」伊羅處理失控人偶委託，在鐘錶齒輪、歌魔法與哥德灰霧間，緩慢靠近百年前帝都滅亡的秘密。', chips: ['乙女向','職人','奇幻','戀愛','完結','慢熱治癒'], wiki: 'https://chantmoon.loc.cc/shelf/', links: [] as { label: string; href: string }[] },
     '南都': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
     '安魂曲': { cover: '', intro: '', links: [] as { label: string; href: string }[] },
-  } as Record<string, { cover: string; intro: string; links: { label: string; href: string }[] }>,
+  } as Record<string, { cover: string; intro: string; eyebrow?: string; title?: string; status?: string; quote?: string; chips?: string[]; wiki?: string; links: { label: string; href: string }[] }>,
 };
 
 // ---- 冊號 Vol：各系列本篇冊序（依話數連續推導），文章 meta 顯示 Vol.N；外篇/簡介不列＝不顯示 Vol，順序在這裡改 ----
 export const volumeOrder: Record<string, string[]> = {
-  '藍月': ['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市'],
+  '藍月': ['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市', '混沌之子', '不滅的龍', '水都的亡靈', '聖女的回歸', '掌心裡的暖陽', '黎明的號角', '遲暮的獅子', '奧羅拉的晨曦', '深淵的凝視', '群魔的盛宴', '霧都的紅色惡靈', '滄雨的魔王陛下', '神代的終焉'],
   '安息者': ['人偶王子與夏之公主', '獻給您的鎮魂歌', '只為你盛開的人造花', '其名為神之劍', '最後的聖者', '聖者的漫步'],
-  '南都冒險譚': ['遺失的聖劍', '親愛的瑟爾芬陛下'],
+  '南都冒險譚': ['遺失的聖劍', '親愛的瑟爾芬陛下', '安息之森的魔女閣下', '親愛的魔女小姐', '黑街二部曲'],
 };
 
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
@@ -108,11 +108,11 @@ export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', t
 // 系列/冊名自動產生（藍月/塔內的王子）不用手填；本篇/外篇手填 tag。
 // AI 研究是技術的子標籤（技術/AI研究）。新子標籤掛既有母下，在這裡加一行即可擴充順序。----
 export const tagHierarchy = {
-  autoSeriesVolume: true, // series＋volume 自動產生 系列/冊名 標籤
+  autoSeriesVolume: false, // 各冊不顯示在 TAG（琉 2026-12-22 定）
   cloudCollapsed: true, // 標籤雲預設只顯示母標籤
   parents: ['藍月', '安息者', '南都冒險譚', '南都', '安魂曲', '主題', '技術', '生活'],
   children: {
-    '藍月': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
+    '藍月': ['本篇', '外篇', '後傳', '系列簡介', '角色', 'CP', '主題'],
     '安息者': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '南都冒險譚': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],
     '南都': ['本篇', '外篇', '系列簡介', '角色', 'CP', '主題'],

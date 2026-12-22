@@ -3,9 +3,9 @@ title: 第二章、擁抱詛咒直到墮落深淵為止
 description: 那時候的「萊恩．派伊森」
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 3
 volume: 人偶王子與夏之公主
 r18: false

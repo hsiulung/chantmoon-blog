@@ -3,9 +3,9 @@ title: 第十五章，折翼的白銀之王
 description: 經過幾週，艾昂與教會談過一次，允許沃特家族掛起神之劍的聖徽，惶惶不安的信徒們才稍微平靜下來。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 46
 volume: 其名為神之劍
 r18: false

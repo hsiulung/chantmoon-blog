@@ -3,9 +3,9 @@ title: 第十八章，悠久的祈禱詞
 description: 賽莉遲疑了很久，沒有去讀那些信，反而先去找了蒙托的紀錄。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 49
 volume: 其名為神之劍
 r18: false

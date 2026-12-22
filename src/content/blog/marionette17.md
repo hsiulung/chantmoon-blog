@@ -3,9 +3,9 @@ title: 第十六章、請讓我待在你身邊
 description: 樹葉的縫隙間撒下夜晚的碎光
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 17
 volume: 獻給您的鎮魂歌
 r18: false

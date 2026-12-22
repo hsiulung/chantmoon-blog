@@ -3,9 +3,9 @@ title: 楔子，不淨之人依舊空浮於世
 description: 百花齊放的春季，嫩芽破土而出。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 31
 volume: 只為你盛開的人造花
 r18: false

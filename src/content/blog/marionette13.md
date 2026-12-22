@@ -3,9 +3,9 @@ title: 第十二章、只要能夠凝視妳的側顏
 description: 「我寧可隨便找人交往，也不會選擇妳。」
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 13
 volume: 獻給您的鎮魂歌
 r18: false

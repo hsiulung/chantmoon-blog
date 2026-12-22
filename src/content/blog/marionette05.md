@@ -3,9 +3,9 @@ title: 第四章、漫長歲月中即便永恆也終將凋零
 description: 伊羅離開後不久，敲門聲傳來。
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 5
 volume: 人偶王子與夏之公主
 r18: false

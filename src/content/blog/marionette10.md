@@ -3,9 +3,9 @@ title: 第九章、這位聖者來自深淵
 description: 01. 少女為深淵所誘
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 10
 volume: 人偶王子與夏之公主
 r18: false

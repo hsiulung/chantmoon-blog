@@ -3,9 +3,9 @@ title: 第六章、如果能夠不愛你的話
 description: 晴朗的午後，小型飛船掙脫大地的束縛，飛往自由的天空。戴爾城已經遙遠地看不清，無數的房子像是小型的火柴盒。
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 7
 volume: 人偶王子與夏之公主
 r18: false

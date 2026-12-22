@@ -3,9 +3,9 @@ title: 第二章、 精靈魔法
 description: 清醒前，聽見艾昂的聲音……那聲音好近？
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 53
 volume: 最後的聖者
 r18: false

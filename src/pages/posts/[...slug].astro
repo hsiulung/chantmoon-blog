@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, wordCount, readingMinutes } from '../../lib/blog';
+import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, wordCount, readingMinutes } from '../../lib/blog';
 import { article as articleCfg, protection, volumeOrder } from '../../config';
 export async function getStaticPaths() {
   const posts = assignIds(await getCollection('blog'));
@@ -102,7 +102,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   heads.forEach(function(h){io.observe(h)});
 })();
 </script>
-{effectiveTags(post).length > 0 && <div class="tags article-tags">{effectiveTags(post).map((t: string) => <a class="tag" href={tagUrl(t)}># {t}</a>)}</div>}
+{effectiveTags(post).length > 0 && <div class="tags article-tags">{effectiveTags(post).map((t: string) => <a class="tag" href={tagUrl(t)}>{tagLabel(t)}</a>)}</div>}
 {post.data.updateLog.length > 0 && (
   <div class="update-log"><strong>更新紀錄</strong>
     <ul>{post.data.updateLog.map((u: string) => <li>{u}</li>)}</ul></div>)}

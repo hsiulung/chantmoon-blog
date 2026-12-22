@@ -1,6 +1,7 @@
 ---
 import { tagUrl, type TagNode } from '../lib/blog';
 const { nodes } = Astro.props as { nodes: TagNode[] };
+const merged = (a: string, b: string) => ['本篇','外篇','後傳','系列簡介'].includes(b) ? a + b : b;
 const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg>';
 ---
 <ul class="tag-tree">
@@ -10,7 +11,7 @@ const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
         <details>
           <summary>
             <span class="chev" set:html={chev} />
-            <a class="tag tag-parent" href={tagUrl(n.path)}># {n.name}</a>
+            <a class="tag tag-parent" href={tagUrl(n.path)}>{n.name}</a>
             <span class="count">{n.count}</span>
           </summary>
           <ul class="tag-children">
@@ -20,7 +21,7 @@ const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                   <details>
                     <summary>
                       <span class="chev" set:html={chev} />
-                      <a class="tag" href={tagUrl(c.path)}>{c.name}</a>
+                      <a class="tag" href={tagUrl(c.path)}>{merged(n.name, c.name)}</a>
                       <span class="count">{c.count}</span>
                     </summary>
                     <div class="tags tag-grandchildren">
@@ -30,14 +31,14 @@ const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                     </div>
                   </details>
                 ) : (
-                  <span class="tag-row"><a class="tag" href={tagUrl(c.path)}>{c.name}</a><span class="count">{c.count}</span></span>
+                  <span class="tag-row"><a class="tag" href={tagUrl(c.path)}>{merged(n.name, c.name)}</a><span class="count">{c.count}</span></span>
                 )}
               </li>
             ))}
           </ul>
         </details>
       ) : (
-        <span class="tag-row"><a class="tag tag-parent" href={tagUrl(n.path)}># {n.name}</a><span class="count">{n.count}</span></span>
+        <span class="tag-row"><a class="tag tag-parent" href={tagUrl(n.path)}>{n.name}</a><span class="count">{n.count}</span></span>
       )}
     </li>
   ))}

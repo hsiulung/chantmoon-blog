@@ -3,9 +3,9 @@ title: 第九章，無法成眠的夜裡
 description: 某個貴族大小姐的戀愛
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 40
 volume: 只為你盛開的人造花
 r18: false

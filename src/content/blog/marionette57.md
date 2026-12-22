@@ -3,9 +3,9 @@ title: 第六章、進攻與退縮
 description: 簡單的婚禮結束了。喧囂之後恢復沉寂，芙蕾雅睡得不好。她把艾昂送的玫瑰放在床頭，凝視那朵散發光芒的玫瑰。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 57
 volume: 最後的聖者
 r18: false

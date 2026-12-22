@@ -11,7 +11,7 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
     <select id="f-cat" aria-label="分類"><option value="">全部分類</option>{cats.map(c => <option value={c}>{c}</option>)}</select>
     <select id="f-tag" aria-label="標籤"><option value="">全部標籤</option>{tagNodes.map(n => (
       <optgroup label={`# ${n.name}（含子標籤）`}>
-        <option value={n.path}># {n.name} 全部</option>
+        <option value={n.path}>{n.name} 全部</option>
         {[...n.children.values()].flatMap(c => [
           <option value={c.path}>{n.name} / {c.name}</option>,
           ...[...c.children.values()].map(g => <option value={g.path}>{n.name} / {c.name} / {g.name}</option>),
@@ -22,11 +22,11 @@ const years = [...new Set(posts.map(p => p.data.pubDate.getFullYear()))].sort((a
   <div class="tag-chips" aria-label="標籤（母標籤含子標籤，箭頭展開）">
     {tagNodes.map(n => (
       <span class="tag-chip-group">
-        <button class="tag-chip" type="button" data-tag={n.path}># {n.name}</button>
+        <button class="tag-chip" type="button" data-tag={n.path}>{n.name}</button>
         {n.children.size > 0 && <button class="tag-expand" type="button" aria-label={`展開 ${n.name} 子標籤`} data-expand={n.path}>▾</button>}
         <span class="tag-chip-children" hidden data-children={n.path}>
           {[...n.children.values()].flatMap(c => [
-            <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{c.name}</button>,
+            <button class="tag-chip tag-chip-sub" type="button" data-tag={c.path}>{n.name}{c.name}</button>,
             ...[...c.children.values()].map(g => <button class="tag-chip tag-chip-sub" type="button" data-tag={g.path}>{c.name} / {g.name}</button>),
           ])}
         </span>

@@ -3,9 +3,9 @@ title: 最終章，安息之所在
 description: 人偶協會頂樓，會長室。
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 51
 volume: 其名為神之劍
 r18: false

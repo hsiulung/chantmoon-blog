@@ -3,9 +3,9 @@ title: 第二十章、即便染血也想要祈禱
 description: 這幾天，基地因為魔物數量暴增而忙得焦頭爛額。
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 21
 volume: 獻給您的鎮魂歌
 r18: false

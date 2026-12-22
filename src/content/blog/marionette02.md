@@ -3,9 +3,9 @@ title: 第一章、且讓我為心愛的您送行
 description: 為了能夠獻上給您的歌
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 2
 volume: 人偶王子與夏之公主
 r18: false

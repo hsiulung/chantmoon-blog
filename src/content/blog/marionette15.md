@@ -3,9 +3,9 @@ title: 第十四章、如果能夠不愛妳的話
 description: 女伯爵莉莉雅．海伍德
 pubDate: '2020-05-10'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 15
 volume: 獻給您的鎮魂歌
 r18: false

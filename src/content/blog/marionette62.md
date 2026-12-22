@@ -3,10 +3,10 @@ title: 安息者-歲歲年年
 description: 「就算妳變成老太太，也肯定是世界上最漂亮的。」
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-- 安息者/角色/聖者魔女
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+- 獻給人偶的安魂曲/角色/聖者魔女
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 62
 volume: 聖者的漫步
 r18: false

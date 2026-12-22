@@ -3,9 +3,9 @@ title: 第三章、魔法之都．貝澤爾
 description: 「我想看看這具身體是怎麼製造出來的。」
 pubDate: '2020-05-11'
 tags:
-- 安息者/本篇
-category: 小說/安息者
-series: 安息者
+- 獻給人偶的安魂曲/本篇
+category: 小說/獻給人偶的安魂曲
+series: 獻給人偶的安魂曲
 episode: 54
 volume: 最後的聖者
 r18: false

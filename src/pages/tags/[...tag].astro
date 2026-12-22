@@ -16,6 +16,6 @@ const crumbs = parts.map((seg, i) => ({ seg, href: tagUrl(parts.slice(0, i + 1).
 ---
 <Base title={`標籤：${tag}`}>
 <p class="breadcrumb"><a href="/tags/">標籤</a>{crumbs.map((c, i) => <span> / {i < crumbs.length - 1 ? <a href={c.href}>{c.seg}</a> : c.seg}</span>)}</p>
-<h1 class="page-title"># {tag}</h1>
+<h1 class="page-title">{tag}</h1>
 <p class="breadcrumb">共 {posts.length} 篇{parts.length === 1 ? '（含全部子標籤）' : ''}</p>
 {posts.map((p: any) => <PostCard post={p} />)}</Base>

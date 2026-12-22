@@ -1,5 +1,5 @@
 ---
-import { catParts, catUrl, fmt, tagUrl } from '../lib/blog';
+import { catParts, catUrl, fmt, tagUrl, tagLabel } from '../lib/blog';
 import { list } from '../config';
 const { post } = Astro.props;
 const parts = catParts(post.data.category);
@@ -16,5 +16,5 @@ const parts = catParts(post.data.category);
 </div>
 <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
 <p>{post.data.description}</p>
-<div class="card-foot"><div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={tagUrl(t)}># {t}</a>)}</div><span class="read-more">閱讀全文</span></div>
+<div class="card-foot"><div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={tagUrl(t)}>{tagLabel(t)}</a>)}</div><span class="read-more">閱讀全文</span></div>
 </article>
