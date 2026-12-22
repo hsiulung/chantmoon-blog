@@ -50,7 +50,7 @@ const volumesOf = (name: string) => {
   return [...vols.entries()];
 };
 // 系列階層：第一層只列本冊/外傳篇名（Vol.01 塔內的王子、01 罪詠 × 罪衍【BL】），展開才看話數
-type VolItem = { label: string; raw: string; posts: any[]; badges: string[]; subs?: VolItem[] };
+type VolItem = { label: string; raw: string; posts: any[]; badges: string[]; cp?: string; subs?: VolItem[] };
 const badgesOf = (ps: any[]) => [...new Set(ps.flatMap((x: any) => themeBadges(x)))].sort((a, b) => (a==='R18'?0:a==='R15'?1:2) - (b==='R18'?0:b==='R15'?1:2));
 const cleanVol = (v: string) => v.replace(/^後傳・/, '').replace(/系列$/, '');
 const splitSide = (vol: string, ps: any[]): VolItem[] => {
@@ -92,13 +92,14 @@ const groupsOf = (name: string) => {
           (!s.match || s.match.includes(x.data.volume)) &&
           (!s.titlePrefix || x.data.title.startsWith(s.titlePrefix)) &&
           (!s.excludeTitlePrefix || !x.data.title.startsWith(s.excludeTitlePrefix)) &&
+          (!s.excludeTitleRegex || !new RegExp(s.excludeTitleRegex).test(x.data.title)) &&
           (!s.titleRegex || new RegExp(s.titleRegex).test(x.data.title)) &&
           (s.match || s.titlePrefix || s.titleRegex));
         ps.forEach((x: any) => consumed.add(x));
-        return { label: s.label, raw: s.match?.[0] || s.titlePrefix || s.label, posts: ps, badges: badgesOf(ps) };
+        return { label: s.label, raw: s.match?.[0] || s.titlePrefix || s.label, posts: ps, badges: badgesOf(ps), cp: s.cp };
       }).filter(s => s.posts.length);
       const all = subs.flatMap(s => s.posts);
-      return { label: it.label, raw: it.label, posts: all, badges: [...new Set([...badgesOf(all), ...(it.badges || [])])].sort((a, b) => (a==='R18'?0:a==='R15'?1:2) - (b==='R18'?0:b==='R15'?1:2)), subs: subs.length > 1 || (subs[0] && subs[0].label !== it.label) ? subs : undefined };
+      return { label: it.label, raw: it.label, posts: all, badges: [...new Set([...badgesOf(all), ...(it.badges || [])])].sort((a, b) => (a==='R18'?0:a==='R15'?1:2) - (b==='R18'?0:b==='R15'?1:2)), cp: it.cp, subs: subs.length > 1 || (subs[0] && subs[0].label !== it.label) ? subs : undefined };
     }).filter(it => it.posts.length);
   }
   const left = rest.map(([v, ps]): [string, any[]] => [v, ps.filter((x: any) => !consumed.has(x))]).filter(([, ps]) => ps.length);
@@ -149,10 +150,10 @@ const groupsOf = (name: string) => {
         {loose && loose.map((p: any) => <PostCard post={p} />)}
         {items.map((it, i) => (
           <details class="volume" data-progress-key={`${name}|${it.raw}`}>
-            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{group === '本傳' ? it.label : `${String(i + 1).padStart(2, '0')} ${it.label}`}</span>{it.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">{b}</span>)}<span class="group-count">{it.posts.length} 話・看完{fmtMins(minsOf(it.posts))}</span><span class="last-read-chip" hidden></span></summary>
+            <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{group === '本傳' ? it.label : `${String(i + 1).padStart(2, '0')} ${it.label}`}</span>{it.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">{b}</span>)}{it.cp && <span class="cp-note">CP：{it.cp}</span>}<span class="group-count">{it.posts.length} 話・看完{fmtMins(minsOf(it.posts))}</span><span class="last-read-chip" hidden></span></summary>
             {it.subs ? it.subs.map((s, si) => (
               <details class="volume sub-volume" data-progress-key={`${name}|${s.raw}`}>
-                <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{si + 1}. {s.label}</span>{s.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">{b}</span>)}<span class="group-count">{s.posts.length} 話・看完{fmtMins(minsOf(s.posts))}</span><span class="last-read-chip" hidden></span></summary>
+                <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{si + 1}. {s.label}</span>{s.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">{b}</span>)}{s.cp && <span class="cp-note">CP：{s.cp}</span>}<span class="group-count">{s.posts.length} 話・看完{fmtMins(minsOf(s.posts))}</span><span class="last-read-chip" hidden></span></summary>
                 <ul class="chapter-list">{s.posts.map((p: any) => (
                   <li><a href={`/posts/${p.id}/`} data-post-url={`/posts/${p.id}/`}>{epTitle(p, s)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && !p.data.title.includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
                 </ul>

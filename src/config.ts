@@ -142,7 +142,8 @@ export const seriesDisplay: Record<string, string> = {
 
 // ---- 子篇章群組：冊/篇名第一層下再分子篇章（琉 2026-12-22 定）----
 // match：volume 名清單；titlePrefix：標題開頭（同 volume 拆子篇用）；excludeTitlePrefix：排除標題開頭
-export const volumeGroups: Record<string, { group: string; items: { label: string; badges?: string[]; subs: { label: string; match?: string[]; titlePrefix?: string; excludeTitlePrefix?: string; titleRegex?: string }[] }[] }[]> = {
+// cp：CP 備註（琉可填，如 cp: '亞德 × 龍'，顯示小字；留空不顯示）
+export const volumeGroups: Record<string, { group: string; items: { label: string; badges?: string[]; cp?: string; subs: { label: string; cp?: string; match?: string[]; titlePrefix?: string; excludeTitlePrefix?: string; excludeTitleRegex?: string; titleRegex?: string }[] }[] }[]> = {
   '藍月': [{ group: '外傳', items: [
     { label: '罪詠 × 罪衍', badges: ['BL'], subs: [
       { label: '罪詠', match: ['罪詠 × 罪衍'], titleRegex: '^(零|一|二|三|四|五|六|七)、' },
@@ -159,11 +160,14 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
       { label: '黑玫瑰．夢魘', titlePrefix: '黑玫瑰．夢魘' },
       { label: '黑玫瑰．年少', titlePrefix: '黑玫瑰．年少' },
       { label: '黑玫瑰．在晨曦中等待', titlePrefix: '黑玫瑰．在晨曦中等待' } ] },
-    { label: 'Pure Snow', subs: [
-      { label: 'Pure Snow', titlePrefix: 'PureSnow．' },
+    { label: '初雪消融之夏', cp: '', subs: [
+      { label: 'Pure Snow', titlePrefix: 'PureSnow．', excludeTitleRegex: 'PureSnow．(神代の物語|夢的安魂曲|The Master of Fire)' },
+      { label: '神代の物語', titlePrefix: 'PureSnow．神代の物語' },
+      { label: '夢的安魂曲', titlePrefix: 'PureSnow．夢的安魂曲' },
+      { label: 'The Master of Fire', titlePrefix: 'PureSnow．The Master of Fire' },
       { label: '初雪', titlePrefix: '初雪．' } ] },
   ] }, { group: '後傳', items: [
-    { label: '異端精靈與無名龍王', badges: ['GL'], subs: [
+    { label: '異端精靈與無名龍王', badges: ['GL'], cp: '', subs: [
       { label: '異端精靈與無名龍王', match: ['後傳・異端精靈與無名龍王'], excludeTitlePrefix: '後傳・此愛異端' },
       { label: '此愛異端', titlePrefix: '後傳・此愛異端' } ] },
     { label: '常悠的龍妃大人', subs: [
