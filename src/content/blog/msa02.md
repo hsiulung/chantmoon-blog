@@ -11,7 +11,7 @@ series: 藍月
 episode: 2
 volume: 藍月後傳
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 > 簡介：銀髮紫眸的精靈族少女跟龍王的故事。

@@ -1,5 +1,5 @@
 ---
-title: "後傳・異端精靈與無名龍・下"
+title: "後傳・異端精靈與無名龍王・下"
 description: " 01. 困局 寒風如利刃般掠過雪之君主的領地，松針的清香與積雪特有的潮濕氣息在凜冽的空氣中交織成一幅冬日圖景。 白雪化作無聲的歌者，以近乎"
 pubDate: '2025-10-02'
 tags:
@@ -7,7 +7,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 911
-volume: 後傳・異端精靈與無名龍
+volume: 後傳・異端精靈與無名龍王
 r18: false
 unlisted: false
 ---

@@ -7,7 +7,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 917
-volume: 後傳・魔王陛下的休息日
+volume: 後傳・聖女大人的煩惱
 r18: false
 unlisted: false
 ---

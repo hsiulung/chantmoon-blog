@@ -7,7 +7,7 @@ tags:
 category: 小說/藍月
 series: 藍月
 episode: 910
-volume: 後傳・異端精靈與無名龍
+volume: 後傳・異端精靈與無名龍王
 r18: false
 unlisted: false
 ---
