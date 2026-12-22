@@ -63,6 +63,13 @@ export const categories = {
   } as Record<string, { cover: string; intro: string; links: { label: string; href: string }[] }>,
 };
 
+// ---- 冊號 Vol：各系列本篇冊序（依話數連續推導），文章 meta 顯示 Vol.N；外篇/簡介不列＝不顯示 Vol，順序在這裡改 ----
+export const volumeOrder: Record<string, string[]> = {
+  '藍月': ['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市'],
+  '安息者': ['人偶王子與夏之公主', '獻給您的鎮魂歌', '只為你盛開的人造花', '其名為神之劍', '最後的聖者', '聖者的漫步'],
+  '冒險者': ['遺失的聖劍', '親愛的瑟爾芬陛下'],
+};
+
 // ---- 文章編號：前綴＋5 位流水號，縮寫在這裡改 ----
 export const articleId = {
   enabled: true,

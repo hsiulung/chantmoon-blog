@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
 import { assignIds, catParts, catUrl, fmt, fmtDateTime, isNovel, wordCount, readingMinutes } from '../../lib/blog';
-import { article as articleCfg, protection } from '../../config';
+import { article as articleCfg, protection, volumeOrder } from '../../config';
 export async function getStaticPaths() {
   const posts = assignIds(await getCollection('blog'));
   return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
@@ -43,6 +43,8 @@ const related = post.data.unlisted ? [] : all
   .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
   .slice(0, 3).map(r => r.p);
 const novel = isNovel(post);
+const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
+const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]);
 ---
 <Base title={post.data.title} description={post.data.description} type="article"
@@ -54,7 +56,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   <span>{fmt(post.data.pubDate)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
-  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}` : ''}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {post.data.series && <span>· {post.data.series}{post.data.volume ? ` ${post.data.volume}${volLabel}` : ''}{post.data.episode ? ` 第${post.data.episode}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (
