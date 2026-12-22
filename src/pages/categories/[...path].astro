@@ -92,7 +92,7 @@ const groupsOf = (name: string) => {
     {groupsOf(name).map(([group, vols]) => (
       <details class="series-group" open>
         <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{group}<span class="group-count">{vols.length} 冊・{vols.reduce((n, [, ps]) => n + ps.length, 0)} 話</span></summary>
-        {group === '系列簡介' ? vols.flatMap(([, ps]) => ps).map((p: any) => <PostCard post={p} />) : vols.map(([vol, ps]) => vol ? (
+        {(group === '系列簡介' || vols.length === 1) ? vols.flatMap(([, ps]) => ps).map((p: any) => <PostCard post={p} />) : vols.map(([vol, ps]) => vol ? (
           <details class="volume">
             <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{vol}<span class="group-count">{ps.length} 話</span></summary>
             {ps.map((p: any) => <PostCard post={p} />)}

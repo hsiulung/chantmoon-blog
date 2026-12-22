@@ -131,6 +131,11 @@ export const seriesIcons: Record<string, string> = {
   '藍月': '☾', '藍月傳說': '☾', '南都冒險譚': '⚔', '獻給人偶的安魂曲': '♪',
   '冥王的契約渡鴉': '🪶', '坎提西諾爾': '❄', '費南伊連的新娘': '🌹',
 };
+export const seriesBadge: Record<string, { label: string; color: string }> = {
+  '藍月': { label: '藍月', color: '#274b73' }, '南都冒險譚': { label: '南都', color: '#1f5c50' },
+  '獻給人偶的安魂曲': { label: '安魂曲', color: '#6e2f4f' }, '冥王的契約渡鴉': { label: '冥王', color: '#334155' },
+  '坎提西諾爾': { label: '坎提西諾爾', color: '#5b4a7a' }, '費南伊連的新娘': { label: '費南伊連', color: '#7a2e35' },
+};
 export const seriesDisplay: Record<string, string> = {
   '藍月': '藍月傳說', '南都冒險譚': '南都冒險譚', '獻給人偶的安魂曲': '獻給人偶的安魂曲',
   '冥王的契約渡鴉': '冥王的契約渡鴉', '坎提西諾爾': '坎提西諾爾', '費南伊連的新娘': '費南伊連的新娘',

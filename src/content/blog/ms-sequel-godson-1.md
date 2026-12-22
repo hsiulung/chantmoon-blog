@@ -10,6 +10,7 @@ episode: 918
 volume: 後傳・神之子
 r18: false
 unlisted: false
+draft: true
 ---
 
 ## 01. 預言
