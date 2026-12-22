@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a7a"/><stop offset="1" stop-color="#16222b"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#g)"/>
+<rect x="28" y="28" width="544" height="744" fill="none" stroke="#c9a86a" stroke-width="2"/>
+<text x="300" y="150" text-anchor="middle" font-family="serif" font-size="21" letter-spacing="6" fill="#e8dcc0">CANTISYNOR</text>
+<text x="300" y="430" text-anchor="middle" font-size="170">🌸</text>
+<text x="300" y="610" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="46" letter-spacing="8" fill="#f7f1df">坎提西諾爾</text>
+<text x="300" y="700" text-anchor="middle" font-family="serif" font-size="20" letter-spacing="4" fill="#c9a86a">森千琉</text>
+</svg>

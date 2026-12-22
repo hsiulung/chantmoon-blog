@@ -11,6 +11,8 @@ volume: 系列簡介
 r18: false
 unlisted: false
 ---
+
+![冥王的契約渡鴉封面](/covers/cover-raven.svg)
 ## 簡介
 
 苦撐外賣生計的九命少年，為籌救援金簽下每天替冥王煮湯的奇妙契約。

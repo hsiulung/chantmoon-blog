@@ -11,6 +11,8 @@ volume: 系列簡介
 r18: false
 unlisted: false
 ---
+
+![坎提西諾爾封面](/covers/cover-kanti.svg)
 ## 簡介
 
 被背叛踐踏的魔族毒師遇見神族完美繼承人；多年後，家族少女亦戴起責任的面具。

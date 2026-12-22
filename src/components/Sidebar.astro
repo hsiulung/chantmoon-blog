@@ -124,7 +124,7 @@ const icons: Record<string, string> = {
           )}
         </li>
         {top === '公告' && introRows.map(([sub, id]) => (
-        <li><div class="cat-row"><a href={`/posts/${id}/`}>{seriesIcons[sub] ? seriesIcons[sub] + " " : ""}{seriesDisplay[sub] || sub}簡介與目錄</a></div></li>))}
+        <li><div class="cat-row"><a href={`/posts/${id}/`}><span class="series-mini-icon" aria-hidden="true">{seriesIcons[sub] || "☾"}</span>{seriesDisplay[sub] || sub}簡介與目錄</a></div></li>))}
       </>))}
     </ul>
   </section>

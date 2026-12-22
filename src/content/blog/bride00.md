@@ -12,6 +12,8 @@ volume: 系列簡介
 r18: false
 unlisted: false
 ---
+
+![費南伊連的新娘封面](/covers/cover-bride.svg)
 ## 簡介
 
 一場沒有新郎的政治聯姻婚禮上，遭全國漫不經心相待的新娘卻異常平靜。
