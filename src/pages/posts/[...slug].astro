@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
+import { assignIds, catParts, catUrl, displayTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
 import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons, waline } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 export async function getStaticPaths() {
@@ -103,7 +103,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 })();
 </script>)}
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
-<article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}
+<article class={`body${novel ? ' novel' : ''}${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}
   data-path={`/posts/${post.id}/`}
   data-series={post.data.series || undefined} data-volume={post.data.volume || undefined} data-title={post.data.title}
   data-next-url={novel && chainNext ? `/posts/${chainNext.id}/` : undefined}
@@ -164,7 +164,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
   heads.forEach(function(h){io.observe(h)});
 })();
 </script>
-{effectiveTags(post).length > 0 && <div class="tags article-tags">{effectiveTags(post).map((t: string) => <a class="tag" href={tagUrl(t)}>{tagLabel(t)}</a>)}</div>}
+{displayTags(post).length > 0 && <div class="tags article-tags">{displayTags(post).map((t: string) => <a class="tag" href={tagUrl(t)}>{tagLabel(t)}</a>)}</div>}
 {post.data.updateLog.length > 0 && (
   <div class="update-log"><strong>更新紀錄</strong>
     <ul>{post.data.updateLog.map((u: string) => <li>{u}</li>)}</ul></div>)}

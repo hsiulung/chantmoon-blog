@@ -26,6 +26,7 @@ export const worksMenu = [
 ];
 export const nav = [
   { label: '個人網站', href: 'https://chantmoon.loc.cc/', icon: 'home' }, // 直接留在導覽列（房子 icon）
+  { label: '與我聯絡', href: 'https://chantmoon.loc.cc/about/', icon: 'mail' },
   { label: 'RSS', href: '/rss.xml', icon: 'rss' },
 ];
 // footer 管理入口（GitHub repo＋Waline 後台全放 footer，作者卡不放管理）
@@ -34,6 +35,7 @@ export const footerAdminLinks = [
   { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
 ];
 
+export const showAuthorBio = false; // 右上角作者卡簡介顯示開關（false 隱藏）
 // 作者卡社群連結（hover 顯示文字）：填 href 就自動套圖示，留空不顯示。
 // 可用 icon：threads / plurk / instagram / facebook / github / rss / mail
 export const authorLinks = [

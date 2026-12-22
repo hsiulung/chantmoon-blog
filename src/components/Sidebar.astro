@@ -2,7 +2,7 @@
 import { getPosts, categoryTree, catUrl, tagTree, tagUrl } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
-import { authorLinks, waline, seriesIcons, seriesDisplay } from '../config';
+import { authorLinks, waline, seriesIcons, seriesDisplay, showAuthorBio } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
@@ -82,7 +82,7 @@ const icons: Record<string, string> = {
       <img class="avatar" src="https://github.com/hsiulung.png" alt="森千琉頭像" width="44" height="44" loading="lazy" />
       <div class="author-id"><div class="author-name">森千琉</div><div class="author-sub">CHANTMOON</div></div>
     </div>
-    <p class="author-bio">寫小說的人，也寫技術、工具與創作設定。</p>
+    {showAuthorBio && <p class="author-bio">寫小說的人，也寫技術、工具與創作設定。</p>}
     <div class="author-icons">
       {authorLinks.filter(l => l.href).map(l => (
         <a href={l.href} data-label={l.label} aria-label={l.label} title={l.label}>

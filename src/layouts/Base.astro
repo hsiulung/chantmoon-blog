@@ -15,6 +15,7 @@ const navIcons: Record<string, string> = {
   tool: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
   rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>',
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/>',
 };
 ---
 <!doctype html>
@@ -200,6 +201,8 @@ article.body h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;margin:2rem 
   padding-bottom:.35rem;border-bottom:1px solid var(--gold-soft)}
 article.body h3{font-family:"Noto Serif TC",serif;font-size:1.12rem;margin:1.6rem 0 .4rem}
 article.body p{margin:.85rem 0}
+article.body.novel p{text-indent:2em}
+article.body.novel p:has(>img:only-child),article.body.novel p:has(>a:only-child>img){text-indent:0}
 article.body.no-copy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 article.body blockquote{margin:1.2rem 0;padding:.6rem 1.1rem;border-left:3px solid var(--gold);
   background:rgba(182,154,92,.07);color:var(--ink-soft);border-radius:0 10px 10px 0}

@@ -115,6 +115,14 @@ export function effectiveTags(p: any): string[] {
   }
   return tags;
 }
+// 顯示標籤：小說只要主題（BG/BL/GL/R18…）與 CP（角色），不要 藍月/本篇 類；非小說照常
+export function displayTags(p: any): string[] {
+  return effectiveTags(p).filter(t => {
+    const parts = tagParts(t);
+    if (parts.length >= 3) return parts[1] === '主題' || parts[1] === '角色';
+    return !['本篇','外篇','後傳','系列簡介','委託','二創'].includes(parts[1] || '') && parts[0] !== p.data.series;
+  });
+}
 // 含祖先：藍月/角色/龍 同時屬於 藍月、藍月/角色、藍月/角色/龍（點母含子）
 export function tagAncestors(p: any): Set<string> {
   const set = new Set<string>();
