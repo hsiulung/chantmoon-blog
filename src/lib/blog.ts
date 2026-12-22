@@ -40,6 +40,27 @@ export async function getPosts() {
   assignIds(posts);
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
+// 主題提醒徽章：BL/GL/BG/R18（取自 主題 tag，R18 另看 r18 欄位）
+export function themeBadges(p: any): string[] {
+  const out: string[] = [];
+  for (const t of (p.data.tags || [])) {
+    const last = tagParts(t).pop() || '';
+    if (['BL', 'GL', 'BG', 'R18'].includes(last) && !out.includes(last)) out.push(last);
+  }
+  if (p.data.r18 && !out.includes('R18')) out.unshift('R18');
+  return out.sort((a, b) => (a === 'R18' ? -1 : b === 'R18' ? 1 : 0));
+}
+// 手機版系列/冊名簡寫，避免長名擠壓（南都外傳、藍月後傳、安魂曲外傳…）
+export function shortVolume(p: any): string {
+  const v: string = p.data.volume || '';
+  const s: string = p.data.series || '';
+  if (!v) return '';
+  if (v.includes('後傳')) return '藍月後傳';
+  if (v === '南都冒險譚外傳') return '南都外傳';
+  if (v === '番外與設定短篇') return '安魂曲外傳';
+  if (s && v.startsWith(s)) return v.slice(s.length) || v;
+  return v.length > 8 ? v.slice(0, 8) + '…' : v;
+}
 export const isNovel = (p: any) =>
   protection.novelNoindex && protection.novelCategories.includes(catParts(p.data.category)[0]);
 

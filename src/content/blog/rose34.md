@@ -12,7 +12,7 @@ series: 藍月
 episode: 34
 volume: 女武神的黑玫瑰
 r18: true
-unlisted: true
+unlisted: false
 ---
 
 01.

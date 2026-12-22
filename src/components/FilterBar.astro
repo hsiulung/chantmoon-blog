@@ -73,7 +73,7 @@ const searchVersion = Date.now().toString(36);
         &&sel.every(function(t){return p.tags.includes(t)})
         &&(!year.value||p.year===Number(year.value));});
     box.innerHTML='<p class="breadcrumb">篩選結果 '+hits.length+' 篇（搜全部，不受分頁限制）</p>'+
-      hits.map(function(p){return '<article class="post"><div class="meta"><span>'+esc(p.date)+'</span><span>·</span><span>'+esc(p.category)+'</span></div><h2><a href="'+p.url+'">'+esc(p.title)+'</a></h2><p>'+esc(p.description)+'</p></article>'}).join('');
+      hits.map(function(p){return '<article class="post"><div class="meta">'+(p.r18?'<span class="r18-badge">R18</span>':'')+'<span>'+esc(p.date)+'</span><span>·</span><span>'+esc(p.category)+'</span></div><h2><a href="'+p.url+'">'+esc(p.title)+'</a></h2><p>'+esc(p.description)+'</p></article>'}).join('');
   }
   function ensure(){
     if(index){render();return;}

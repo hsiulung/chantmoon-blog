@@ -13,10 +13,10 @@ export async function GET() {
       .replace(/\s+/g, '')
       .slice(0, 6000);
     const text = [p.data.title, p.data.description, p.data.category,
-      p.data.series || '', p.data.volume || '', tags.join(' '), body].join(' ');
+      p.data.series || '', p.data.volume || '', tags.join(' '), p.data.r18 ? 'R18' : '', body].join(' ');
     return {
       title: p.data.title, description: p.data.description, url: `/posts/${p.id}/`,
-      category: p.data.category, tags, articleId: p.data.articleId, text,
+      category: p.data.category, tags, articleId: p.data.articleId, r18: p.data.r18, text,
       date: fmt(p.data.pubDate), year: p.data.pubDate.getFullYear(),
     };
   });

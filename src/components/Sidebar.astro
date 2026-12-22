@@ -50,7 +50,7 @@ const icons: Record<string, string> = {
     <ul class="recent">
       {recent.map(p => (
         <li><a href={`/posts/${p.id}/`} title={p.data.title}>
-        <span class="recent-title">{p.data.title}</span>
+        <span class="recent-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
         <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>

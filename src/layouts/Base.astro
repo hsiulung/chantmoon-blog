@@ -1,7 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import FilterBar from '../components/FilterBar.astro';
-import { nav, worksMenu, footerAdminLinks, article as articleCfg } from '../config';
+import { nav, worksMenu, footerAdminLinks, article as articleCfg, waline } from '../config';
 const { title, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
@@ -102,7 +102,7 @@ nav.main a:hover{border-color:var(--gold);color:var(--ink);background:var(--pane
 /* layout + cards */
 main{max-width:1280px;margin:0 auto;padding:1.4rem 1rem 3.5rem}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.4rem;align-items:start}
-.sidebar{display:flex;flex-direction:column;gap:1.15rem;position:sticky;top:84px}
+.sidebar{display:flex;flex-direction:column;gap:1.15rem;position:sticky;top:64px;max-height:calc(100vh - 76px);overflow-y:auto;padding-right:.25rem;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent}
 .side-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:1.25rem 1.35rem}
 .side-title{font-family:"Noto Serif TC",serif;font-size:1.05rem;margin:0 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--gold-soft);letter-spacing:.14em}
 .author{padding:1rem 1.15rem}
@@ -385,11 +385,31 @@ article.body img{cursor:zoom-in}
 .series-head .section-title{margin:.1rem 0 .4rem;letter-spacing:.14em}
 .series-head .section-title::before{content:"SERIES";display:block;font-family:"Noto Sans TC",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.42em;color:var(--gold);margin-bottom:.35rem}
 .series-cover{width:150px;border-radius:14px;box-shadow:var(--shadow)}
-#r18-gate{position:fixed;inset:0;background:rgba(10,18,15,.9);z-index:70;display:none;place-items:center}
-#r18-gate.open{display:grid}
+#r18-gate{position:fixed;inset:0;background:rgba(10,18,15,.94);z-index:70;display:grid;place-items:center}
+#r18-gate.hidden{display:none}
 .r18-box{background:var(--panel);border-radius:18px;padding:2rem;max-width:380px;text-align:center;margin:1rem}
 .r18-box button{margin:.4rem;padding:.6rem 1.6rem;border-radius:999px;border:1.5px solid var(--gold);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
 .r18-box button.yes{background:var(--gold);color:#fff}
+.theme-badge{border:1px solid #b06a4a;color:#9c4a2f;font-weight:700;font-size:.72rem;border-radius:999px;padding:.05rem .55rem;letter-spacing:.05em;white-space:nowrap}
+html[data-theme="dark"] .theme-badge{color:#d89a78;border-color:#8a5a40}
+.r18-badge.small{font-size:.68rem;padding:.02rem .45rem;vertical-align:middle}
+.post-stats{display:flex;gap:1.1rem;align-items:center;font-size:.82rem;color:var(--muted);position:relative;z-index:2}
+.post-stats .stat{display:inline-flex;gap:.3rem;align-items:center;white-space:nowrap}
+.post-stats .stat b{font-weight:700;color:var(--ink-soft)}
+.post-stats .like{cursor:pointer;border:none;background:none;padding:0;font:inherit;color:var(--muted)}
+.post-stats .like:hover{color:#b03a3a}
+.post-stats .like.liked{color:#b03a3a}
+.post-stats .like.liked .heart{color:#b03a3a}
+/* 小說列：左邊小資訊欄＋只顯示標題＋喜歡/閱讀/留言同一列、無圖片 */
+.post.novel-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:.9rem;padding:.8rem 1.1rem;margin:0 0 .55rem;align-items:start}
+.novel-side{font-size:.72rem;color:var(--muted);line-height:1.55;display:flex;flex-direction:column;gap:.18rem;border-right:1px solid var(--gold-soft);padding-right:.7rem}
+.novel-side .seq{font-weight:700;color:var(--gold-text,#7a5c1e);letter-spacing:.04em}
+.novel-side .badges{display:flex;flex-wrap:wrap;gap:.25rem}
+.novel-main{min-width:0}
+.post.novel-row h2{font-size:1.08rem;margin:.05rem 0 .35rem}
+.vol-short{display:none}
+@media (max-width:640px){.post.novel-row{grid-template-columns:88px minmax(0,1fr);gap:.65rem;padding:.7rem .85rem}
+.vol-full{display:none}.vol-short{display:inline}}
 details.callout-spoiler summary .chev{display:inline-grid;vertical-align:-5px;margin-right:.4rem}
 
 
@@ -756,6 +776,52 @@ html[data-theme="dark"] .hexo-link-icon{background:#f7f1df;padding:3px}
       "mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==='dark'?'dark':'default'});";
     document.body.appendChild(s);
   }
+})();
+</script>
+<script is:inline define:vars={{ walineServer: waline.enabled ? waline.serverURL : '' }}>
+(function(){
+  // 喜歡（Waline reaction0）/閱讀（pageview time）/留言數：列表與文章 meta 同一列，批次唯讀查詢
+  var server=walineServer; if(!server) return;
+  function fill(path,like,read,comment){
+    document.querySelectorAll('[data-stats-path="'+path+'"]').forEach(function(el){
+      var l=el.querySelector('[data-stat="like"]'),r=el.querySelector('[data-stat="read"]'),c=el.querySelector('[data-stat="comment"]');
+      if(l&&like!=null)l.textContent=like;
+      if(r&&read!=null)r.textContent=read;
+      if(c&&comment!=null)c.textContent=comment;
+    });
+  }
+  window.__fillStats=fill;
+  var paths=[...new Set([...document.querySelectorAll('[data-stats-path]')].map(function(e){return e.dataset.statsPath}))];
+  for(var i=0;i<paths.length;i+=40){
+    (function(chunk){
+      var q=chunk.map(function(p){return 'path='+encodeURIComponent(p)}).join('&');
+      fetch(server+'/api/article?'+q+'&type=time,reaction0').then(function(r){return r.json()}).then(function(d){
+        (d.data||[]).forEach(function(row,j){fill(chunk[j],row.reaction0||0,row.time||0,null)});
+      }).catch(function(){});
+      var q2=chunk.map(function(p){return 'url='+encodeURIComponent(p)}).join('&');
+      fetch(server+'/api/comment?type=count&'+q2+'&lang=zh-TW').then(function(r){return r.json()}).then(function(d){
+        (d.data||[]).forEach(function(n,j){fill(chunk[j],null,null,n||0)});
+      }).catch(function(){});
+    })(paths.slice(i,i+40));
+  }
+  // 喜歡按鈕（localStorage 記已按，再按取消）
+  document.querySelectorAll('[data-like-path]').forEach(function(btn){
+    var path=btn.dataset.likePath;
+    if(localStorage.getItem('liked:'+path)==='1')btn.classList.add('liked');
+    btn.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var liked=localStorage.getItem('liked:'+path)==='1';
+      var action=liked?'desc':'inc';
+      fetch(server+'/api/article',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({path:path,type:'reaction0',action:action})})
+        .then(function(r){return r.json()}).then(function(d){
+          var n=d&&d.data&&d.data[0]&&d.data[0].reaction0;
+          if(n!=null)fill(path,n,null,null);
+          if(liked){localStorage.removeItem('liked:'+path);btn.classList.remove('liked')}
+          else{localStorage.setItem('liked:'+path,'1');btn.classList.add('liked')}
+        }).catch(function(){});
+    });
+  });
 })();
 </script>
 </body>

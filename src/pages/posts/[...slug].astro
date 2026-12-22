@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, wordCount, readingMinutes } from '../../lib/blog';
-import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons } from '../../config';
+import { assignIds, catParts, catUrl, effectiveTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
+import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons, waline } from '../../config';
 export async function getStaticPaths() {
   const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
   return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
@@ -32,10 +32,12 @@ const idx = all.findIndex(p => p.id === post.id);
 // 系列前後篇：本傳冊（volumeOrder 內）跨冊連續；外傳/後傳以同 volume 為一組依話數，避免與本傳話數相撞
 const inMainVolumes = post.data.series && post.data.volume
   && (volumeOrder[post.data.series] || []).includes(post.data.volume);
+const isSequel = (post.data.volume || '').includes('後傳');
 const seriesPosts = post.data.series
   ? all.filter(p => p.data.series === post.data.series
       && (inMainVolumes
         ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
+        : isSequel ? (p.data.volume || '').includes('後傳')
         : p.data.volume === post.data.volume))
       .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id))
   : null;
@@ -48,6 +50,7 @@ const chainPosts = post.data.series
   ? assignIds(await getCollection('blog')).filter(p => !p.data.draft && p.data.series === post.data.series
       && (inMainVolumes
         ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
+        : isSequel ? (p.data.volume || '').includes('後傳')
         : p.data.volume === post.data.volume))
       .sort((a, b) => a.data.episode - b.data.episode || a.id.localeCompare(b.id))
   : [];
@@ -78,17 +81,43 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 ---
 <Base title={post.data.title} description={post.data.description} type="article"
   noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
+{post.data.r18 && (
+<div id="r18-gate" role="dialog" aria-label="年齡確認">
+  <div class="r18-box">
+    <h2>R18 內容</h2>
+    <p>這篇文章含有成人內容，請確認你已滿 18 歲。</p>
+    {themeBadges(post).filter(t => t !== 'R18').length > 0 && <p>{themeBadges(post).filter(t => t !== 'R18').map(t => <span class="theme-badge">{t}</span>)}</p>}
+    {protection.paymentLink && <p><a href={protection.paymentLink}>付費取得閱讀密碼</a></p>}
+    <button class="yes" id="r18-yes" type="button">我已滿 18 歲</button>
+    <button id="r18-no" type="button">離開</button>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var gate=document.getElementById('r18-gate');
+  if(localStorage.getItem('r18-ok')==='1'){gate.classList.add('hidden');return;}
+  document.getElementById('r18-yes').onclick=function(){
+    localStorage.setItem('r18-ok','1');gate.classList.add('hidden');};
+  document.getElementById('r18-no').onclick=function(){location.href='/';};
+})();
+</script>)}
 <nav class="breadcrumb"><a href="/">首頁</a><span set:html={crumbs} /></nav>
 <article class={`body${novel && protection.fontObfuscation ? ' font-obfuscated' : ''}${noCopy ? ' no-copy' : ''}`}
+  data-path={`/posts/${post.id}/`}
   data-next-url={novel && chainNext ? `/posts/${chainNext.id}/` : undefined}
   data-next-r18={novel && chainNext?.data.r18 ? '1' : undefined}>
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}>{seriesIcons[post.data.series]} {badge.label}</a>}
-  {post.data.r18 && <span class="r18-badge">R18</span>}
+  {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
   <span>{fmt(post.data.pubDate)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
-  {seriesVol && <span>· {seriesVol}{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {seriesVol && <span>· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+</div>
+<div class="post-stats" data-stats-path={`/posts/${post.id}/`} style="margin:.2rem 0 .6rem">
+  <button class="stat like" type="button" data-like-path={`/posts/${post.id}/`} aria-label="喜歡"><span class="heart">♥</span>喜歡 <b data-stat="like">0</b></button>
+  <span class="stat">👁閱讀 <b class="waline-pageview-count" data-stat="read">0</b></span>
+  <span class="stat">💬留言 <b data-stat="comment">0</b></span>
 </div>
 <h1>{post.data.title}</h1>
 {articleCfg.toc && toc.length > 1 && (
@@ -141,13 +170,14 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 </article>
 
 {novel && chainNext && (
-<div id="continuous-next" class="continuous-next" aria-live="polite">
+<div id="continuous-next" class="continuous-next" aria-live="polite" data-waline-server={waline.serverURL}>
   <p class="continuous-hint">往下捲，自動載入下一話</p>
 </div>
 <script is:inline>
 // Penana 式連續閱讀：捲近文末自動 fetch 下一篇內文接續，更新網址與標題，可連續載入
 (function(){
   var box=document.getElementById('continuous-next'); if(!box) return;
+  var WALINE_SERVER=box.dataset.walineServer||'';
   var loading=false;
   function nextInfo(){
     var arts=document.querySelectorAll('article.body[data-next-url]');
@@ -168,6 +198,18 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
       var toc=art.querySelector('.toc'); if(toc) toc.remove();
       var sec=document.createElement('section'); sec.className='continuous-episode';
       sec.appendChild(art); box.before(sec);
+      // 接續篇點閱計數（Waline pageview inc）＋喜歡/留言數唯讀補齊
+      fetch(WALINE_SERVER+'/api/article',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({path:info.url,type:'time',action:'inc'})})
+        .then(function(r){return r.json()}).then(function(d){
+          var n=d&&d.data&&d.data[0]&&d.data[0].time;
+          if(n!=null&&window.__fillStats)window.__fillStats(info.url,null,n,null);
+        }).catch(function(){});
+      fetch(WALINE_SERVER+'/api/article?path='+encodeURIComponent(info.url)+'&type=reaction0')
+        .then(function(r){return r.json()}).then(function(d){
+          var n=d&&d.data&&d.data[0]&&d.data[0].reaction0;
+          if(n!=null&&window.__fillStats)window.__fillStats(info.url,n,null,null);
+        }).catch(function(){});
       history.replaceState(null,'',info.url);
       document.title=doc.title;
       loading=false;
@@ -190,13 +232,13 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
     {prev ? (
       <a class="pn-card pn-prev" href={`/posts/${prev.id}/`}>
         <span class="pn-label">{prevLabel}</span>
-        <span class="pn-title">{prev.data.title}</span>
+        <span class="pn-title">{prev.data.r18 && <span class="r18-badge small">R18</span>} {prev.data.title}</span>
         <span class="pn-date">{fmt(prev.data.pubDate)}</span>
       </a>) : <span class="pn-empty" />}
     {next ? (
       <a class="pn-card pn-next" href={`/posts/${next.id}/`}>
         <span class="pn-label">{nextLabel}</span>
-        <span class="pn-title">{next.data.title}</span>
+        <span class="pn-title">{next.data.r18 && <span class="r18-badge small">R18</span>} {next.data.title}</span>
         <span class="pn-date">{fmt(next.data.pubDate)}</span>
       </a>) : <span class="pn-empty" />}
   </nav>)}
@@ -218,7 +260,7 @@ document.getElementById('random-end-btn').onclick=function(){
         <a class="related-card" href={`/posts/${p.id}/`}>
           <span class="related-body">
             <span class="related-meta">{p.data.category}{p.data.tags.length > 0 && ` · ${p.data.tags.map(t => '#' + t).join(' ')}`}</span>
-            <span class="related-title">{p.data.title}</span>
+            <span class="related-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
             <span class="related-date">{fmt(p.data.pubDate)}</span>
           </span>
         </a>))}
@@ -227,38 +269,20 @@ document.getElementById('random-end-btn').onclick=function(){
 
 <Waline slug={post.id} />
 
-{post.data.r18 && (
-<div id="r18-gate" role="dialog" aria-label="年齡確認">
-  <div class="r18-box">
-    <h2>R18 內容</h2>
-    <p>這篇文章含有成人內容，請確認你已滿 18 歲。</p>
-    {protection.paymentLink && <p><a href={protection.paymentLink}>付費取得閱讀密碼</a></p>}
-    <button class="yes" id="r18-yes" type="button">我已滿 18 歲</button>
-    <button id="r18-no" type="button">離開</button>
-  </div>
-</div>
-<script is:inline>
-(function(){
-  if(localStorage.getItem('r18-ok')==='1')return;
-  var gate=document.getElementById('r18-gate');gate.classList.add('open');
-  document.getElementById('r18-yes').onclick=function(){
-    localStorage.setItem('r18-ok','1');gate.classList.remove('open');};
-  document.getElementById('r18-no').onclick=function(){location.href='/';};
-})();
-</script>)}
-
 {noCopy && (
 <script is:inline>
 // 禁止複製（只套小說內文區，不全站禁用右鍵：留言區/導覽仍可正常操作）
 (function(){
-  var el=document.querySelector('article.no-copy'); if(!el) return;
+  // 事件委派：連續閱讀接續載入的下一篇也受 no-copy 綁定
+  function inNoCopy(e){return e.target.closest&&e.target.closest('article.no-copy')}
   function block(e){
+    if(!inNoCopy(e))return;
     e.preventDefault();
     if(e.clipboardData) e.clipboardData.setData('text/plain','© 森千琉的書房，本站小說內容禁止複製轉載。');
   }
-  el.addEventListener('copy',block);
-  el.addEventListener('cut',block);
-  el.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('copy',block);
+  document.addEventListener('cut',block);
+  document.addEventListener('contextmenu',function(e){if(inNoCopy(e))e.preventDefault();});
 })();
 </script>)}
 </Base>

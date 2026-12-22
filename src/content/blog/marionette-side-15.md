@@ -1,24 +1,17 @@
 ---
 title: "最後的舞蹈(微R18)"
-description: "title: \"最後的舞蹈(微R18)\" category: \"安息者番外設定\" source_archive: \"02小說檔案/010安息"
+description: "最後的舞蹈 3708年，夏，首都，安莉雅．席 經過了十多年漫長的等待，夢想中的日子終於到來。 國王陛下請來在國內享譽盛名的樂師以及歌姬，為了這一天譜出了讚歌、準…"
 pubDate: '2025-11-15'
 tags:
 - 獻給人偶的安魂曲/外篇
+- 獻給人偶的安魂曲/主題/R18
 category: 小說/獻給人偶的安魂曲
 series: 獻給人偶的安魂曲
 episode: 114
 volume: 番外與設定短篇
 r18: true
-unlisted: true
+unlisted: false
 ---
----
-title: "最後的舞蹈(微R18)"
-category: "安息者番外設定"
-source_archive: "02-小說檔案/010-安息者/2. 設定用短篇/最後的舞蹈(微R18).docx"
-merged_date: 2026-11-29
----
-
-# 最後的舞蹈(微R18)
 
 最後的舞蹈
 

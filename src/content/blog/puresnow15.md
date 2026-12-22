@@ -12,7 +12,7 @@ series: 藍月
 episode: 15
 volume: Pure Snow
 r18: true
-unlisted: true
+unlisted: false
 ---
 
 ## 01.

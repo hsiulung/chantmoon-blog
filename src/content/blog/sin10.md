@@ -12,7 +12,7 @@ series: 藍月
 episode: 37
 volume: 罪詠 × 罪衍
 r18: true
-unlisted: true
+unlisted: false
 ---
 徹注意到，龍從水之都回來後就學壞了。他開始喜歡上喝酒，知道在什麼地方可以找到適合的酒、寂寞的時候可以在什麼地方找人過夜。
 
