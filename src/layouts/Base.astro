@@ -3,7 +3,7 @@ import Sidebar from '../components/Sidebar.astro';
 import FilterBar from '../components/FilterBar.astro';
 import { Icon } from 'astro-icon/components';
 import { nav, worksMenu, footerAdminLinks, article as articleCfg } from '../config';
-const { title, pagefind = false, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false } = Astro.props;
+const { title, pagefind = false, description = '寫小說的人，也寫投資筆記與生活日誌。技術、工具與創作設定筆記。', type = 'website', noindex = false, hideSidebar = false } = Astro.props;
 const site = 'https://blog.chantmoon.loc.cc';
 const url = new URL(Astro.url.pathname, site).href;
 const ogTitle = title === '文章' ? '琉的大圖書館｜chantmoon 創作筆記' : `${title}｜琉的大圖書館`;
@@ -104,6 +104,7 @@ nav.main a:hover{border-color:var(--gold);color:var(--ink);background:var(--pane
 /* layout + cards */
 main{max-width:1280px;margin:0 auto;padding:1.4rem 1rem 3.5rem}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.4rem;align-items:start}
+.layout.no-sidebar{grid-template-columns:minmax(0,1fr)}
 .sidebar{display:flex;flex-direction:column;gap:1.15rem;position:sticky;top:64px;max-height:calc(100vh - 76px);overflow-y:auto;padding-right:.25rem;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent}
 .side-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:1.25rem 1.35rem}
 .side-title{font-family:"Noto Serif TC",serif;font-size:1.05rem;margin:0 0 .8rem;padding-bottom:.45rem;border-bottom:1px solid var(--gold-soft);letter-spacing:.14em}
@@ -218,6 +219,54 @@ article.body img{max-width:100%;border-radius:12px}
 article.body table{border-collapse:collapse;width:100%;margin:1rem 0}
 article.body th,article.body td{border:1px solid var(--border);padding:.5rem .8rem;text-align:left}
 article.body th{background:rgba(182,154,92,.1)}
+/* 內文超連結：金棕細底線，hover 淡金底（導覽/徽章/目錄不受影響） */
+article.body :is(p,li,td,blockquote) a:not(.series-badge-chip){
+  color:#8a7140;text-decoration:underline;text-decoration-thickness:1px;
+  text-decoration-color:rgba(182,154,92,.65);text-underline-offset:3px;
+  border-radius:4px;padding:0 .12em;transition:background .15s,color .15s}
+article.body :is(p,li,td,blockquote) a:not(.series-badge-chip):hover{
+  background:rgba(182,154,92,.18);color:#6f5a30;text-decoration-color:var(--gold)}
+article.body :is(p,li,td,blockquote) a:not(.series-badge-chip):focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] article.body :is(p,li,td,blockquote) a:not(.series-badge-chip){
+  color:#d8c08a;text-decoration-color:rgba(216,192,138,.55)}
+html[data-theme="dark"] article.body :is(p,li,td,blockquote) a:not(.series-badge-chip):hover{
+  background:rgba(182,154,92,.22);color:#e8d29a}
+article.body .toc li a{color:var(--muted);text-decoration:none;background:none;padding:0}
+article.body .toc li a:hover{color:var(--ink);background:none;text-decoration:none}
+article.body .toc li a.active{color:var(--ink);font-weight:900;border-bottom:1.5px solid var(--gold)}
+/* 系列目錄展開卡 */
+article.body details.series-fold{border:1px solid var(--gold-soft);border-radius:14px;
+  background:linear-gradient(180deg,rgba(182,154,92,.08),transparent 64px),var(--panel);
+  margin:.9rem 0;overflow:hidden}
+article.body details.series-fold>summary{cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:.55rem;min-height:48px;
+  padding:.65rem 1.1rem;font-family:"Noto Serif TC",serif;font-weight:700;
+  font-size:1.05rem;letter-spacing:.05em;color:var(--ink);transition:background .15s}
+article.body details.series-fold>summary::-webkit-details-marker{display:none}
+article.body details.series-fold>summary::after{content:"›";margin-left:auto;flex:none;
+  width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--gold);
+  border-radius:50%;color:#8a7140;font-size:1.05rem;line-height:1;transition:transform .2s,background .15s}
+article.body details.series-fold>summary:hover{background:rgba(182,154,92,.14)}
+article.body details.series-fold>summary:hover::after{background:var(--gold);color:#fff}
+article.body details.series-fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+article.body details.series-fold[open]>summary{border-bottom:1px solid var(--gold-soft);
+  background:rgba(182,154,92,.12)}
+article.body details.series-fold[open]>summary::after{transform:rotate(90deg);
+  background:var(--gold);color:#fff}
+html[data-theme="dark"] article.body details.series-fold>summary::after{color:#d8c08a}
+article.body details.series-fold>*:not(summary){margin-left:1.1rem;margin-right:1.1rem}
+article.body details.series-fold[open]{padding-bottom:1rem}
+article.body details.series-fold img{border-radius:12px;box-shadow:var(--shadow)}
+article.body details.series-fold h3,article.body details.series-fold h4{
+  font-family:"Noto Serif TC",serif;margin:1.3rem 1.1rem .45rem;padding-bottom:.3rem;
+  border-bottom:1px solid var(--gold-soft)}
+article.body details.series-fold h4{font-size:1rem;color:#8a7140}
+html[data-theme="dark"] article.body details.series-fold h4{color:#d8c08a}
+article.body details.series-fold ul,article.body details.series-fold ol{
+  padding-left:1.5rem;line-height:1.75}
+article.body details.series-fold li{margin:.28rem 0}
+article.body details.series-fold li a{font-weight:600}
 .page-title{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.9rem;margin:.2rem 0 1.4rem}
 .tag-cloud{display:flex;gap:.6rem;flex-wrap:wrap}
 .tag-cloud .tag{font-size:.95rem;padding:.3rem 1rem}
@@ -760,10 +809,10 @@ ol.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4
 <div id="mobile-drawer" role="dialog" aria-label="選單" aria-hidden="true" inert>
   <p class="drawer-label">導覽</p><div id="drawer-nav"></div>
   <p class="drawer-label">顯示與搜尋</p><div id="drawer-controls"></div>
-  <p class="drawer-label">文章與標籤</p><div id="drawer-side"></div>
+  {!hideSidebar && <><p class="drawer-label">文章與標籤</p><div id="drawer-side"></div></>}
 </div>
 <slot name="hero" />
-<main><div class="layout"><div class="content"><slot /></div><Sidebar /></div></main>
+<main><div class={`layout${hideSidebar ? ' no-sidebar' : ''}`}><div class="content"><slot /></div>{!hideSidebar && <Sidebar />}</div></main>
 <footer class="site"><div class="foot-line">
   <span>© 森千琉</span><span aria-hidden="true">·</span>
   <a href="https://chantmoon.loc.cc/">個人網站</a><span aria-hidden="true">·</span>

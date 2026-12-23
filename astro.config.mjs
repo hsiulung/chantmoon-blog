@@ -28,7 +28,7 @@ export default defineConfig({
       themeCssSelector: (theme) => theme.name === 'github-dark' ? 'html[data-theme="dark"]' : 'html:not([data-theme="dark"])',
     }),
     icon(),
-    sitemap({ filter: page => ![...novelSlugs].some(s => page.endsWith(s)) && !page.includes('/categories/%E5%B0%8F%E8%AA%AA') }),
+    sitemap({ filter: page => ![...novelSlugs].some(s => page.endsWith(s)) && !page.includes('/categories/%E5%B0%8F%E8%AA%AA') && !page.endsWith('/admin/') }),
     pagefind(),
     // 壓縮放最後；圖片/SVG/JSON 不動（封面與 Pagefind 索引保持原樣）
     compress({ HTML: false, Image: false, SVG: false, JSON: false }), // HTML 全站 1900+ 頁壓縮逾 8 分鐘，只壓 CSS/JS

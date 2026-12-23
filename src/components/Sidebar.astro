@@ -42,10 +42,7 @@ for (const [top, node] of tree) {
   }
 }
 
-// 推薦閱讀：置頂優先，其次系列簡介
-const recommendedReading = [...posts.filter(p => p.data.pinned),
-  ...posts.filter(p => !p.data.pinned && p.data.volume === '系列簡介')].slice(0, 5);
-// 推薦系列（config 指定，連系列簡介文，無則連分類頁）
+// 推薦系列 TAB（config 指定 3 個，連系列簡介文，無則連分類頁）
 const recSeriesRows = recommendedSeries.map(sub => {
   const post = posts.find(p => p.data.series === sub && p.data.volume === '系列簡介');
   return { sub, href: post ? `/posts/${post.id}/` : catUrl(['小說', sub]) };
@@ -101,7 +98,7 @@ const icons: Record<string, string> = {
   <section class="side-card">
     <div class="side-tabs" role="tablist" data-tab-group="read">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
-      <button type="button" class="side-tab" data-tab="recommended" role="tab" aria-selected="false">推薦閱讀</button>
+      <button type="button" class="side-tab" data-tab="rec-series" role="tab" aria-selected="false">推薦系列</button>
     </div>
     <ul class="recent" data-panel="recent">
       {recent.map(p => (
@@ -110,17 +107,7 @@ const icons: Record<string, string> = {
         <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
-    <ul class="recent" data-panel="recommended" hidden>
-      {recommendedReading.map(p => (
-        <li><a href={`/posts/${p.id}/`} title={p.data.title}>
-        <span class="recent-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
-        <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
-      ))}
-    </ul>
-  </section>
-  <section class="side-card">
-    <h3 class="side-title">推薦系列</h3>
-    <ul class="recent">
+    <ul class="recent" data-panel="rec-series" hidden>
       {recSeriesRows.map(({ sub, href }) => (
         <li><a href={href}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}</a></li>
       ))}

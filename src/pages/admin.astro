@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { fmt } from '../lib/blog';
+
+// 後台索引：自動列出所有 unlisted 文章（draft 不產生頁面故排除）
+const unlisted = (await getCollection('blog'))
+  .filter(p => p.data.unlisted && !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const adminLinks = [
+  { label: '改版日誌', href: '/posts/revamp-20261219-notes/' },
+  { label: '功能更新', href: '/posts/feature-updates/' },
+  { label: '系列目錄', href: '/posts/series-index/' },
+  { label: '大改提案存檔', href: '/posts/site-redesign-a-proposal/' },
+  { label: 'Waline 後台', href: 'https://chantmoon-blog-waline.vercel.app/ui' },
+  { label: 'GitHub repo', href: 'https://github.com/hsiulung/chantmoon-blog' },
+  { label: '編輯 config.ts', href: 'https://github.com/hsiulung/chantmoon-blog/edit/main/src/config.ts' },
+];
+---
+<Base title="後台索引" noindex={true} hideSidebar={true} description="unlisted 文章索引與後台常用連結（不公開頁面）。">
+<h1 class="page-title">後台索引</h1>
+<div class="admin-layout">
+  <div class="admin-main">
+    <section class="side-card" style="margin-bottom:1.2rem">
+      <h3 class="side-title">使用提醒</h3>
+      <p style="margin:0;line-height:1.8">靜態站沒有真正的登入驗證，此頁靠不公開網址＋noindex 隱藏，知道網址的人都看得到。請勿在此放密鑰或敏感資料。</p>
+    </section>
+    <section class="side-card">
+      <h3 class="side-title">unlisted 文章（<span id="admin-count">{unlisted.length}</span> 篇）</h3>
+      <div class="hero-search" style="margin-bottom:.8rem">
+        <input id="admin-search" type="search" placeholder="搜尋標題、分類或檔名…" aria-label="搜尋 unlisted 文章" />
+      </div>
+      <ul class="recent" id="admin-list">
+        {unlisted.map(p => (
+          <li data-search={`${p.data.title} ${p.data.category} ${p.id}`.toLowerCase()}>
+            <a href={`/posts/${p.id}/`} title={p.data.title}>
+              <span class="recent-title">{p.data.title}</span>
+              <span class="recent-date">{p.data.category} · {fmt(p.data.pubDate)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p id="admin-empty" hidden style="color:var(--muted)">沒有符合的文章。</p>
+    </section>
+  </div>
+  <aside class="admin-side">
+    <section class="side-card">
+      <h3 class="side-title">常用連結</h3>
+      <div class="series-btns" style="flex-direction:column">
+        {adminLinks.map(l => <a class="series-wiki-btn" href={l.href}>{l.label}</a>)}
+      </div>
+    </section>
+  </aside>
+</div>
+<style>
+.admin-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:1.4rem;align-items:start}
+.admin-side{position:sticky;top:64px}
+@media (max-width:900px){
+  .admin-layout{display:flex;flex-direction:column}
+  .admin-main{order:1;width:100%}
+  .admin-side{order:2;width:100%;position:static}
+}
+</style>
+<script is:inline>
+(function(){
+  var input=document.getElementById('admin-search');
+  var items=[].slice.call(document.querySelectorAll('#admin-list li'));
+  var count=document.getElementById('admin-count');
+  var empty=document.getElementById('admin-empty');
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(),n=0;
+    items.forEach(function(li){
+      var hit=!q||li.dataset.search.indexOf(q)>-1;
+      li.hidden=!hit; if(hit)n++;
+    });
+    count.textContent=n; empty.hidden=n>0;
+  });
+})();
+</script>
+</Base>

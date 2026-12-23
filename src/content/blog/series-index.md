@@ -13,8 +13,8 @@ r18: false
 
 ## ☾ 藍月傳說
 
-<details>
-<summary>☾ 藍月傳說簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>☾ 藍月傳說簡介與目錄</summary>
 
 <img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-bluemoon.svg" alt="藍月傳說封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 
@@ -157,8 +157,8 @@ Pure Snow雪與葉
 
 ## ⚔ 南都冒險譚
 
-<details>
-<summary>⚔ 南都冒險譚簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>⚔ 南都冒險譚簡介與目錄</summary>
 
 <img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-nandu.svg" alt="南都冒險譚封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 
@@ -192,8 +192,8 @@ Pure Snow雪與葉
 
 ## ♪ 獻給人偶的安魂曲
 
-<details>
-<summary>♪ 獻給人偶的安魂曲簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>♪ 獻給人偶的安魂曲簡介與目錄</summary>
 
 <img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-requiem.svg" alt="獻給人偶的安魂曲封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 
@@ -270,8 +270,8 @@ Pure Snow雪與葉
 
 ## 🌸 坎提西諾爾
 
-<details>
-<summary>🌸 坎提西諾爾簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>🌸 坎提西諾爾簡介與目錄</summary>
 
 <img src="/covers/cover-kanti.svg" alt="坎提西諾爾封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 ### 簡介
@@ -308,8 +308,8 @@ BL・換攻・神族貴族 ✕ 魔族毒師——心灰意冷時迎來真正的�
 
 ## 🌹 費南伊連的新娘
 
-<details>
-<summary>🌹 費南伊連的新娘簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>🌹 費南伊連的新娘簡介與目錄</summary>
 
 <img src="/covers/cover-bride.svg" alt="費南伊連的新娘封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 ### 簡介
@@ -344,8 +344,8 @@ BL・換攻・神族貴族 ✕ 魔族毒師——心灰意冷時迎來真正的�
 
 ## 🪶 冥王的契約渡鴉
 
-<details>
-<summary>🪶 冥王的契約渡鴉簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>🪶 冥王的契約渡鴉簡介與目錄</summary>
 
 <img src="/covers/cover-raven.svg" alt="冥王的契約渡鴉封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 ### 簡介
@@ -368,8 +368,8 @@ BL・換攻・神族貴族 ✕ 魔族毒師——心灰意冷時迎來真正的�
 
 ## 🎨 二次創作
 
-<details>
-<summary>🎨 二次創作簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>🎨 二次創作簡介與目錄</summary>
 
 <img src="https://chantmoon.loc.cc/atlas/assets/covers/cover-commission-2020.svg" alt="委託與二創封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 ### 簡介
@@ -384,8 +384,8 @@ BL・換攻・神族貴族 ✕ 魔族毒師——心灰意冷時迎來真正的�
 
 ## 📚 早期作品
 
-<details>
-<summary>📚 早期作品簡介與目錄（展開）</summary>
+<details class="series-fold">
+<summary>📚 早期作品簡介與目錄</summary>
 
 <img src="/covers/cover-early.svg" alt="早期作品封面" width="220" style="max-width:220px;height:auto;border-radius:10px" loading="lazy" />
 ### 簡介
