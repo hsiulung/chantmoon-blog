@@ -1,38 +1,100 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getPosts, fmt } from '../lib/blog';
+import { getPosts, fmtFor, yearMonthTaipei } from '../lib/blog';
 const posts = await getPosts();
 const byYear = new Map<number, Map<number, any[]>>();
 for (const p of posts) {
-  const y = p.data.pubDate.getFullYear(), m = p.data.pubDate.getMonth() + 1;
+  const { y, m } = yearMonthTaipei(p.data.pubDate);
   if (!byYear.has(y)) byYear.set(y, new Map());
   const months = byYear.get(y)!;
   if (!months.has(m)) months.set(m, []);
   months.get(m)!.push(p);
 }
 const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+const nowY = Math.max(...byYear.keys());
+// 時間分組（琉 2026-12-24）：最近 3 年逐年，更早每 5 年一段
+type Period = { label: string; years: [number, Map<number, any[]>][]; count: number };
+const periods: Period[] = [];
+for (const [y, months] of years) {
+  const label = y > nowY - 3 ? `${y}` : `${Math.floor((y - 4) / 5) * 5 + 4}–${Math.floor((y - 4) / 5) * 5 + 8}`;
+  let per = periods.find(p => p.label === label);
+  if (!per) { per = { label, years: [], count: 0 }; periods.push(per); }
+  per.years.push([y, months]);
+  per.count += [...months.values()].reduce((s, ps) => s + ps.length, 0);
+}
 ---
 <Base title="歸檔">
 <h1 class="page-title">歸檔</h1>
-{years.map(([y, months], yi) => (
-  <details class="archive-year" data-year={y} open={yi === 0}>
-    <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>{y} 年</summary>
-    {[...months.entries()].sort((a, b) => b[0] - a[0]).map(([m, ps]) => (
-      <div class="archive-month" data-month={m}>
-        <h3>{m} 月（{ps.length} 篇）</h3>
-        <ul>{ps.map(p => <li>{p.data.r18 && <span class="r18-badge small">R18</span>} <a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmt(p.data.pubDate)}</span></li>)}</ul>
-      </div>))}
-  </details>))}
+<p class="archive-sub">共 {posts.length} 篇・最近三年逐年，更早每五年一段</p>
+<div class="timeline">
+{periods.map((per, pi) => (
+  <section class="tl-period">
+    <div class="tl-node" aria-hidden="true">☾</div>
+    <details class="archive-period" open={pi === 0}>
+      <summary><span class="tl-label">{per.label}</span><span class="tl-count">{per.count} 篇</span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span></summary>
+      {per.years.map(([y, months]) => (
+        <details class="archive-year" data-year={y} open={per.years.length === 1}>
+          <summary>{y} 年<span class="tl-count">{[...months.values()].reduce((s, ps) => s + ps.length, 0)} 篇</span></summary>
+          {[...months.entries()].sort((a, b) => b[0] - a[0]).map(([m, ps]) => (
+            <details class="archive-month" data-month={m}>
+              <summary>{m} 月<span class="tl-count">{ps.length} 篇</span></summary>
+              <ul>{ps.map(p => <li>{p.data.r18 && <span class="r18-badge small">R18</span>} <a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="recent-date" style="display:inline">{fmtFor(p)}</span></li>)}</ul>
+            </details>))}
+        </details>))}
+    </details>
+  </section>))}
+</div>
+<style>
+.archive-sub{color:var(--muted);margin:-.4rem 0 1.6rem}
+.timeline{position:relative;margin-left:.7rem;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:0;top:.6rem;bottom:.6rem;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-soft) 70%,transparent)}
+.tl-period{position:relative;margin-bottom:1.1rem}
+.tl-node{position:absolute;left:-2rem;top:.15rem;transform:translateX(-50%);width:26px;height:26px;
+  display:grid;place-items:center;border-radius:50%;background:#123332;color:#e8c97a;
+  border:1.5px solid var(--gold);font-size:.8rem;z-index:1}
+.archive-period{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:.9rem 1.2rem}
+.archive-period>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.7rem}
+.archive-period>summary::-webkit-details-marker{display:none}
+.tl-label{font-family:"Noto Serif TC",serif;font-size:1.45rem;font-weight:800;color:var(--gold-text);letter-spacing:.04em}
+.tl-count{font-size:.82rem;color:var(--muted);border:1px solid var(--gold-soft);border-radius:999px;padding:.05rem .6rem;white-space:nowrap}
+.archive-period .chev{margin-left:auto;color:var(--gold-text);transition:transform .2s;display:inline-flex}
+.archive-period .chev svg{width:16px;height:16px}
+.archive-period[open]>summary .chev{transform:rotate(90deg)}
+.archive-year{margin:.7rem 0 0 .2rem;border-left:2px solid var(--gold-soft);padding-left:1rem}
+.archive-year>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.08rem;
+  display:flex;gap:.6rem;align-items:center;padding:.3rem 0}
+.archive-month{margin:.15rem 0 .15rem .4rem}
+.archive-month>summary{cursor:pointer;color:var(--ink-soft);display:flex;gap:.6rem;align-items:center;padding:.32rem 0}
+.archive-month ul{list-style:none;margin:.2rem 0 .8rem;padding:0}
+.archive-month li{padding:.34rem 0;border-bottom:1px dashed var(--border);line-height:1.55}
+.archive-month li:last-child{border-bottom:none}
+.archive-month a{color:var(--ink-soft);text-decoration:none}
+.archive-month a:hover{color:var(--gold-text);text-decoration:underline}
+@media (max-width:640px){
+  .timeline{margin-left:.4rem;padding-left:1.55rem}
+  .tl-node{left:-1.55rem;width:22px;height:22px;font-size:.68rem}
+  .archive-period{padding:.8rem .95rem;border-radius:14px}
+  .tl-label{font-size:1.25rem}
+  .archive-year{padding-left:.75rem}
+}
+</style>
 <script is:inline>
 // 右欄歸檔點月：/archive/?y=2026&m=12 只顯示該月
 (function(){
   var q=new URLSearchParams(location.search),y=q.get('y'),m=q.get('m');
   if(!y)return;
-  document.querySelectorAll('.archive-year').forEach(function(d){
-    var match=d.dataset.year===y;
-    d.hidden=!match; if(match)d.open=true;
-    if(match&&m)d.querySelectorAll('.archive-month').forEach(function(div){
-      div.hidden=div.dataset.month!==m;});
+  document.querySelectorAll('.tl-period').forEach(function(sec){
+    var match=false;
+    sec.querySelectorAll('.archive-year').forEach(function(d){
+      var ym=d.dataset.year===y; if(ym)match=true;
+      d.hidden=!ym; if(ym)d.open=true;
+      if(ym&&m)d.querySelectorAll('.archive-month').forEach(function(div){
+        div.hidden=div.dataset.month!==m; if(div.dataset.month===m)div.open=true;});
+    });
+    sec.hidden=!match;
+    if(match){var per=sec.querySelector('.archive-period'); if(per)per.open=true;}
   });
   var h=document.querySelector('.page-title');
   if(h)h.textContent='歸檔：'+y+' 年'+(m?' '+m+' 月':'');

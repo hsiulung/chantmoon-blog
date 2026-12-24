@@ -40,24 +40,57 @@ export const recommendedSeries = ['藍月', '南都冒險譚', '獻給人偶的�
 // 已寫完的故事（2026-12-24 琉定判準）：最新文章用篇章整冊一卡呈現；不在名單的＝連載中，逐篇顯示。
 // name=卡片顯示名；titlePrefix 只收標題以此開頭者、titleNotPrefix 排除標題以此開頭者（同冊拆子篇章用）。
 export const completedStories: { series: string; volume: string; name: string; titlePrefix?: string; titleNotPrefix?: string }[] = [
-  { series: '藍月', volume: '罪詠 × 罪衍', name: '罪詠', titleNotPrefix: '罪衍' }, // 罪衍=後續短篇集未完，逐篇
+  { series: '藍月', volume: '罪詠 × 罪衍', name: '罪詠', titleNotPrefix: '罪衍' }, // 全算含犬與貓/外傳・罪衍（琉定）
+  { series: '藍月', volume: '神代的終焉', name: '神代的終焉' }, // 琉定已完結
+  // 本傳各冊（琉 2026-12-24 定：本傳也縮完結卡；黑街維持更新中在 ongoingStories）
+  ...['塔內的王子', '黑森林的死神', '墮落的聖女', '水沒都市', '混沌之子', '不滅的龍', '水都的亡靈',
+    '聖女的回歸', '掌心裡的暖陽', '黎明的號角', '遲暮的獅子', '奧羅拉的晨曦', '深淵的凝視',
+    '群魔的盛宴', '霧都的紅色惡靈', '滄雨的魔王陛下'].map(v => ({ series: '藍月', volume: v, name: v })),
+  ...['遺失的聖劍', '親愛的瑟爾芬陛下', '安息之森的魔女閣下', '親愛的魔女小姐']
+    .map(v => ({ series: '南都冒險譚', volume: v, name: v })),
+  // 子篇章（罪衍各篇/南都外傳/女武神/Pure Snow/風之華等）由下方 volumeGroups 分類頁劃分自動衍生，不在此重列。
   // 候選（明顯整冊大部頭，待琉確認寫完再取消註解，不要自行全判）：
-  // { series: '藍月', volume: '混沌之子', name: '混沌之子' },
-  // { series: '藍月', volume: '不滅的龍', name: '不滅的龍' },
-  // { series: '藍月', volume: '滄雨的魔王陛下', name: '滄雨的魔王陛下' },
-  // { series: '藍月', volume: '掌心裡的暖陽', name: '掌心裡的暖陽' },
-  // { series: '藍月', volume: '黎明的號角', name: '黎明的號角' },
-  // { series: '藍月', volume: '遲暮的獅子', name: '遲暮的獅子' },
-  // { series: '藍月', volume: '奧羅拉的晨曦', name: '奧羅拉的晨曦' },
-  // { series: '藍月', volume: '深淵的凝視', name: '深淵的凝視' },
-  // { series: '藍月', volume: '群魔的盛宴', name: '群魔的盛宴' },
-  // { series: '藍月', volume: '霧都的紅色惡靈', name: '霧都的紅色惡靈' },
-  // { series: '南都冒險譚', volume: '遺失的聖劍', name: '遺失的聖劍' },
   // { series: '坎提西諾爾', volume: '雪櫻 Out of Cage', name: '雪櫻 Out of Cage' },
   // { series: '坎提西諾爾', volume: 'Canary 金絲雀', name: 'Canary 金絲雀' },
   // { series: '費南伊連的新娘', volume: '海利王宮與毒茶篇', name: '海利王宮與毒茶篇' },
   // { series: '冥王的契約渡鴉', volume: '現世契約與安農冥界篇', name: '現世契約與安農冥界篇' },
 ];
+
+// 連載中（琉定：一冊/一子篇章一卡標「更新中」，config 手動標，不用 TAG）。
+// 判不準的列註解候選，琉增刪：後傳・龍的溫柔捕獵法(10話)、風之華(18話)、冥王的契約渡鴉(43話)、
+// 獻給人偶的安魂曲 番外與設定短篇(13話)、後傳・常悠的龍妃大人系列(草稿1話)。
+export const ongoingStories: { series: string; volume: string; name: string; titlePrefix?: string; titleNotPrefix?: string }[] = [
+  { series: '南都冒險譚', volume: '黑街二部曲', name: '黑街二部曲' }, // 2026-12-24 琉改 draft（還在寫），寫完取消 draft 即以更新中卡出現
+];
+// volumeGroups（分類頁劃分）衍生卡的狀態：未列者預設完結；後傳依琉 2026-12-24 裁決標。
+export const groupCardStatus: Record<string, 'completed' | 'ongoing'> = {
+  '魔王陛下想要退休': 'ongoing', '神之子與魔女': 'ongoing',
+};
+// 這些 item 以 sub（子篇章）為一卡（罪衍一二三四篇依序、南都外傳各短篇）；其餘 item 整組一卡（如後傳4篇）。
+export const subCardItems = ['罪詠 × 罪衍', '南都冒險譚外傳'];
+// 短篇睡前讀物（右欄 tab）：可獨立閱讀、一小時內看完；titlePrefix 判別同篇各話，分鐘自動算。琉可增刪。
+export const bedtimeStories: { name: string; series: string; titlePrefix: string }[] = [
+  { name: '犬與貓', series: '藍月', titlePrefix: '犬與貓' },
+  { name: '罪衍・第二篇 引誘', series: '藍月', titlePrefix: '罪衍，第二篇' },
+  { name: '騎士團長的勳章', series: '藍月', titlePrefix: '後傳・騎士團長' },
+  { name: '聖女大人的煩惱', series: '藍月', titlePrefix: '後傳・聖女' },
+  { name: '我們的英雄王', series: '南都冒險譚', titlePrefix: '[外傳02]' },
+  { name: '神之子的戀愛學分', series: '藍月', titlePrefix: '後傳・神之子的戀愛' },
+  { name: '魔王陛下的休息日', series: '藍月', titlePrefix: '後傳・魔王陛下的休息日' },
+  { name: '消失的那三日', series: '南都冒險譚', titlePrefix: '[外傳03]' },
+  { name: '賽西亞的長夜', series: '南都冒險譚', titlePrefix: '[外傳05]' },
+  { name: '魔女閣下的安眠藥方', series: '南都冒險譚', titlePrefix: '[外傳01]' },
+];
+// 分類 icon（琉 2026-12-24 Gemini 產圖，public/covers/cat-*.webp）：卡片縮圖 heroImage > 分類icon > Default
+export const categoryIcons: Record<string, string> = {
+  '藍月': '/covers/cat-lanyue.webp', '藍月外傳': '/covers/cat-gaiden.webp', '藍月後傳': '/covers/cat-sequel.webp',
+  '罪詠': '/covers/cat-zuiyong.webp', '南都冒險譚': '/covers/cat-nandu.webp', '南都外傳': '/covers/cat-nandu-gaiden.webp',
+  '獻給人偶的安魂曲': '/covers/cat-requiem.webp', '坎提西諾爾': '/covers/cat-kanti.webp',
+  '費南伊連的新娘': '/covers/cat-feinan.webp', '冥王的契約渡鴉': '/covers/cat-meiowang.webp',
+  '二次創作': '/covers/cat-fanfic.webp', '早期作品': '/covers/cat-early.webp',
+  '技術': '/covers/cat-tech.webp', '生活': '/covers/cat-life.webp', '公告': '/covers/cat-announce.webp',
+  '睡前': '/covers/cat-bedtime.webp', 'Default': '/covers/cat-default.webp',
+};
 export const showAuthorCard = false; // 作者卡 on/off：true 顯示、false 隱藏（設計保留，改 true 即回復）
 // 作者卡社群連結（hover 顯示文字）：填 href 就自動套圖示，留空不顯示。
 // 可用 icon：threads / plurk / instagram / facebook / github / rss / mail
@@ -194,6 +227,10 @@ export const seriesDisplay: Record<string, string> = {
   '藍月': '藍月傳說', '南都冒險譚': '南都冒險譚', '獻給人偶的安魂曲': '獻給人偶的安魂曲',
   '冥王的契約渡鴉': '冥王的契約渡鴉', '坎提西諾爾': '坎提西諾爾', '費南伊連的新娘': '費南伊連的新娘', '二次創作': '二次創作', '早期作品': '早期作品',
 };
+// 分篇冊號覆寫（琉 2026-12-24：南都 Vol.03 安息之森拆上/下，後續順移）：volume 名 -> 顯示冊號
+export const volumeLabelOverrides: Record<string, string> = {
+  '安息之森的魔女閣下': 'Vol.03 上', '親愛的魔女小姐': 'Vol.03 下', '黑街二部曲': 'Vol.04',
+};
 
 // ---- 子篇章群組：冊/篇名第一層下再分子篇章（琉 2026-12-22 定）----
 // match：volume 名清單；titlePrefix：標題開頭（同 volume 拆子篇用）；excludeTitlePrefix：排除標題開頭
@@ -236,6 +273,8 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
     { label: '神之子與魔女', subs: [
       { label: '神之子的戀愛學分', titlePrefix: '後傳・神之子的戀愛學分' },
       { label: '神之子來自深淵', titlePrefix: '後傳・神之子來自深淵' } ] },
+    { label: '貓的迷途', badges: ['BL'], subs: [
+      { label: '貓的迷途', match: ['後傳・貓的迷途'] } ] },
   ] }],
   '南都冒險譚': [{ group: '外傳', items: [
     { label: '南都冒險譚外傳', subs: [

@@ -12,7 +12,7 @@ series: 藍月
 episode: 64
 volume: 罪詠 × 罪衍
 r18: true
-unlisted: false
+unlisted: true
 ---
 這年夏末秋初，龍．曼德沙十七歲。
 

@@ -1,8 +1,9 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutes, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
-import { authorLinks, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries } from '../config';
+import CatIcon from './CatIcon.astro';
+import { authorLinks, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries, bedtimeStories, categoryIcons } from '../config';
 const posts = await getPosts();
 const tree = categoryTree(posts);
 const tagNodes = tagTree(posts);
@@ -48,10 +49,16 @@ const recSeriesRows = recommendedSeries.map(sub => {
   const post = posts.find(p => p.data.series === sub && p.data.volume === '系列簡介');
   return { sub, href: post ? `/posts/${post.id}/` : catUrl(['小說', sub]) };
 });
+// 短篇睡前讀物：config 清單，分鐘=同篇各話總字數估算，連第一話
+const bedtimeRows = bedtimeStories.map(b => {
+  const ps = posts.filter(p => p.data.series === b.series && p.data.title.startsWith(b.titlePrefix))
+    .sort((a, c) => a.data.episode - c.data.episode);
+  return ps.length ? { ...b, href: `/posts/${ps[0].id}/`, minutes: ps.reduce((n, p) => n + readingMinutes(p.body || ''), 0) } : null;
+}).filter(Boolean) as any[];
 // 歸檔：年 > 月（篇數），點月進歸檔頁篩選
 const archiveMap = new Map<number, Map<number, number>>();
 for (const p of posts) {
-  const y = p.data.pubDate.getFullYear(), m = p.data.pubDate.getMonth() + 1;
+  const { y, m } = yearMonthTaipei(p.data.pubDate);
   if (!archiveMap.has(y)) archiveMap.set(y, new Map());
   const mm = archiveMap.get(y)!; mm.set(m, (mm.get(m) || 0) + 1);
 }
@@ -100,16 +107,24 @@ const icons: Record<string, string> = {
     <div class="side-tabs" role="tablist" data-tab-group="read">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
       <button type="button" class="side-tab" data-tab="rec-series" role="tab" aria-selected="false">推薦系列</button>
+      <button type="button" class="side-tab" data-tab="bedtime" role="tab" aria-selected="false">短篇睡前讀物</button>
     </div>
     <ul class="recent" data-panel="recent">
       {recent.map(u => u.kind === 'group' ? (
-        <li><a href={`/posts/${u.posts[0].id}/`} title={`${u.series}《${u.name}》完結・全冊 ${u.posts.length} 話`}>
-        <span class="recent-title">{u.posts.some((p: any) => p.data.r18) && <span class="r18-badge small">R18</span>} {seriesDisplay[u.series] || u.series}《{u.name}》完結・全冊 {u.posts.length} 話</span>
+        <li><a href={`/posts/${u.posts[0].id}/`} title={`${u.series}《${u.name}》${u.status === 'ongoing' ? `更新中・已更新 ${u.posts.length} 話` : `完結・全 ${u.posts.length} 話`}`}>
+        <span class="recent-title"><CatIcon src={catIconFor(u.series,u.volume,undefined,u.name)} size={20} />{u.posts.some((p: any) => p.data.r18) && <span class="r18-badge small">R18</span>} {seriesDisplay[u.series] || u.series}《{u.name}》{u.status === 'ongoing' ? `更新中・已更新 ${u.posts.length} 話` : `完結・全 ${u.posts.length} 話`}</span>
         <span class="recent-date">{u.date.getMonth() + 1}/{u.date.getDate()}</span></a></li>
       ) : (
         <li><a href={`/posts/${u.post.id}/`} title={u.post.data.title}>
-        <span class="recent-title">{u.post.data.r18 && <span class="r18-badge small">R18</span>} {u.post.data.title}</span>
+        <span class="recent-title"><CatIcon src={catIconFor(u.post.data.series,u.post.data.volume,u.post.data.category)} size={20} />{u.post.data.r18 && <span class="r18-badge small">R18</span>} {u.post.data.title}</span>
         <span class="recent-date">{u.post.data.pubDate.getMonth() + 1}/{u.post.data.pubDate.getDate()}</span></a></li>
+      ))}
+    </ul>
+    <ul class="recent" data-panel="bedtime" hidden>
+      {bedtimeRows.map((b: any) => (
+        <li><a href={b.href} title={`${b.name}・約 ${b.minutes} 分鐘`}>
+        <span class="recent-title"><CatIcon src={categoryIcons['睡前']} size={20} />{b.name}</span>
+        <span class="recent-date">{seriesDisplay[b.series] || b.series}・約{b.minutes}分</span></a></li>
       ))}
     </ul>
     <ul class="recent" data-panel="rec-series" hidden>

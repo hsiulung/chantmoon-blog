@@ -1,9 +1,10 @@
 ---
-import { catUrl, fmt, themeBadges } from '../lib/blog';
+import { catUrl, fmtYM, themeBadges, catIcon } from '../lib/blog';
 import { seriesBadge, seriesDisplay } from '../config';
 import SeriesIcon from './SeriesIcon.astro';
 const { unit } = Astro.props;
-const { series, volume, name, date, posts, firstPost } = unit;
+const { series, volume, name, status, date, posts, firstPost, latestPost } = unit;
+const ongoing = status === 'ongoing';
 const badge = seriesBadge[series];
 const cleanTitle = (t: string) => t.replace(/\s*\[R15\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
 const first = posts[0], last = posts[posts.length - 1];
@@ -15,27 +16,35 @@ const themes = [...new Set(posts.flatMap((p: any) => themeBadges(p)))];
 const firstUrl = `/posts/${firstPost.id}/`;
 ---
 <article class="post post-card update-card" style={badge ? `--series-c:${badge.color}` : ''}>
-  {badge
-    ? <div class="post-emblem" style={`background:${badge.color}`} aria-hidden="true"><SeriesIcon name={series} size={40} /><span>{badge.label}</span></div>
-    : <img class="post-thumb" src="/covers/default.svg" alt="" loading="lazy" />}
+  <h2 class="update-title-mobile">{seriesDisplay[series] || series}《{name}》</h2>
+  <div class="update-thumb-wrap">
+    <img class="post-thumb cat-thumb" src={catIcon(series, volume, undefined, name)} alt="" loading="lazy" />
+    <span class="thumb-overlay">
+      {badge && <span class="series-badge-chip" style={`background:${badge.color}`}><SeriesIcon name={series} size={13} /> {badge.label}</span>}
+      {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : t === 'R15' ? <span class="r15-badge">R15</span> : <span class="theme-badge">{t}</span>)}
+    </span>
+  </div>
   <div class="post-card-body">
     <div class="meta">
       {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', series])}><SeriesIcon name={series} size={13} /> {badge.label}</a>}
       {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : t === 'R15' ? <span class="r15-badge">R15</span> : <span class="theme-badge">{t}</span>)}
-      <span>{fmt(date)}</span>
-      <span class="update-count">完結・全冊 {posts.length} 話{range ? `・${range}` : ''}</span>
+      <span>{fmtYM(date)}</span>
+      {ongoing
+        ? <span class="update-count">更新中・已更新 {posts.length} 話・最新〈{cleanTitle(latestPost.data.title)}〉</span>
+        : <span class="update-count">完結・全 {posts.length} 話{range ? `・${range}` : ''}</span>}
     </div>
     <h2 class="update-title">{seriesDisplay[series] || series}《{name}》</h2>
     <p class="update-range">{cleanTitle(first.data.title)} ～ {cleanTitle(last.data.title)}</p>
     <div class="update-actions">
-      <a class="update-btn" href={firstUrl}>從第一話開始</a>
+      {ongoing && <a class="update-btn is-primary is-small" href={`/posts/${latestPost.id}/`}><span class="btn-full">看最新話</span><span class="btn-short">最新話</span></a>}
+      <a class="update-btn" href={firstUrl}><span class="btn-full">從第一話開始</span><span class="btn-short">第一話</span></a>
       <a class="update-btn is-primary" href={firstUrl} data-continue-key={`${series}|${volume}`}>繼續閱讀</a>
-      <a class="update-btn" href={catUrl(['小說', series])}>看目錄</a>
+      <a class="update-btn is-small" href={catUrl(['小說', series])}><span class="btn-full">看目錄</span><span class="btn-short">目錄</span></a>
     </div>
     <details class="update-list">
-      <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span>展開全冊 {posts.length} 話</summary>
+      <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span>{ongoing ? `展開最近更新（共 ${posts.length} 話）` : `展開全部 ${posts.length} 話`}</summary>
       <ul>
-        {posts.map((p: any) => (
+        {(ongoing ? [...posts].reverse() : posts).map((p: any) => (
           <li><a href={`/posts/${p.id}/`}>{cleanTitle(p.data.title)}</a>
           {themeBadges(p).includes('R18') && <span class="r18-badge small">R18</span>}
           {themeBadges(p).includes('R15') && !themeBadges(p).includes('R18') && <span class="r15-badge small">R15</span>}</li>

@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, displayTags, fmt, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
-import { article as articleCfg, protection, volumeOrder, seriesBadge, seriesIcons } from '../../config';
+import { assignIds, catParts, catUrl, displayTags, fmt, fmtFor, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
+import { article as articleCfg, protection, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 export async function getStaticPaths() {
   const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
@@ -74,7 +74,7 @@ const related = post.data.unlisted ? [] : all
   .slice(0, 3).map(r => r.p);
 const novel = isNovel(post);
 const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
-const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
+const volLabel = volumeLabelOverrides[post.data.volume || ''] ? ` ${volumeLabelOverrides[post.data.volume || '']}` : volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
 const epLabel = post.data.episodeLabel ?? post.data.episode;
 const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
@@ -121,7 +121,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
-  <span>{fmt(post.data.pubDate)}</span>
+  <span>{fmtFor(post)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
   {seriesVol && <span class="meta-vol">· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
@@ -248,13 +248,13 @@ window.__saveProgress(document.querySelector('article.body'));
       <a class="pn-card pn-prev" href={`/posts/${prev.id}/`}>
         <span class="pn-label">{prevLabel}</span>
         <span class="pn-title">{prev.data.r18 && <span class="r18-badge small">R18</span>} {prev.data.title}</span>
-        <span class="pn-date">{fmt(prev.data.pubDate)}</span>
+        <span class="pn-date">{fmtFor(prev)}</span>
       </a>) : <span class="pn-empty" />}
     {next ? (
       <a class="pn-card pn-next" href={`/posts/${next.id}/`}>
         <span class="pn-label">{nextLabel}</span>
         <span class="pn-title">{next.data.r18 && <span class="r18-badge small">R18</span>} {next.data.title}</span>
-        <span class="pn-date">{fmt(next.data.pubDate)}</span>
+        <span class="pn-date">{fmtFor(next)}</span>
       </a>) : <span class="pn-empty" />}
   </nav>)}
 
@@ -276,7 +276,7 @@ document.getElementById('random-end-btn').onclick=function(){
           <span class="related-body">
             <span class="related-meta">{p.data.category}{p.data.tags.length > 0 && ` · ${p.data.tags.map(t => '#' + t).join(' ')}`}</span>
             <span class="related-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
-            <span class="related-date">{fmt(p.data.pubDate)}</span>
+            <span class="related-date">{fmtFor(p)}</span>
           </span>
         </a>))}
     </div>

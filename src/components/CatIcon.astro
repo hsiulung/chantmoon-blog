@@ -1,0 +1,16 @@
+---
+// 小尺寸分類 icon：SVG sprite（public/covers/cat-icons.svg，金色線條，琉 2026-12-24）
+// 大圖卡片用 WebP emblem（config categoryIcons），小處用此 SVG。src 傳 categoryIcons 的 webp 路徑自動對應。
+const { src, size = 20 } = Astro.props;
+const idMap: Record<string, string> = {
+  'cat-lanyue': 'icon-bluemoon-main', 'cat-gaiden': 'icon-bluemoon-side', 'cat-sequel': 'icon-bluemoon-after',
+  'cat-zuiyong': 'icon-sin-chorus', 'cat-nandu': 'icon-south-adventure', 'cat-nandu-gaiden': 'icon-south-side',
+  'cat-requiem': 'icon-doll-requiem', 'cat-kanti': 'icon-cantisinor', 'cat-feinan': 'icon-bride',
+  'cat-meiowang': 'icon-raven', 'cat-fanfic': 'icon-fanfiction', 'cat-early': 'icon-early-works',
+  'cat-tech': 'icon-tech-tools', 'cat-life': 'icon-diary-life', 'cat-announce': 'icon-announcement',
+  'cat-bedtime': 'icon-bedtime', 'cat-default': 'icon-default-library',
+};
+const key = String(src || '').split('/').pop()?.replace('.webp', '') || 'cat-default';
+const id = idMap[key] || 'icon-default-library';
+---
+<svg class="cat-svg-icon" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true"><use href={`/covers/cat-icons.svg#${id}`}></use></svg>

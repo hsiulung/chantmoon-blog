@@ -1,10 +1,34 @@
 import { getCollection } from 'astro:content';
-import { articleId as idCfg, categories as catCfg, protection, cpTagNames, completedStories } from '../config';
+import { articleId as idCfg, categories as catCfg, protection, cpTagNames, completedStories, ongoingStories, volumeGroups, groupCardStatus, subCardItems, categoryIcons } from '../config';
+
+// 分類 icon 判別（不用 TAG）：罪詠/後傳/外傳優先於系列，分類欄其次，Default 兜底
+export function catIcon(series?: string, volume?: string, category?: string, name?: string): string {
+  const v = volume || '', n = name || '';
+  if (v.includes('罪詠') || n.startsWith('罪詠') || n.startsWith('罪衍')) return categoryIcons['罪詠'];
+  if (v.startsWith('後傳') || ['異端精靈與無名龍王', '常悠的龍妃大人', '魔王陛下想要退休', '神之子與魔女', '貓的迷途'].includes(n)) return categoryIcons['藍月後傳'];
+  if (series === '南都冒險譚' && (v.includes('外傳') || ['魔女閣下的安眠藥方', '我們的英雄王', '消失的那三日', '賽西亞的長夜'].includes(n) || n.includes('諾姆'))) return categoryIcons['南都外傳'];
+  if (series === '藍月' && ['女武神的黑玫瑰', 'Pure Snow', '風之華', '初雪消融之夏'].some(x => v.includes(x) || n.includes(x))) return categoryIcons['藍月外傳'];
+  if (series && categoryIcons[series]) return categoryIcons[series];
+  const parts = category ? catParts(category) : [];
+  for (const p of parts) { if (categoryIcons[p]) return categoryIcons[p];
+    if (/技術|工具|程式/.test(p)) return categoryIcons['技術'];
+    if (/生活|日誌/.test(p)) return categoryIcons['生活'];
+    if (/公告|功能|更新/.test(p)) return categoryIcons['公告']; }
+  return categoryIcons['Default'];
+}
 
 export const catParts = (c: string) => c.split('/').map(s => s.trim()).filter(Boolean);
 export const catUrl = (parts: string[]) => '/categories/' + parts.map(encodeURIComponent).join('/') + '/';
-export const fmt = (d: Date) => d.toLocaleDateString('zh-TW');
-export const fmtDateTime = (d: Date) => d.toLocaleString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+// 日期一律以台北時區為準（build 機 UTC 會讓 +08 午夜日期退一天/一年）
+const tzParts = (d: Date) => Object.fromEntries(
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(d).map(p => [p.type, p.value]));
+export const fmt = (d: Date) => { const p = tzParts(d); return `${p.year}/${Number(p.month)}/${Number(p.day)}`; };
+// 小說只顯示年月（琉 2026-12-24：不顯示詳細完成日期）
+export const fmtYM = (d: Date) => { const p = tzParts(d); return `${p.year}/${p.month}`; };
+export const fmtFor = (p: any) => catParts(p.data.category)[0] === '小說' ? fmtYM(p.data.pubDate) : fmt(p.data.pubDate);
+export const yearMonthTaipei = (d: Date) => { const p = tzParts(d); return { y: Number(p.year), m: Number(p.month) }; };
+export const fmtDateTime = (d: Date) => d.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 
 // 文章編號：frontmatter 有 articleId 用它，否則依前綴內發布順序自動配號（舊文自動補號）
 export function prefixFor(p: any): string {
@@ -208,30 +232,63 @@ export function hasAggTag(p: any, group: string, label: string): boolean {
 // 非小說、系列簡介、置頂文照常單獨。episode 編號各系列不一致，不用它標範圍。
 export type UpdateUnit =
   | { kind: 'single'; post: any }
-  | { kind: 'group'; series: string; volume: string; name: string; date: Date; posts: any[]; firstPost: any };
+  | { kind: 'group'; series: string; volume: string; name: string; status: 'completed' | 'ongoing'; date: Date; posts: any[]; firstPost: any; latestPost: any };
 // 冊內閱讀序：pubDate 升冪、episode 次序（與分類頁一致）
 const readingOrder = (a: any, b: any) =>
   a.data.pubDate.valueOf() - b.data.pubDate.valueOf() ||
   (a.data.episode - b.data.episode) || a.id.localeCompare(b.id);
-const completedOf = (p: any) => {
+// 判別共用分類頁 volumeGroups 劃分（錯也錯得一致），不用 TAG；
+// config completedStories/ongoingStories 只補狀態與分類頁沒有的例外（罪詠全算、神代完結、黑街更新中）。
+type StoryEntry = { series: string; volume: string; name: string; subs?: any[] };
+const subMatch = (sub: any, p: any) =>
+  (!sub.match || sub.match.includes(p.data.volume)) &&
+  (!sub.titlePrefix || p.data.title.startsWith(sub.titlePrefix)) &&
+  (!sub.excludeTitlePrefix || !p.data.title.startsWith(sub.excludeTitlePrefix)) &&
+  (!sub.excludeTitleRegex || !new RegExp(sub.excludeTitleRegex).test(p.data.title)) &&
+  (!sub.titleRegex || new RegExp(sub.titleRegex).test(p.data.title)) &&
+  (sub.match || sub.titlePrefix || sub.titleRegex);
+// 分類頁劃分衍生的卡：subCardItems 以子篇章為一卡，其餘 item 整組一卡
+const derivedStories: { entry: StoryEntry; status: 'completed' | 'ongoing' }[] = [];
+for (const [series, vgs] of Object.entries(volumeGroups)) {
+  for (const vg of vgs) for (const it of vg.items) {
+    if (subCardItems.includes(it.label)) {
+      for (const sub of it.subs) derivedStories.push({
+        entry: { series, volume: it.label, name: sub.label, subs: [sub] },
+        status: groupCardStatus[sub.label] || groupCardStatus[it.label] || 'completed' });
+    } else {
+      derivedStories.push({
+        entry: { series, volume: it.label, name: it.label, subs: it.subs },
+        status: groupCardStatus[it.label] || 'completed' });
+    }
+  }
+}
+const storyOf = (p: any) => {
   if (p.data.pinned || !p.data.series || !p.data.volume) return null;
   if (catParts(p.data.category)[0] !== '小說') return null;
-  return completedStories.find(c => c.series === p.data.series && c.volume === p.data.volume
+  const match = (c: any) => c.series === p.data.series && c.volume === p.data.volume
     && (!c.titlePrefix || p.data.title.startsWith(c.titlePrefix))
-    && (!c.titleNotPrefix || !p.data.title.startsWith(c.titleNotPrefix))) || null;
+    && (!c.titleNotPrefix || !p.data.title.startsWith(c.titleNotPrefix));
+  const c = completedStories.find(match);
+  if (c) return { entry: c as StoryEntry, status: 'completed' as const };
+  const o = ongoingStories.find(match);
+  if (o) return { entry: o as StoryEntry, status: 'ongoing' as const };
+  return derivedStories.find(d => d.entry.series === p.data.series
+    && d.entry.subs!.some(sub => subMatch(sub, p))) || null;
 };
 export function groupUpdates(sorted: any[], all: any[] = sorted): UpdateUnit[] {
   const units: UpdateUnit[] = [];
   const emitted = new Set<string>();
   for (const p of sorted) {
-    const c = completedOf(p);
-    if (!c) { units.push({ kind: 'single', post: p }); continue; }
+    const st = storyOf(p);
+    if (!st) { units.push({ kind: 'single', post: p }); continue; }
+    const c = st.entry;
     const key = `${c.series}|${c.volume}|${c.name}`;
     if (emitted.has(key)) continue;
     emitted.add(key);
-    const posts = all.filter(x => completedOf(x) === c).sort(readingOrder);
-    units.push({ kind: 'group', series: c.series, volume: c.volume, name: c.name,
-      date: posts[posts.length - 1].data.pubDate, posts, firstPost: posts[0] });
+    const posts = all.filter(x => storyOf(x)?.entry === c).sort(readingOrder);
+    const latest = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.data.episode - a.data.episode)[0];
+    units.push({ kind: 'group', series: c.series, volume: c.volume, name: c.name, status: st.status,
+      date: latest.data.pubDate, posts, firstPost: posts[0], latestPost: latest });
   }
   return units;
 }

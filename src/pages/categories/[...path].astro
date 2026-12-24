@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 import { getPosts, catParts, catUrl, sortForCategory, seriesOrder, wordCount, themeBadges } from '../../lib/blog';
-import { categories as catCfg, protection, volumeOrder, seriesBadge, seriesIcons, volumeGroups } from '../../config';
+import { categories as catCfg, protection, volumeOrder, seriesBadge, seriesIcons, volumeGroups, volumeLabelOverrides } from '../../config';
 const lengthClass = (tag?: string) => tag === '委託' ? 'is-commission' : tag === '長篇' ? 'is-long' : tag === '中長篇' ? 'is-mlong' : tag === '中篇' ? 'is-medium' : 'is-short';
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -81,7 +81,7 @@ const groupsOf = (name: string) => {
   const order = volumeOrder[name] || [];
   const main: VolItem[] = order.filter(v => vols.some(([x]) => x === v))
     .map(v => { const ps = vols.find(([x]) => x === v)![1];
-      return { label: `Vol.${String(order.indexOf(v) + 1).padStart(2, '0')} ${v}`, raw: v, posts: ps, badges: badgesOf(ps) }; });
+      return { label: `${volumeLabelOverrides[v] || `Vol.${String(order.indexOf(v) + 1).padStart(2, '0')}`} ${v}`, raw: v, posts: ps, badges: badgesOf(ps) }; });
   const rest = vols.filter(([v]) => v && !order.includes(v));
   // 子篇章群組（config volumeGroups）：第一層篇名、展開子篇章、再展開話數
   const consumed = new Set<any>();

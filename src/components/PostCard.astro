@@ -1,12 +1,12 @@
 ---
-import { catParts, catUrl, fmt, shortVolume, themeBadges } from '../lib/blog';
-import { list, volumeOrder, seriesBadge, seriesIcons } from '../config';
+import { catParts, catUrl, fmt, shortVolume, themeBadges, catIcon } from '../lib/blog';
+import { list, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../config';
 import SeriesIcon from './SeriesIcon.astro';
 const { post } = Astro.props;
 const parts = catParts(post.data.category);
 const novel = parts[0] === '小說';
 const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
-const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
+const volLabel = volumeLabelOverrides[post.data.volume || ''] ? ` ${volumeLabelOverrides[post.data.volume || '']}` : volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
 const epLabel = post.data.episodeLabel ?? post.data.episode;
 const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
@@ -26,10 +26,8 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
 <article class="post post-card">
 {list.showThumbnail && post.data.heroImage ? (
   <img class="post-thumb" src={post.data.heroImage} alt="" loading="lazy" />
-) : badge ? (
-  <div class="post-emblem" style={`background:${badge.color}`} aria-hidden="true"><SeriesIcon name={post.data.series} size={40} /><span>{badge.label}</span></div>
 ) : (
-  <img class="post-thumb" src="/covers/default.svg" alt="" loading="lazy" />
+  <img class="post-thumb cat-thumb" src={catIcon(post.data.series, post.data.volume, post.data.category)} alt="" loading="lazy" />
 )}
 <div class="post-card-body">
 <div class="meta">
