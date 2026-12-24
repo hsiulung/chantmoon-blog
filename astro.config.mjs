@@ -16,7 +16,8 @@ try {
   for (const f of fs.readdirSync('./src/content/blog')) {
     if (!f.endsWith('.md')) continue;
     const head = fs.readFileSync('./src/content/blog/' + f, 'utf8').slice(0, 800);
-    if (/^category:\s*小說/m.test(head) || /^unlisted:\s*true/m.test(head)) novelSlugs.add('/posts/' + f.replace(/\.md$/, '') + '/');
+    // 系列簡介頁開放收錄（琉 2026-12-24 SEO 定案），不進排除清單
+    if ((/^category:\s*小說/m.test(head) && !/^volume:\s*系列簡介/m.test(head)) || /^unlisted:\s*true/m.test(head)) novelSlugs.add('/posts/' + f.replace(/\.md$/, '') + '/');
   }
 } catch {}
 

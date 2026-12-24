@@ -49,11 +49,16 @@ export const completedStories: { series: string; volume: string; name: string; t
   ...['遺失的聖劍', '親愛的瑟爾芬陛下', '安息之森的魔女閣下', '親愛的魔女小姐']
     .map(v => ({ series: '南都冒險譚', volume: v, name: v })),
   // 子篇章（罪衍各篇/南都外傳/女武神/Pure Snow/風之華等）由下方 volumeGroups 分類頁劃分自動衍生，不在此重列。
-  // 候選（明顯整冊大部頭，待琉確認寫完再取消註解，不要自行全判）：
-  // { series: '坎提西諾爾', volume: '雪櫻 Out of Cage', name: '雪櫻 Out of Cage' },
-  // { series: '坎提西諾爾', volume: 'Canary 金絲雀', name: 'Canary 金絲雀' },
-  // { series: '費南伊連的新娘', volume: '海利王宮與毒茶篇', name: '海利王宮與毒茶篇' },
-  // { series: '冥王的契約渡鴉', volume: '現世契約與安農冥界篇', name: '現世契約與安農冥界篇' },
+  // 漏網全縮（琉 2026-12-24 核准）：費南三冊＋後傳、安魂曲本傳6冊、坎提本傳3冊、早期作品其餘多話組
+  ...['海利王宮與毒茶篇', '五十四日守城與帝國玫瑰軍團篇', '返國政變與女王加冕篇', '後傳・費南伊連的女王陛下']
+    .map(v => ({ series: '費南伊連的新娘', volume: v, name: v.replace(/^後傳・/, '') })),
+  ...['人偶王子與夏之公主', '獻給您的鎮魂歌', '只為你盛開的人造花', '其名為神之劍', '最後的聖者', '聖者的漫步']
+    .map(v => ({ series: '獻給人偶的安魂曲', volume: v, name: v })),
+  ...['Cageling 籠中鳥', '雪櫻 Out of Cage', 'Canary 金絲雀']
+    .map(v => ({ series: '坎提西諾爾', volume: v, name: v })),
+  ...['雙界', '水色夢幻城', '跳舞娃娃', '那米諾斯．戀章', '筆記本與原子筆', 'The Alice Twins', '公主的墓碑']
+    .map(v => ({ series: '早期作品', volume: v, name: v })),
+  { series: '冥王的契約渡鴉', volume: '現世契約與安農冥界篇', name: '現世契約與安農冥界篇' }, // 琉 2026-12-24 定分組卡（volumeGroups 無此系列，靠名單）
 ];
 
 // 連載中（琉定：一冊/一子篇章一卡標「更新中」，config 手動標，不用 TAG）。
@@ -61,6 +66,9 @@ export const completedStories: { series: string; volume: string; name: string; t
 // 獻給人偶的安魂曲 番外與設定短篇(13話)、後傳・常悠的龍妃大人系列(草稿1話)。
 export const ongoingStories: { series: string; volume: string; name: string; titlePrefix?: string; titleNotPrefix?: string }[] = [
   { series: '南都冒險譚', volume: '黑街二部曲', name: '黑街二部曲' }, // 2026-12-24 琉改 draft（還在寫），寫完取消 draft 即以更新中卡出現
+  // 早期作品「-坑」=未完，標更新中（琉 2026-12-24 漏網全縮，判不準者在此）
+  ...['黑闇的賢者-坑', '天翼‧第一部-坑', '那米諾斯．歌章-坑', '人類牧場-坑', '死神骨罌-坑']
+    .map(v => ({ series: '早期作品', volume: v, name: v.replace(/-坑$/, '') })),
 ];
 // volumeGroups（分類頁劃分）衍生卡的狀態：未列者預設完結；後傳依琉 2026-12-24 裁決標。
 export const groupCardStatus: Record<string, 'completed' | 'ongoing'> = {
@@ -153,6 +161,16 @@ export const article = {
   lightbox: true,
   spoiler: true,
   footnotePreview: true,
+};
+
+// ---- 文章最底端共用模組列（小說，琉 2026-12-24）：電子書/WIKI 用上方 novelSeries 每系列 ebook/wiki 欄位
+export const articleFooter = {
+  enabled: true,
+  showPlaceholders: true, // 連結未填時顯示低調預留樣式；false=沒填就隱藏該項
+  sponsorUrl: '', // 贊助連結佔位，琉之後填
+  sponsorLabel: '贊助作者',
+  ebookLabel: '電子書',
+  wikiLabel: 'WIKI',
 };
 
 // ---- 防護（小說／R18）----
@@ -292,6 +310,12 @@ export const volumeGroups: Record<string, { group: string; items: { label: strin
       { label: '莎洛美的贈禮', titlePrefix: '莎洛美的贈禮' },
       { label: 'Canary SP', titlePrefix: 'Canary SP．' },
       { label: '深い森・豆腐', titlePrefix: '深い森・豆腐' } ] },
+  ] }],
+  '二次創作': [{ group: '委託', items: [
+    { label: '2020委託', subs: [{ label: '2020委託', match: ['轉蛋與委託 2020'] }] },
+    { label: '2021委託', subs: [{ label: '2021委託', match: ['轉蛋與委託 2021'] }] },
+    { label: '2023委託', subs: [{ label: '2023委託', match: ['轉蛋與委託 2023'] }] },
+    { label: '二創短篇', subs: [{ label: '二創短篇', match: ['二創短篇'] }] },
   ] }],
   '早期作品': [{ group: '外傳', items: [
     { label: 'Alias 木偶們的奇遇', subs: [

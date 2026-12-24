@@ -4,6 +4,7 @@ import { articleId as idCfg, categories as catCfg, protection, cpTagNames, compl
 // 分類 icon 判別（不用 TAG）：罪詠/後傳/外傳優先於系列，分類欄其次，Default 兜底
 export function catIcon(series?: string, volume?: string, category?: string, name?: string): string {
   const v = volume || '', n = name || '';
+  if (v.includes('貓的迷途') || n === '貓的迷途') return '/covers/cover-cat.webp'; // 後傳05 專屬封面（壓圖後 WebP）
   if (v.includes('罪詠') || n.startsWith('罪詠') || n.startsWith('罪衍')) return categoryIcons['罪詠'];
   if (v.startsWith('後傳') || ['異端精靈與無名龍王', '常悠的龍妃大人', '魔王陛下想要退休', '神之子與魔女', '貓的迷途'].includes(n)) return categoryIcons['藍月後傳'];
   if (series === '南都冒險譚' && (v.includes('外傳') || ['魔女閣下的安眠藥方', '我們的英雄王', '消失的那三日', '賽西亞的長夜'].includes(n) || n.includes('諾姆'))) return categoryIcons['南都外傳'];

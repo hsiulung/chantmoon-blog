@@ -1,5 +1,5 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutes, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutes, themeBadges, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
 import CatIcon from './CatIcon.astro';
@@ -49,12 +49,19 @@ const recSeriesRows = recommendedSeries.map(sub => {
   const post = posts.find(p => p.data.series === sub && p.data.volume === '系列簡介');
   return { sub, href: post ? `/posts/${post.id}/` : catUrl(['小說', sub]) };
 });
-// 短篇睡前讀物：config 清單，分鐘=同篇各話總字數估算，連第一話
+// 睡前讀物：config 清單，分鐘=同篇各話總字數估算，連第一話；第二層依長度分組，BL/BG/R18 徽章
 const bedtimeRows = bedtimeStories.map(b => {
   const ps = posts.filter(p => p.data.series === b.series && p.data.title.startsWith(b.titlePrefix))
     .sort((a, c) => a.data.episode - c.data.episode);
-  return ps.length ? { ...b, href: `/posts/${ps[0].id}/`, minutes: ps.reduce((n, p) => n + readingMinutes(p.body || ''), 0) } : null;
+  return ps.length ? { ...b, href: `/posts/${ps[0].id}/`,
+    minutes: ps.reduce((n, p) => n + readingMinutes(p.body || ''), 0),
+    badges: [...new Set(ps.flatMap(p => themeBadges(p)))] } : null;
 }).filter(Boolean) as any[];
+const bedtimeGroups = [
+  { label: '10 分鐘內', rows: bedtimeRows.filter(b => b.minutes <= 10) },
+  { label: '10–30 分', rows: bedtimeRows.filter(b => b.minutes > 10 && b.minutes <= 30) },
+  { label: '30–60 分', rows: bedtimeRows.filter(b => b.minutes > 30 && b.minutes <= 60) },
+].filter(g => g.rows.length);
 // 歸檔：年 > 月（篇數），點月進歸檔頁篩選
 const archiveMap = new Map<number, Map<number, number>>();
 for (const p of posts) {
@@ -107,7 +114,7 @@ const icons: Record<string, string> = {
     <div class="side-tabs" role="tablist" data-tab-group="read">
       <button type="button" class="side-tab is-active" data-tab="recent" role="tab" aria-selected="true">最新文章</button>
       <button type="button" class="side-tab" data-tab="rec-series" role="tab" aria-selected="false">推薦系列</button>
-      <button type="button" class="side-tab" data-tab="bedtime" role="tab" aria-selected="false">短篇睡前讀物</button>
+      <button type="button" class="side-tab" data-tab="bedtime" role="tab" aria-selected="false">睡前讀物</button>
     </div>
     <ul class="recent" data-panel="recent">
       {recent.map(u => u.kind === 'group' ? (
@@ -120,13 +127,18 @@ const icons: Record<string, string> = {
         <span class="recent-date">{u.post.data.pubDate.getMonth() + 1}/{u.post.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
-    <ul class="recent" data-panel="bedtime" hidden>
-      {bedtimeRows.map((b: any) => (
-        <li><a href={b.href} title={`${b.name}・約 ${b.minutes} 分鐘`}>
-        <span class="recent-title"><CatIcon src={categoryIcons['睡前']} size={20} />{b.name}</span>
-        <span class="recent-date">{seriesDisplay[b.series] || b.series}・約{b.minutes}分</span></a></li>
-      ))}
-    </ul>
+    <div data-panel="bedtime" hidden>
+      {bedtimeGroups.map(g => (<>
+        <div class="bedtime-group-head">{g.label}</div>
+        <ul class="recent">
+          {g.rows.map((b: any) => (
+            <li><a href={b.href} title={`${b.name}・約 ${b.minutes} 分鐘`}>
+            <span class="recent-title"><CatIcon src={categoryIcons['睡前']} size={20} />{b.badges.map((t: string) => t === 'R18' ? <span class="r18-badge small">R18</span> : <span class="theme-badge small">{t}</span>)}{b.name}</span>
+            <span class="recent-date">約{b.minutes}分</span></a></li>
+          ))}
+        </ul>
+      </>))}
+    </div>
     <ul class="recent" data-panel="rec-series" hidden>
       {recSeriesRows.map(({ sub, href }) => (
         <li><a href={href}><span class="series-mini-icon" aria-hidden="true"><SeriesIcon name={sub} size={14} /></span>{seriesDisplay[sub] || sub}</a></li>
@@ -135,9 +147,9 @@ const icons: Record<string, string> = {
   </section>
   <section class="side-card">
     <div class="side-tabs" role="tablist" data-tab-group="browse">
-      <button type="button" class="side-tab is-active" data-tab="cats" role="tab" aria-selected="true">分類</button>
-      <button type="button" class="side-tab" data-tab="tags" role="tab" aria-selected="false">標籤</button>
-      <button type="button" class="side-tab" data-tab="archive" role="tab" aria-selected="false">歸檔</button>
+      <button type="button" class="side-tab is-active" data-tab="cats" role="tab" aria-selected="true"><svg class="side-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>分類</button>
+      <button type="button" class="side-tab" data-tab="tags" role="tab" aria-selected="false"><svg class="side-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4z"/><circle cx="7" cy="7" r="1.4" fill="currentColor" stroke="none"/></svg>標籤</button>
+      <button type="button" class="side-tab" data-tab="archive" role="tab" aria-selected="false"><svg class="side-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>歸檔</button>
     </div>
     <div data-panel="cats">
     <ul class="cat-list">

@@ -1,22 +1,35 @@
 ---
 import { catUrl, fmtYM, themeBadges, catIcon } from '../lib/blog';
-import { seriesBadge, seriesDisplay } from '../config';
+import { seriesBadge, seriesDisplay, volumeOrder, volumeLabelOverrides, volumeGroups } from '../config';
 import SeriesIcon from './SeriesIcon.astro';
 const { unit } = Astro.props;
 const { series, volume, name, status, date, posts, firstPost, latestPost } = unit;
 const ongoing = status === 'ongoing';
 const badge = seriesBadge[series];
-const cleanTitle = (t: string) => t.replace(/\s*\[R15\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
-const first = posts[0], last = posts[posts.length - 1];
+const cleanTitle = (t: string) => t.replace(/\s*\[(R15|R18)\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
 // 範圍標示只用 episodeLabel（episode 編號各系列不一致，不印 raw 區間）
 const labels = posts.map((p: any) => p.data.episodeLabel).filter((n: any) => typeof n === 'number');
 const range = labels.length === posts.length && Math.min(...labels) !== Math.max(...labels)
   ? `第 ${Math.min(...labels)}–${Math.max(...labels)} 話` : '';
 const themes = [...new Set(posts.flatMap((p: any) => themeBadges(p)))];
 const firstUrl = `/posts/${firstPost.id}/`;
+// 冊號依分類頁冊序（volumeOrder）：霧都的紅色惡靈=Vol.15；南都分篇用 overrides
+const volIdx = (volumeOrder[series] || []).indexOf(volume);
+let volLabel = volumeLabelOverrides[volume] || (volIdx >= 0 ? `Vol.${String(volIdx + 1).padStart(2, '0')}` : '');
+// 外傳/後傳編號依分類頁順序（琉 2026-12-24）：後傳01-05、南都外傳01-05、藍月外傳01-04…
+if (!volLabel) {
+  outer: for (const vg of volumeGroups[series] || []) {
+    for (let i = 0; i < vg.items.length; i++) {
+      const it = vg.items[i];
+      if (it.label === name && vg.group !== '委託') { volLabel = `${vg.group}${String(i + 1).padStart(2, '0')}`; break outer; }
+      const si = it.subs.findIndex((s: any) => s.label === name);
+      if (si >= 0 && it.label === '南都冒險譚外傳') { volLabel = `外傳${String(si + 1).padStart(2, '0')}`; break outer; }
+    }
+  }
+}
 ---
 <article class="post post-card update-card" style={badge ? `--series-c:${badge.color}` : ''}>
-  <h2 class="update-title-mobile">{seriesDisplay[series] || series}《{name}》</h2>
+  <h2 class="update-title-mobile">{seriesDisplay[series] || series}{volLabel ? ` ${volLabel}` : ''}《{name}》</h2>
   <div class="update-thumb-wrap">
     <img class="post-thumb cat-thumb" src={catIcon(series, volume, undefined, name)} alt="" loading="lazy" />
     <span class="thumb-overlay">
@@ -33,8 +46,7 @@ const firstUrl = `/posts/${firstPost.id}/`;
         ? <span class="update-count">更新中・已更新 {posts.length} 話・最新〈{cleanTitle(latestPost.data.title)}〉</span>
         : <span class="update-count">完結・全 {posts.length} 話{range ? `・${range}` : ''}</span>}
     </div>
-    <h2 class="update-title">{seriesDisplay[series] || series}《{name}》</h2>
-    <p class="update-range">{cleanTitle(first.data.title)} ～ {cleanTitle(last.data.title)}</p>
+    <h2 class="update-title">{seriesDisplay[series] || series}{volLabel ? ` ${volLabel}` : ''}《{name}》</h2>
     <div class="update-actions">
       {ongoing && <a class="update-btn is-primary is-small" href={`/posts/${latestPost.id}/`}><span class="btn-full">看最新話</span><span class="btn-short">最新話</span></a>}
       <a class="update-btn" href={firstUrl}><span class="btn-full">從第一話開始</span><span class="btn-short">第一話</span></a>

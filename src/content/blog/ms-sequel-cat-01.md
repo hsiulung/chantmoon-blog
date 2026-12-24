@@ -11,6 +11,7 @@ episode: 970
 volume: 後傳・貓的迷途
 r18: false
 unlisted: false
+heroImage: /covers/cover-cat.webp
 ---
 
 ## 01、藝術家與貓（卷一【迷途】）

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
 import { getCollection, render } from 'astro:content';
 import { assignIds, catParts, catUrl, displayTags, fmt, fmtFor, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
-import { article as articleCfg, protection, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../../config';
+import { article as articleCfg, articleFooter, categories as catCfg, protection, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 export async function getStaticPaths() {
   const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
@@ -73,6 +73,13 @@ const related = post.data.unlisted ? [] : all
   .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
   .slice(0, 3).map(r => r.p);
 const novel = isNovel(post);
+// 文章底共用模組：電子書/WIKI 取 novelSeries 每系列欄位，贊助取 articleFooter
+const seriesCfg: any = post.data.series ? (catCfg.novelSeries as any)[post.data.series] : null;
+const footerItems = [
+  { label: articleFooter.ebookLabel, href: seriesCfg?.ebook || '', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+  { label: articleFooter.sponsorLabel, href: articleFooter.sponsorUrl, icon: '<path d="M12 21s-7.5-4.6-9.8-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.8 12C19.5 16.4 12 21 12 21z"/>' },
+  { label: articleFooter.wikiLabel, href: seriesCfg?.wiki || '', icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
+].filter(i => i.href || articleFooter.showPlaceholders);
 const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
 const volLabel = volumeLabelOverrides[post.data.volume || ''] ? ` ${volumeLabelOverrides[post.data.volume || '']}` : volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
@@ -86,7 +93,7 @@ const searchChips = [
 const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]);
 ---
 <Base title={post.data.title} description={post.data.description} type="article" pagefind={!post.data.unlisted}
-  noindex={post.data.unlisted || (novel && protection.novelNoindex)}>
+  noindex={post.data.unlisted || (novel && protection.novelNoindex && post.data.volume !== '系列簡介')}>
 {post.data.r18 && (
 <div id="r18-gate" role="dialog" aria-label="年齡確認">
   <div class="r18-box">
@@ -267,6 +274,16 @@ window.__saveProgress(document.querySelector('article.body'));
 document.getElementById('random-end-btn').onclick=function(){
   var u=JSON.parse(this.dataset.urls);location.href=u[Math.floor(Math.random()*u.length)];};
 </script>)}
+{novel && articleFooter.enabled && footerItems.length > 0 && (
+  <nav class="article-footer-module" aria-label="電子書、贊助與 WIKI">
+    {footerItems.map(i => i.href ? (
+      <a class="afm-item" href={i.href} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={i.icon} />{i.label}
+      </a>) : (
+      <span class="afm-item is-placeholder" aria-disabled="true" title="連結準備中">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={i.icon} />{i.label}<small>準備中</small>
+      </span>))}
+  </nav>)}
 {related.length > 0 && (
   <section class="related" aria-label="相關文章">
     <h2 class="section-title">相關文章</h2>

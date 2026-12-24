@@ -8,7 +8,7 @@ tags:
 - 技術/blog
 - 主題/範例
 category: 技術/工具
-heroImage: /og.png
+heroImage: /og.webp
 ---
 
 # Markdown功能範例
@@ -51,7 +51,7 @@ https://chantmoon.loc.cc/
 
 ## 檔案內嵌
 
-![範例圖（點開燈箱）](/og.png)
+![範例圖（點開燈箱）](/og.webp)
 
 {%youtube dQw4w9WgXcQ%}
 

@@ -4,7 +4,7 @@ description: Gemini Web 產分類代表圖指令包（共用風格段＋17 分�
 pubDate: '2026-12-24'
 tags:
 - 技術/工具
-category: 技術與工具
+category: 技術/工具
 episode: 0
 r18: false
 unlisted: true
