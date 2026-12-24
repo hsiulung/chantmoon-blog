@@ -1,5 +1,5 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
 import { authorLinks, seriesIcons, seriesDisplay, showAuthorCard, recommendedSeries } from '../config';
@@ -19,7 +19,8 @@ const tagGroups = ['主題','CP','角色','技術','投資','生活'].map(name =
   return { name, path: name, count: node?.count || 0,
     children: node ? [...node.children.values()].map(c => [c.name, c.path, c.count] as [string,string,number]).sort((a,b) => b[2]-a[2]) : [] };
 });
-const recent = posts.slice(0, 5);
+// 右欄最新同步首頁分組（精簡版，最多 5 組）：同系列同冊同日多話併一列，連本次第一話
+const recent = groupUpdates(posts).slice(0, 5);
 // 小說系列第三層：本傳/外傳/後傳/系列簡介（依手填 tag 計數，連標籤頁）
 const partDefs = [['本篇','本傳'],['外篇','外傳'],['後傳','後傳'], ] as const;
 // 系列簡介：每系列一篇、無子分類，直連該篇
@@ -101,10 +102,14 @@ const icons: Record<string, string> = {
       <button type="button" class="side-tab" data-tab="rec-series" role="tab" aria-selected="false">推薦系列</button>
     </div>
     <ul class="recent" data-panel="recent">
-      {recent.map(p => (
-        <li><a href={`/posts/${p.id}/`} title={p.data.title}>
-        <span class="recent-title">{p.data.r18 && <span class="r18-badge small">R18</span>} {p.data.title}</span>
-        <span class="recent-date">{p.data.pubDate.getMonth() + 1}/{p.data.pubDate.getDate()}</span></a></li>
+      {recent.map(u => u.kind === 'group' ? (
+        <li><a href={`/posts/${u.posts[0].id}/`} title={`${u.series}《${u.name}》完結・全冊 ${u.posts.length} 話`}>
+        <span class="recent-title">{u.posts.some((p: any) => p.data.r18) && <span class="r18-badge small">R18</span>} {seriesDisplay[u.series] || u.series}《{u.name}》完結・全冊 {u.posts.length} 話</span>
+        <span class="recent-date">{u.date.getMonth() + 1}/{u.date.getDate()}</span></a></li>
+      ) : (
+        <li><a href={`/posts/${u.post.id}/`} title={u.post.data.title}>
+        <span class="recent-title">{u.post.data.r18 && <span class="r18-badge small">R18</span>} {u.post.data.title}</span>
+        <span class="recent-date">{u.post.data.pubDate.getMonth() + 1}/{u.post.data.pubDate.getDate()}</span></a></li>
       ))}
     </ul>
     <ul class="recent" data-panel="rec-series" hidden>

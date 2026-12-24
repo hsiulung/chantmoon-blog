@@ -1,9 +1,10 @@
 ---
 import HomeList from '../components/HomeList.astro';
-import { getPosts } from '../lib/blog';
+import { getPosts, groupUpdates } from '../lib/blog';
 import { list } from '../config';
 const all = (await getPosts()).sort((a, b) =>
   (Number(b.data.pinned) - Number(a.data.pinned)) || (b.data.pubDate.valueOf() - a.data.pubDate.valueOf()));
-const total = Math.max(1, Math.ceil(all.length / list.postsPerPage));
+const units = groupUpdates(all);
+const total = Math.max(1, Math.ceil(units.length / list.postsPerPage));
 ---
-<HomeList posts={all.slice(0, list.postsPerPage)} current={1} total={total} />
+<HomeList units={units.slice(0, list.postsPerPage)} current={1} total={total} />

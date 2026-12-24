@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="琉的大圖書館">
+<rect width="480" height="480" rx="36" fill="#17352c"/>
+<rect x="28" y="28" width="424" height="424" rx="26" fill="none" stroke="#b69a5c" stroke-width="3"/>
+<path d="M318 96a92 92 0 1 0 66 150A108 108 0 0 1 318 96z" fill="#e8d29a"/>
+<path d="M356 92l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="#b69a5c"/>
+<g fill="none" stroke="#f3ead2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M240 318c-34-26-78-34-124-24v104c46-10 90-2 124 24 34-26 78-34 124-24V294c-46-10-90-2-124 24z"/>
+<path d="M240 318v104"/>
+</g>
+<text x="240" y="448" text-anchor="middle" font-family="serif" font-size="30" letter-spacing="8" fill="#e8d29a">CHANTMOON</text>
+</svg>

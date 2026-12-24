@@ -1,17 +1,18 @@
 ---
 import HomeList from '../components/HomeList.astro';
-import { getPosts } from '../lib/blog';
+import { getPosts, groupUpdates } from '../lib/blog';
 import { list } from '../config';
 export async function getStaticPaths() {
   const all = (await getPosts()).sort((a, b) =>
     (Number(b.data.pinned) - Number(a.data.pinned)) || (b.data.pubDate.valueOf() - a.data.pubDate.valueOf()));
-  const total = Math.ceil(all.length / list.postsPerPage);
+  const units = groupUpdates(all);
+  const total = Math.ceil(units.length / list.postsPerPage);
   return Array.from({ length: Math.max(0, total - 1) }, (_, i) => {
     const page = i + 2;
     return { params: { page: String(page) },
-      props: { posts: all.slice((page - 1) * list.postsPerPage, page * list.postsPerPage), current: page, total } };
+      props: { units: units.slice((page - 1) * list.postsPerPage, page * list.postsPerPage), current: page, total } };
   });
 }
-const { posts, current, total } = Astro.props;
+const { units, current, total } = Astro.props;
 ---
-<HomeList posts={posts} current={current} total={total} />
+<HomeList units={units} current={current} total={total} />

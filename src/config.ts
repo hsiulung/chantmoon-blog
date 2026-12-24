@@ -37,6 +37,27 @@ export const footerAdminLinks = [
 ];
 
 export const recommendedSeries = ['藍月', '南都冒險譚', '獻給人偶的安魂曲']; // 右欄推薦系列 TAB（只放這 3 個，完整清單在系列目錄）
+// 已寫完的故事（2026-12-24 琉定判準）：最新文章用篇章整冊一卡呈現；不在名單的＝連載中，逐篇顯示。
+// name=卡片顯示名；titlePrefix 只收標題以此開頭者、titleNotPrefix 排除標題以此開頭者（同冊拆子篇章用）。
+export const completedStories: { series: string; volume: string; name: string; titlePrefix?: string; titleNotPrefix?: string }[] = [
+  { series: '藍月', volume: '罪詠 × 罪衍', name: '罪詠', titleNotPrefix: '罪衍' }, // 罪衍=後續短篇集未完，逐篇
+  // 候選（明顯整冊大部頭，待琉確認寫完再取消註解，不要自行全判）：
+  // { series: '藍月', volume: '混沌之子', name: '混沌之子' },
+  // { series: '藍月', volume: '不滅的龍', name: '不滅的龍' },
+  // { series: '藍月', volume: '滄雨的魔王陛下', name: '滄雨的魔王陛下' },
+  // { series: '藍月', volume: '掌心裡的暖陽', name: '掌心裡的暖陽' },
+  // { series: '藍月', volume: '黎明的號角', name: '黎明的號角' },
+  // { series: '藍月', volume: '遲暮的獅子', name: '遲暮的獅子' },
+  // { series: '藍月', volume: '奧羅拉的晨曦', name: '奧羅拉的晨曦' },
+  // { series: '藍月', volume: '深淵的凝視', name: '深淵的凝視' },
+  // { series: '藍月', volume: '群魔的盛宴', name: '群魔的盛宴' },
+  // { series: '藍月', volume: '霧都的紅色惡靈', name: '霧都的紅色惡靈' },
+  // { series: '南都冒險譚', volume: '遺失的聖劍', name: '遺失的聖劍' },
+  // { series: '坎提西諾爾', volume: '雪櫻 Out of Cage', name: '雪櫻 Out of Cage' },
+  // { series: '坎提西諾爾', volume: 'Canary 金絲雀', name: 'Canary 金絲雀' },
+  // { series: '費南伊連的新娘', volume: '海利王宮與毒茶篇', name: '海利王宮與毒茶篇' },
+  // { series: '冥王的契約渡鴉', volume: '現世契約與安農冥界篇', name: '現世契約與安農冥界篇' },
+];
 export const showAuthorCard = false; // 作者卡 on/off：true 顯示、false 隱藏（設計保留，改 true 即回復）
 // 作者卡社群連結（hover 顯示文字）：填 href 就自動套圖示，留空不顯示。
 // 可用 icon：threads / plurk / instagram / facebook / github / rss / mail

@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { articleId as idCfg, categories as catCfg, protection, cpTagNames } from '../config';
+import { articleId as idCfg, categories as catCfg, protection, cpTagNames, completedStories } from '../config';
 
 export const catParts = (c: string) => c.split('/').map(s => s.trim()).filter(Boolean);
 export const catUrl = (parts: string[]) => '/categories/' + parts.map(encodeURIComponent).join('/') + '/';
@@ -200,4 +200,38 @@ export function hasAggTag(p: any, group: string, label: string): boolean {
     if (!a || a.label !== label) return false;
     return group === '主題' ? true : a.group === group;
   });
+}
+
+// ---- 最新更新分組（2026-12-24 琉定判準：故事是否寫完）----
+// 寫完（config completedStories 名單）：整冊一卡，不分日期批次，全冊話數＋最新日期，
+// 卡片位置以全冊最新一篇在清單中的位置計。未完連載：逐篇顯示，不合併。
+// 非小說、系列簡介、置頂文照常單獨。episode 編號各系列不一致，不用它標範圍。
+export type UpdateUnit =
+  | { kind: 'single'; post: any }
+  | { kind: 'group'; series: string; volume: string; name: string; date: Date; posts: any[]; firstPost: any };
+// 冊內閱讀序：pubDate 升冪、episode 次序（與分類頁一致）
+const readingOrder = (a: any, b: any) =>
+  a.data.pubDate.valueOf() - b.data.pubDate.valueOf() ||
+  (a.data.episode - b.data.episode) || a.id.localeCompare(b.id);
+const completedOf = (p: any) => {
+  if (p.data.pinned || !p.data.series || !p.data.volume) return null;
+  if (catParts(p.data.category)[0] !== '小說') return null;
+  return completedStories.find(c => c.series === p.data.series && c.volume === p.data.volume
+    && (!c.titlePrefix || p.data.title.startsWith(c.titlePrefix))
+    && (!c.titleNotPrefix || !p.data.title.startsWith(c.titleNotPrefix))) || null;
+};
+export function groupUpdates(sorted: any[], all: any[] = sorted): UpdateUnit[] {
+  const units: UpdateUnit[] = [];
+  const emitted = new Set<string>();
+  for (const p of sorted) {
+    const c = completedOf(p);
+    if (!c) { units.push({ kind: 'single', post: p }); continue; }
+    const key = `${c.series}|${c.volume}|${c.name}`;
+    if (emitted.has(key)) continue;
+    emitted.add(key);
+    const posts = all.filter(x => completedOf(x) === c).sort(readingOrder);
+    units.push({ kind: 'group', series: c.series, volume: c.volume, name: c.name,
+      date: posts[posts.length - 1].data.pubDate, posts, firstPost: posts[0] });
+  }
+  return units;
 }

@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
+import UpdateCard from './UpdateCard.astro';
 import Pagination from './Pagination.astro';
-const { posts, current, total } = Astro.props;
+const { units, current, total } = Astro.props;
 ---
 <Base title="文章">
-{posts.map((p: any) => <PostCard post={p} />)}
+{units.map((u: any) => u.kind === 'group' ? <UpdateCard unit={u} /> : <PostCard post={u.post} />)}
 <Pagination current={current} total={total} />
 </Base>

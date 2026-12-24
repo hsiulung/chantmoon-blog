@@ -1,0 +1,46 @@
+---
+import { catUrl, fmt, themeBadges } from '../lib/blog';
+import { seriesBadge, seriesDisplay } from '../config';
+import SeriesIcon from './SeriesIcon.astro';
+const { unit } = Astro.props;
+const { series, volume, name, date, posts, firstPost } = unit;
+const badge = seriesBadge[series];
+const cleanTitle = (t: string) => t.replace(/\s*\[R15\]/g, '').replace(/[、，,\s]*未命名\s*$/, '');
+const first = posts[0], last = posts[posts.length - 1];
+// 範圍標示只用 episodeLabel（episode 編號各系列不一致，不印 raw 區間）
+const labels = posts.map((p: any) => p.data.episodeLabel).filter((n: any) => typeof n === 'number');
+const range = labels.length === posts.length && Math.min(...labels) !== Math.max(...labels)
+  ? `第 ${Math.min(...labels)}–${Math.max(...labels)} 話` : '';
+const themes = [...new Set(posts.flatMap((p: any) => themeBadges(p)))];
+const firstUrl = `/posts/${firstPost.id}/`;
+---
+<article class="post post-card update-card" style={badge ? `--series-c:${badge.color}` : ''}>
+  {badge
+    ? <div class="post-emblem" style={`background:${badge.color}`} aria-hidden="true"><SeriesIcon name={series} size={40} /><span>{badge.label}</span></div>
+    : <img class="post-thumb" src="/covers/default.svg" alt="" loading="lazy" />}
+  <div class="post-card-body">
+    <div class="meta">
+      {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', series])}><SeriesIcon name={series} size={13} /> {badge.label}</a>}
+      {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : t === 'R15' ? <span class="r15-badge">R15</span> : <span class="theme-badge">{t}</span>)}
+      <span>{fmt(date)}</span>
+      <span class="update-count">完結・全冊 {posts.length} 話{range ? `・${range}` : ''}</span>
+    </div>
+    <h2 class="update-title">{seriesDisplay[series] || series}《{name}》</h2>
+    <p class="update-range">{cleanTitle(first.data.title)} ～ {cleanTitle(last.data.title)}</p>
+    <div class="update-actions">
+      <a class="update-btn" href={firstUrl}>從第一話開始</a>
+      <a class="update-btn is-primary" href={firstUrl} data-continue-key={`${series}|${volume}`}>繼續閱讀</a>
+      <a class="update-btn" href={catUrl(['小說', series])}>看目錄</a>
+    </div>
+    <details class="update-list">
+      <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span>展開全冊 {posts.length} 話</summary>
+      <ul>
+        {posts.map((p: any) => (
+          <li><a href={`/posts/${p.id}/`}>{cleanTitle(p.data.title)}</a>
+          {themeBadges(p).includes('R18') && <span class="r18-badge small">R18</span>}
+          {themeBadges(p).includes('R15') && !themeBadges(p).includes('R18') && <span class="r15-badge small">R15</span>}</li>
+        ))}
+      </ul>
+    </details>
+  </div>
+</article>

@@ -1,5 +1,5 @@
 ---
-import { catParts, catUrl, fmt, shortVolume, tagUrl, tagLabel, themeBadges } from '../lib/blog';
+import { catParts, catUrl, fmt, shortVolume, themeBadges } from '../lib/blog';
 import { list, volumeOrder, seriesBadge, seriesIcons } from '../config';
 import SeriesIcon from './SeriesIcon.astro';
 const { post } = Astro.props;
@@ -10,7 +10,6 @@ const volLabel = volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
 const epLabel = post.data.episodeLabel ?? post.data.episode;
 const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
-const shortTag = (t: string) => { const l = tagLabel(t); return post.data.series && l.startsWith(post.data.series) && l.length > post.data.series.length ? l.slice(post.data.series.length) : l; };
 const themes = themeBadges(post);
 const path = `/posts/${post.id}/`;
 const isR15 = post.data.title.includes('R15') || themes.includes('R15');
@@ -24,8 +23,15 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
   {themes.includes('R18') && !post.data.title.includes('R18') && <span class="r18-badge small novel-r18">R18</span>}
 </article>
 ) : (
-<article class="post">
-{list.showThumbnail && post.data.heroImage && <img class="post-thumb" src={post.data.heroImage} alt="" loading="lazy" />}
+<article class="post post-card">
+{list.showThumbnail && post.data.heroImage ? (
+  <img class="post-thumb" src={post.data.heroImage} alt="" loading="lazy" />
+) : badge ? (
+  <div class="post-emblem" style={`background:${badge.color}`} aria-hidden="true"><SeriesIcon name={post.data.series} size={40} /><span>{badge.label}</span></div>
+) : (
+  <img class="post-thumb" src="/covers/default.svg" alt="" loading="lazy" />
+)}
+<div class="post-card-body">
 <div class="meta">
   {post.data.pinned && <span class="pin-badge"><svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-.4 1.6l-2.3.6-3.2 3.2.5 4.3a1 1 0 0 1-1.7.8L12 16.5l-5.2 5.2a1 1 0 0 1-1.4-1.4l5.2-5.2-1.3-1.6a1 1 0 0 1 .8-1.7l4.3.5 3.2-3.2.6-2.3A1 1 0 0 1 16 3z"/></svg> 置頂</span>}
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
@@ -36,7 +42,6 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
 </div>
 <h2><a href={path}>{post.data.title}</a></h2>
 <p>{post.data.description}</p>
-<div class="card-foot"><div class="tags">{post.data.tags.map((t: string) => <a class="tag" href={tagUrl(t)}>{shortTag(t)}</a>)}</div>
 </div>
 </article>
 )}
