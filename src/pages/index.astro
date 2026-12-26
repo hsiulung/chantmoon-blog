@@ -2,7 +2,7 @@
 import HomeList from '../components/HomeList.astro';
 import { getPosts, groupUpdates } from '../lib/blog';
 import { list } from '../config';
-const all = (await getPosts()).sort((a, b) =>
+const all = [...(await getPosts())].sort((a, b) =>
   (Number(b.data.pinned) - Number(a.data.pinned)) || (b.data.pubDate.valueOf() - a.data.pubDate.valueOf()));
 const units = groupUpdates(all);
 const total = Math.max(1, Math.ceil(units.length / list.postsPerPage));

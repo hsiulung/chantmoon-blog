@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { articleId as idCfg, categories as catCfg, protection, cpTagNames, completedStories, ongoingStories, volumeGroups, groupCardStatus, subCardItems, categoryIcons } from '../config';
+import { articleId as idCfg, categories as catCfg, protection, cpTagNames, completedStories, ongoingStories, volumeGroups, groupCardStatus, subCardItems, categoryIcons, volumeOrder } from '../config';
 
 // 分類 icon 判別（不用 TAG）：罪詠/後傳/外傳優先於系列，分類欄其次，Default 兜底
 export function catIcon(series?: string, volume?: string, category?: string, name?: string): string {
@@ -21,14 +21,19 @@ export function catIcon(series?: string, volume?: string, category?: string, nam
 export const catParts = (c: string) => c.split('/').map(s => s.trim()).filter(Boolean);
 export const catUrl = (parts: string[]) => '/categories/' + parts.map(encodeURIComponent).join('/') + '/';
 // 日期一律以台北時區為準（build 機 UTC 會讓 +08 午夜日期退一天/一年）
-const tzParts = (d: Date) => Object.fromEntries(
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' })
-    .formatToParts(d).map(p => [p.type, p.value]));
+// formatter 只建一次：每頁 Sidebar/archive 對每篇呼叫，逐次 new Intl 非常貴
+const tzFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });
+const tzParts = (d: Date) => Object.fromEntries(tzFormatter.formatToParts(d).map(p => [p.type, p.value]));
+const ymCache = new Map<number, { y: number; m: number }>();
 export const fmt = (d: Date) => { const p = tzParts(d); return `${p.year}/${Number(p.month)}/${Number(p.day)}`; };
 // 小說只顯示年月（琉 2026-12-24：不顯示詳細完成日期）
 export const fmtYM = (d: Date) => { const p = tzParts(d); return `${p.year}/${p.month}`; };
 export const fmtFor = (p: any) => catParts(p.data.category)[0] === '小說' ? fmtYM(p.data.pubDate) : fmt(p.data.pubDate);
-export const yearMonthTaipei = (d: Date) => { const p = tzParts(d); return { y: Number(p.year), m: Number(p.month) }; };
+export const yearMonthTaipei = (d: Date) => {
+  const k = d.valueOf(); let v = ymCache.get(k);
+  if (!v) { const p = tzParts(d); v = { y: Number(p.year), m: Number(p.month) }; ymCache.set(k, v); }
+  return v;
+};
 export const fmtDateTime = (d: Date) => d.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 
 // 文章編號：frontmatter 有 articleId 用它，否則依前綴內發布順序自動配號（舊文自動補號）
@@ -59,11 +64,37 @@ export function assignIds(posts: any[]) {
   return posts;
 }
 
-export async function getPosts() {
-  // unlisted 不公開文章不進任何列表面（首頁/分類/標籤/搜尋/RSS/側欄）
-  const posts = (await getCollection('blog')).filter(p => !p.data.unlisted && !p.data.draft);
-  assignIds(posts);
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+// ---- 全站資料模組級快取（2026-12-26 產頁優化）----
+// Base 每頁都渲染 Sidebar，舊版每頁重跑 getCollection/assignIds/排序與各彙總，
+// 1925 頁 × 全站 1700+ 篇重算 = 產頁主瓶頸。build 期間內容不變，快取一份共用。
+// 注意：回傳的是共用陣列，呼叫端排序請先 [...posts] 複製，勿原地 sort。
+// 只在 build 快取；dev 每次重算，改文章即時反映不用重啟
+const USE_CACHE = import.meta.env.PROD;
+let postsPromise: Promise<any[]> | null = null;
+export function getPosts(): Promise<any[]> {
+  if (!USE_CACHE || !postsPromise) postsPromise = (async () => {
+    // unlisted 不公開文章不進任何列表面（首頁/分類/標籤/搜尋/RSS/側欄）
+    const posts = (await getCollection('blog')).filter(p => !p.data.unlisted && !p.data.draft);
+    assignIds(posts);
+    return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  })();
+  return postsPromise;
+}
+let nonDraftPromise: Promise<any[]> | null = null;
+// 含 unlisted、排除 draft（文章頁 getStaticPaths/連續閱讀鏈用）
+export function getNonDraftPosts(): Promise<any[]> {
+  if (!USE_CACHE || !nonDraftPromise) nonDraftPromise = (async () => {
+    const posts = (await getCollection('blog')).filter(p => !p.data.draft);
+    return assignIds(posts);
+  })();
+  return nonDraftPromise;
+}
+let publicAscPromise: Promise<any[]> | null = null;
+// 公開文章日期升冪（文章頁前後篇/related 用）
+export function getPublicAsc(): Promise<any[]> {
+  if (!USE_CACHE || !publicAscPromise) publicAscPromise = getPosts().then(posts =>
+    [...posts].sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id)));
+  return publicAscPromise;
 }
 // 主題提醒徽章：BL/GL/BG/R18（取自 主題 tag，R18 另看 r18 欄位）
 export function themeBadges(p: any): string[] {
@@ -90,6 +121,7 @@ export const isNovel = (p: any) =>
   protection.novelNoindex && protection.novelCategories.includes(catParts(p.data.category)[0]);
 
 export function sortForCategory(posts: any[], top: string) {
+  if (top === '小說') return [...posts].sort(readingOrder);
   const dir = catCfg.sort[top] === 'asc' ? 1 : -1;
   return [...posts].sort((a, b) =>
     dir * (a.data.pubDate.valueOf() - b.data.pubDate.valueOf()) ||
@@ -97,7 +129,13 @@ export function sortForCategory(posts: any[], top: string) {
 }
 
 export const seriesOrder = ['藍月', '南都冒險譚', '獻給人偶的安魂曲', '坎提西諾爾', '費南伊連的新娘', '冥王的契約渡鴉', '二次創作', '早期作品'];
+const categoryTreeCache = new WeakMap<any[], ReturnType<typeof buildCategoryTree>>();
 export function categoryTree(posts: any[]) {
+  let v = categoryTreeCache.get(posts);
+  if (!v) { v = buildCategoryTree(posts); categoryTreeCache.set(posts, v); }
+  return v;
+}
+function buildCategoryTree(posts: any[]) {
   const tree = new Map<string, { count: number; subs: Map<string, number> }>();
   for (const p of posts) {
     const [top, sub] = catParts(p.data.category);
@@ -125,6 +163,14 @@ export function wordCount(body: string) {
 export function readingMinutes(body: string) {
   return Math.max(1, Math.ceil(wordCount(body) / 400));
 }
+// 以文章物件為鍵快取字數（Sidebar 睡前讀物/分類頁每頁重算全文 regex）
+const wcCache = new WeakMap<object, number>();
+export function wordCountOf(p: any): number {
+  let v = wcCache.get(p);
+  if (v === undefined) { v = wordCount(p.body || ''); wcCache.set(p, v); }
+  return v;
+}
+export const readingMinutesOf = (p: any) => Math.max(1, Math.ceil(wordCountOf(p) / 400));
 
 // ---- 標籤母子階層 ----
 import { tagHierarchy } from '../config';
@@ -160,7 +206,13 @@ export function tagAncestors(p: any): Set<string> {
 export const hasTag = (p: any, tag: string) => tagAncestors(p).has(tag);
 // 標籤樹：母→子→孫，count 為含子標籤的文章數；順序依 config tagHierarchy
 export type TagNode = { name: string; path: string; count: number; children: Map<string, TagNode> };
+const tagTreeCache = new WeakMap<any[], TagNode[]>();
 export function tagTree(posts: any[]): TagNode[] {
+  let v = tagTreeCache.get(posts);
+  if (!v) { v = buildTagTree(posts); tagTreeCache.set(posts, v); }
+  return v;
+}
+function buildTagTree(posts: any[]): TagNode[] {
   const roots = new Map<string, TagNode>();
   const ensure = (map: Map<string, TagNode>, name: string, path: string) => {
     if (!map.has(name)) map.set(name, { name, path, count: 0, children: new Map() });
@@ -201,7 +253,15 @@ export function aggTagOf(tag: string): { group: AggGroup; label: string } | null
   return null;
 }
 // 彙總計數：跨系列同名合併、一篇只算一次；children 依篇數排序
+const aggCache = new WeakMap<any[], Map<AggGroup, ReturnType<typeof buildAggTagGroup>>>();
 export function aggTagGroup(posts: any[], group: AggGroup) {
+  let m = aggCache.get(posts);
+  if (!m) { m = new Map(); aggCache.set(posts, m); }
+  let v = m.get(group);
+  if (!v) { v = buildAggTagGroup(posts, group); m.set(group, v); }
+  return v;
+}
+function buildAggTagGroup(posts: any[], group: AggGroup) {
   const counts = new Map<string, number>();
   let total = 0;
   for (const p of posts) {
@@ -234,19 +294,55 @@ export function hasAggTag(p: any, group: string, label: string): boolean {
 export type UpdateUnit =
   | { kind: 'single'; post: any }
   | { kind: 'group'; series: string; volume: string; name: string; status: 'completed' | 'ongoing'; date: Date; posts: any[]; firstPost: any; latestPost: any };
-// 冊內閱讀序：pubDate 升冪、episode 次序（與分類頁一致）
-const readingOrder = (a: any, b: any) =>
-  a.data.pubDate.valueOf() - b.data.pubDate.valueOf() ||
-  (a.data.episode - b.data.episode) || a.id.localeCompare(b.id);
+// 閱讀序（2026-12-26 琉：楔子要算第一章、下一卷跳該卷第一話）：
+// 冊序（volumeOrder 本傳 → volumeGroups 子篇章劃分序）→ 楔子/序章/前言/第0話優先
+// → episode → pubDate。不再以 pubDate 為主（補登/改版日期會把楔子與話序打亂）。
+const volumeRank = new Map<string, number>();
+for (const [series, vols] of Object.entries(volumeOrder))
+  vols.forEach((v, i) => volumeRank.set(series + '|' + v, i));
+for (const [series, vgs] of Object.entries(volumeGroups)) {
+  let i = 100;
+  for (const vg of vgs) for (const it of vg.items) for (const sub of it.subs)
+    for (const v of (sub.match || [])) if (!volumeRank.has(series + '|' + v)) volumeRank.set(series + '|' + v, i++);
+}
+// 前言篇（2026-12-26 琉：前言隱藏）：分類頁章節列不列、文章 meta 不標；閱讀序/上下篇保留不刪文
+export const isPreface = (p: any) => /^前言/.test(p.data.title || '');
+export const isPrologue = (p: any) =>
+  (p.data.episode ?? 99) <= 0 || /^(楔子|序章|前言|第0話|第０話)/.test(p.data.title || '')
+  || /(楔子[、，,]|・序章)/.test(p.data.title || ''); // 不含「序幕」：如《選舉的序幕》是正篇話名
+// 子篇章序：罪衍第四篇的楔子只該排該篇第一，不可跳到整冊最前，故先比子篇章 rank
+const subRankList: { series: string; sub: any; rank: number }[] = [];
+for (const [series, vgs] of Object.entries(volumeGroups)) {
+  let i = 100;
+  for (const vg of vgs) for (const it of vg.items) for (const sub of it.subs)
+    subRankList.push({ series, sub, rank: i++ });
+}
+const postRankCache = new WeakMap<object, number>();
+const postRank = (p: any): number => {
+  let v = postRankCache.get(p);
+  if (v === undefined) {
+    const hit = subRankList.find(x => x.series === p.data.series && subMatch(x.sub, p));
+    v = hit ? hit.rank : (volumeRank.get(p.data.series + '|' + p.data.volume) ?? 999);
+    postRankCache.set(p, v);
+  }
+  return v;
+};
+export const readingOrder = (a: any, b: any) =>
+  postRank(a) - postRank(b) ||
+  (isPrologue(a) ? 0 : 1) - (isPrologue(b) ? 0 : 1) ||
+  ((a.data.episode ?? 9999) - (b.data.episode ?? 9999)) ||
+  a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id);
 // 判別共用分類頁 volumeGroups 劃分（錯也錯得一致），不用 TAG；
 // config completedStories/ongoingStories 只補狀態與分類頁沒有的例外（罪詠全算、神代完結、黑街更新中）。
 type StoryEntry = { series: string; volume: string; name: string; subs?: any[] };
+const regexCache = new Map<string, RegExp>();
+const re = (src: string) => { let r = regexCache.get(src); if (!r) { r = new RegExp(src); regexCache.set(src, r); } return r; };
 const subMatch = (sub: any, p: any) =>
   (!sub.match || sub.match.includes(p.data.volume)) &&
   (!sub.titlePrefix || p.data.title.startsWith(sub.titlePrefix)) &&
   (!sub.excludeTitlePrefix || !p.data.title.startsWith(sub.excludeTitlePrefix)) &&
-  (!sub.excludeTitleRegex || !new RegExp(sub.excludeTitleRegex).test(p.data.title)) &&
-  (!sub.titleRegex || new RegExp(sub.titleRegex).test(p.data.title)) &&
+  (!sub.excludeTitleRegex || !re(sub.excludeTitleRegex).test(p.data.title)) &&
+  (!sub.titleRegex || re(sub.titleRegex).test(p.data.title)) &&
   (sub.match || sub.titlePrefix || sub.titleRegex);
 // 分類頁劃分衍生的卡：subCardItems 以子篇章為一卡，其餘 item 整組一卡
 const derivedStories: { entry: StoryEntry; status: 'completed' | 'ongoing' }[] = [];
@@ -263,7 +359,16 @@ for (const [series, vgs] of Object.entries(volumeGroups)) {
     }
   }
 }
-const storyOf = (p: any) => {
+type StoryHit = { entry: StoryEntry; status: 'completed' | 'ongoing' } | null;
+const storyCache = new WeakMap<object, StoryHit>();
+const storyOf = (p: any): StoryHit => {
+  const hit = storyCache.get(p);
+  if (hit !== undefined) return hit;
+  const v = computeStoryOf(p);
+  storyCache.set(p, v);
+  return v;
+};
+const computeStoryOf = (p: any): StoryHit => {
   if (p.data.pinned || !p.data.series || !p.data.volume) return null;
   if (catParts(p.data.category)[0] !== '小說') return null;
   const match = (c: any) => c.series === p.data.series && c.volume === p.data.volume
@@ -276,20 +381,56 @@ const storyOf = (p: any) => {
   return derivedStories.find(d => d.entry.series === p.data.series
     && d.entry.subs!.some(sub => subMatch(sub, p))) || null;
 };
+const groupCache = new WeakMap<any[], { all: any[]; units: UpdateUnit[] }>();
 export function groupUpdates(sorted: any[], all: any[] = sorted): UpdateUnit[] {
+  const cached = groupCache.get(sorted);
+  if (cached && cached.all === all) return cached.units;
+  // 一趟先把每篇歸到故事卡（舊版每張卡 all.filter 重跑 storyOf，O(卡數×篇數)/頁）
+  const byEntry = new Map<StoryEntry, any[]>();
+  for (const x of all) {
+    const st = storyOf(x);
+    if (!st) continue;
+    const arr = byEntry.get(st.entry);
+    if (arr) arr.push(x); else byEntry.set(st.entry, [x]);
+  }
+  for (const arr of byEntry.values()) arr.sort(readingOrder);
   const units: UpdateUnit[] = [];
-  const emitted = new Set<string>();
+  const emitted = new Set<StoryEntry>();
   for (const p of sorted) {
     const st = storyOf(p);
     if (!st) { units.push({ kind: 'single', post: p }); continue; }
     const c = st.entry;
-    const key = `${c.series}|${c.volume}|${c.name}`;
-    if (emitted.has(key)) continue;
-    emitted.add(key);
-    const posts = all.filter(x => storyOf(x)?.entry === c).sort(readingOrder);
+    if (emitted.has(c)) continue;
+    emitted.add(c);
+    const posts = byEntry.get(c) || [p];
     const latest = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.data.episode - a.data.episode)[0];
     units.push({ kind: 'group', series: c.series, volume: c.volume, name: c.name, status: st.status,
       date: latest.data.pubDate, posts, firstPost: posts[0], latestPost: latest });
   }
+  groupCache.set(sorted, { all, units });
   return units;
+}
+
+// ---- 相關文章（文章頁每頁全站掃描改索引＋快取）----
+const relatedCache = new WeakMap<any[], Map<string, any[]>>();
+export function relatedPosts(post: any, all: any[]): any[] {
+  let m = relatedCache.get(all);
+  if (!m) { m = new Map(); relatedCache.set(all, m); }
+  let v = m.get(post.id);
+  if (v) return v;
+  const myTags = new Set(post.data.tags);
+  const top = catParts(post.data.category)[0];
+  v = all
+    .filter(p => p.id !== post.id)
+    .map(p => {
+      const sharedTags = p.data.tags.filter((t: string) => myTags.has(t)).length;
+      const sameCat = p.data.category === post.data.category ? 2
+        : catParts(p.data.category)[0] === top ? 1 : 0;
+      return { p, score: sharedTags * 2 + sameCat };
+    })
+    .filter(r => r.score > 0)
+    .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+    .slice(0, 3).map(r => r.p);
+  m.set(post.id, v);
+  return v;
 }

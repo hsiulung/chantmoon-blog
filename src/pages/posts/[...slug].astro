@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Waline from '../../components/Waline.astro';
-import { getCollection, render } from 'astro:content';
-import { assignIds, catParts, catUrl, displayTags, fmt, fmtFor, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes } from '../../lib/blog';
+import { render } from 'astro:content';
+import { getNonDraftPosts, getPublicAsc, relatedPosts, catParts, catUrl, displayTags, fmt, fmtFor, fmtDateTime, isNovel, tagUrl, tagLabel, shortVolume, themeBadges, wordCount, readingMinutes, readingOrder, isPrologue, isPreface } from '../../lib/blog';
 import { article as articleCfg, articleFooter, categories as catCfg, protection, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
+import TtsReader from '../../components/TtsReader.astro';
 export async function getStaticPaths() {
-  const posts = assignIds((await getCollection('blog')).filter(p => !p.data.draft));
+  const posts = await getNonDraftPosts();
   return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
 }
 const { post } = Astro.props;
@@ -26,9 +27,7 @@ const toc = headings.filter(h => (h.depth === 2 || h.depth === 3) && h.text.trim
     return { ...h, num: '', label: text };
   });
 
-const all = assignIds(await getCollection('blog'))
-  .filter(p => !p.data.unlisted && !p.data.draft)
-  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const all = await getPublicAsc();
 const idx = all.findIndex(p => p.id === post.id);
 // 系列前後篇：本傳冊（volumeOrder 內）跨冊連續；外傳/後傳以同 volume 為一組依話數，避免與本傳話數相撞
 const inMainVolumes = post.data.series && post.data.volume
@@ -40,7 +39,7 @@ const seriesPosts = post.data.series
         ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
         : isSequel ? (p.data.volume || '').includes('後傳')
         : p.data.volume === post.data.volume))
-      .sort((a, b) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id))
+      .sort(readingOrder)
   : null;
 const sIdx = seriesPosts ? seriesPosts.findIndex(p => p.id === post.id) : -1;
 const prev = post.data.unlisted ? null : seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
@@ -48,30 +47,19 @@ const next = post.data.unlisted ? null : seriesPosts ? (sIdx < seriesPosts.lengt
   : (idx < all.length - 1 ? all[idx + 1] : null);
 // 連續閱讀下一篇（含 unlisted，如 R18 話，避免閱讀中斷；draft 不產生頁面故排除）
 const chainPosts = post.data.series
-  ? assignIds(await getCollection('blog')).filter(p => !p.data.draft && p.data.series === post.data.series
+  ? (await getNonDraftPosts()).filter(p => p.data.series === post.data.series
       && (inMainVolumes
         ? (volumeOrder[post.data.series] || []).includes(p.data.volume || '')
         : isSequel ? (p.data.volume || '').includes('後傳')
         : p.data.volume === post.data.volume))
-      .sort((a, b) => a.data.episode - b.data.episode || a.id.localeCompare(b.id))
+      .sort(readingOrder)
   : [];
 const chainIdx = chainPosts.findIndex(p => p.id === post.id);
 const chainNext = chainIdx >= 0 && chainIdx < chainPosts.length - 1 ? chainPosts[chainIdx + 1] : null;
 const prevLabel = seriesPosts ? '← 上一話' : '← 上一篇';
 const nextLabel = seriesPosts ? '下一話 →' : '下一篇 →';
 
-const myTags = new Set(post.data.tags);
-const related = post.data.unlisted ? [] : all
-  .filter(p => p.id !== post.id)
-  .map(p => {
-    const sharedTags = p.data.tags.filter(t => myTags.has(t)).length;
-    const sameCat = p.data.category === post.data.category ? 2
-      : catParts(p.data.category)[0] === parts[0] ? 1 : 0;
-    return { p, score: sharedTags * 2 + sameCat };
-  })
-  .filter(r => r.score > 0)
-  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
-  .slice(0, 3).map(r => r.p);
+const related = post.data.unlisted ? [] : relatedPosts(post, all);
 const novel = isNovel(post);
 // 文章底共用模組：電子書/WIKI 取 novelSeries 每系列欄位，贊助取 articleFooter
 const seriesCfg: any = post.data.series ? (catCfg.novelSeries as any)[post.data.series] : null;
@@ -83,7 +71,7 @@ const footerItems = [
 const volIdx = post.data.series && post.data.volume ? (volumeOrder[post.data.series] || []).indexOf(post.data.volume) : -1;
 const volLabel = volumeLabelOverrides[post.data.volume || ''] ? ` ${volumeLabelOverrides[post.data.volume || '']}` : volIdx >= 0 ? ` Vol.${volIdx + 1}` : '';
 const badge = post.data.series ? seriesBadge[post.data.series] : null;
-const epLabel = post.data.episodeLabel ?? post.data.episode;
+const epLabel = isPreface(post) ? null : (post.data.episodeLabel ?? (isPrologue(post) ? '楔子' : post.data.episode));
 const seriesVol = post.data.volume ? `${post.data.volume}${volLabel}` : '';
 const searchChips = [
   ...(post.data.volume === '系列簡介' ? ['系列簡介'] : []),
@@ -91,6 +79,12 @@ const searchChips = [
   ...themeBadges(post).filter(t => ['BG','BL','GL','R18'].includes(t)),
 ];
 const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]);
+// Pagefind 只索引標題/tag/簡介：小說全文不索引（系列簡介頁例外，開放收錄全文）；非小說維持全文索引
+const pfNovel = novel && post.data.volume !== '系列簡介' && !post.data.unlisted;
+const pfIndexText = pfNovel
+  ? [post.data.title, post.data.description, post.data.series, post.data.volume, post.data.category,
+     ...post.data.tags, ...displayTags(post).map((t: string) => tagLabel(t))].filter(Boolean).join(' ')
+  : '';
 ---
 <Base title={post.data.title} description={post.data.description} type="article" pagefind={!post.data.unlisted}
   noindex={post.data.unlisted || (novel && protection.novelNoindex && post.data.volume !== '系列簡介')}>
@@ -125,17 +119,19 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
 {!post.data.unlisted && searchChips.map(c => <span hidden data-pagefind-filter={`chip:${c}`}></span>)}
 {!post.data.unlisted && <span hidden data-pagefind-meta={`date:${fmt(post.data.pubDate)}`}></span>}
 {!post.data.unlisted && <span hidden data-pagefind-meta={`category:${post.data.category}`}></span>}
+{pfNovel && <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{pfIndexText}</span>}
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
   <span>{fmtFor(post)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
-  {seriesVol && <span class="meta-vol">· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
+  {seriesVol && <span class="meta-vol">· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? (epLabel === '楔子' ? ' 楔子' : ` 第${epLabel}話`) : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
 <h1>{post.data.title}</h1>
+{novel && <TtsReader />}
 {articleCfg.toc && toc.length > 1 && (
-  <nav class="toc" aria-label="目錄">
+  <nav class="toc" aria-label="目錄" data-pagefind-ignore={pfNovel ? true : undefined}>
     <div class="toc-head">
       <p class="toc-title">目錄</p>
       <button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="true" aria-label="收合目錄" title="收合目錄">
@@ -144,7 +140,7 @@ const noCopy = protection.noCopy && protection.novelCategories.includes(parts[0]
     </div>
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}>{h.num && <span class="toc-num">{h.num}</span>}<span class="toc-label">{h.label}</span></a></li>)}</ul>
   </nav>)}
-<Content />
+{pfNovel ? <div data-pagefind-ignore><Content /></div> : <Content />}
 <script is:inline>
 (function(){
   // TOC 收合/展開：狀態存 localStorage，收合後內文變寬（CSS 依 html[data-toc]）

@@ -1,5 +1,5 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutes, themeBadges, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
+import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutesOf, themeBadges, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
 import CatIcon from './CatIcon.astro';
@@ -54,7 +54,7 @@ const bedtimeRows = bedtimeStories.map(b => {
   const ps = posts.filter(p => p.data.series === b.series && p.data.title.startsWith(b.titlePrefix))
     .sort((a, c) => a.data.episode - c.data.episode);
   return ps.length ? { ...b, href: `/posts/${ps[0].id}/`,
-    minutes: ps.reduce((n, p) => n + readingMinutes(p.body || ''), 0),
+    minutes: ps.reduce((n, p) => n + readingMinutesOf(p), 0),
     badges: [...new Set(ps.flatMap(p => themeBadges(p)))] } : null;
 }).filter(Boolean) as any[];
 const bedtimeGroups = [

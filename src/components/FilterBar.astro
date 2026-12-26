@@ -4,7 +4,7 @@ const chips = ['系列簡介', 'CP', 'BG', 'BL', 'GL', 'R18'];
 <div class="filter-panel" id="filter-panel" hidden>
   <div class="filter-head"><span>搜尋</span><span class="filter-actions"><button id="f-clear" type="button">清除全部</button><button id="f-close" type="button" aria-label="關閉搜尋">✕ 關閉</button></span></div>
   <div class="filter-bar">
-    <input id="f-q" type="search" placeholder="搜尋標題、內文、標籤…" aria-label="關鍵字搜尋" />
+    <input id="f-q" type="search" placeholder="搜尋標題、簡介、標籤…" aria-label="關鍵字搜尋" />
   </div>
   <div class="tag-chips" aria-label="快速篩選">
     {chips.map(c => <button class="tag-chip" type="button" data-chip={c}>{c}</button>)}

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import SeriesIcon from '../../components/SeriesIcon.astro';
-import { getPosts, catParts, catUrl, sortForCategory, seriesOrder, wordCount, themeBadges } from '../../lib/blog';
+import { getPosts, catParts, catUrl, sortForCategory, seriesOrder, readingOrder, wordCount, themeBadges, isPreface } from '../../lib/blog';
 import { categories as catCfg, protection, volumeOrder, seriesBadge, seriesIcons, volumeGroups, volumeLabelOverrides } from '../../config';
 const lengthClass = (tag?: string) => tag === '委託' ? 'is-commission' : tag === '長篇' ? 'is-long' : tag === '中長篇' ? 'is-mlong' : tag === '中篇' ? 'is-medium' : 'is-short';
 export async function getStaticPaths() {
@@ -41,7 +41,7 @@ const seriesNames = [...new Set(posts.map((p: any) => p.data.series || parts[1] 
   });
 const volumesOf = (name: string) => {
   const ps = posts.filter((p: any) => (p.data.series || parts[1] || '未分系列') === name)
-    .sort((a: any, b: any) => a.data.episode - b.data.episode || a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+    .sort(readingOrder);
   const vols = new Map<string, any[]>();
   for (const p of ps) {
     const v = p.data.volume || '';
@@ -156,10 +156,10 @@ const groupsOf = (name: string) => {
             {it.subs ? it.subs.map((s, si) => (
               <details class="volume sub-volume" data-progress-key={`${name}|${s.raw}`}>
                 <summary><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></span><span class="vol-label">{si + 1}. {s.label}</span>{s.badges.map(b => b === 'R18' ? <span class="r18-badge small">R18</span> : b === 'R15' ? <span class="r15-badge small">R15</span> : <span class="theme-badge small">{b}</span>)}{s.cp && <span class="cp-note">CP：{s.cp}</span>}<span class="group-count">{s.posts.length} 話・看完{fmtMins(minsOf(s.posts))}</span><span class="last-read-chip" hidden></span></summary>
-                <ul class="chapter-list">{s.posts.map((p: any) => (
+                <ul class="chapter-list">{s.posts.filter((p: any) => !isPreface(p)).map((p: any) => (
                   <li><a href={`/posts/${p.id}/`} data-post-url={`/posts/${p.id}/`}>{epTitle(p, s)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && !p.data.title.includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
                 </ul>
-              </details>)) : <ul class="chapter-list">{it.posts.map((p: any) => (
+              </details>)) : <ul class="chapter-list">{it.posts.filter((p: any) => !isPreface(p)).map((p: any) => (
               <li><a href={`/posts/${p.id}/`} data-post-url={`/posts/${p.id}/`}>{epTitle(p, it)}</a><span class="chapter-meta">{themeBadges(p).includes('R18') && !p.data.title.includes('R18') && <span class="r18-badge small">R18</span>}{themeBadges(p).includes('R15') && !p.data.title.includes('R15') && <span class="r15-badge small">R15</span>}<span class="group-count">{fmtMins(minsOf([p]))}</span></span></li>))}
             </ul>}
           </details>))}

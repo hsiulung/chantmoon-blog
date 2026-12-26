@@ -1,0 +1,326 @@
+---
+// 唸故事：瀏覽器內建語音（speechSynthesis），免費零伺服器成本。
+// 播放器外觀仿 APlayer 固定左下＋播放清單（2026-12-26 琉定）；
+// APlayer/Plyr 需音檔來源、套件較重且 TTS 用不上其播放核心，故仿外觀自寫輕量版零依賴。
+// 逐段朗讀＋高亮捲動、一話完自動接下一話（data-next-url）、睡眠定時、段落進度續唸。
+---
+<button class="tts-fab" id="tts-fab" type="button" aria-label="開啟唸故事播放器" aria-expanded="false" title="唸故事">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+</button>
+<div class="tts-player" id="tts-player" hidden aria-label="唸故事播放器">
+  <div class="tts-head">
+    <span class="tts-cover" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+    </span>
+    <span class="tts-meta">
+      <span class="tts-title" id="tts-title">唸故事</span>
+      <span class="tts-status" id="tts-status" aria-live="polite"></span>
+    </span>
+    <button class="tts-btn tts-play" id="tts-play" type="button" aria-label="播放或暫停" title="播放／暫停">▶</button>
+    <button class="tts-btn" id="tts-stop" type="button" aria-label="停止" title="停止">■</button>
+    <button class="tts-btn tts-close" id="tts-close" type="button" aria-label="關閉播放器" title="關閉">✕</button>
+  </div>
+  <div class="tts-controls">
+    <select id="tts-rate" aria-label="語速" title="語速">
+      <option value="0.8">0.8×</option><option value="0.9">0.9×</option>
+      <option value="1" selected>1.0×</option><option value="1.1">1.1×</option>
+      <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+    </select>
+    <select id="tts-voice" aria-label="朗讀聲音" title="聲音（裝置繁中優先）"></select>
+    <select id="tts-sleep" aria-label="睡眠定時" title="睡眠定時">
+      <option value="0" selected>定時關</option><option value="15">15分</option>
+      <option value="30">30分</option><option value="60">60分</option>
+    </select>
+  </div>
+  <ol class="tts-list" id="tts-list" aria-label="段落播放清單"></ol>
+</div>
+<style>
+  .tts-fab {
+    position: fixed; left: 14px; bottom: 14px; z-index: 60;
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center;
+    border: 1px solid var(--border, #c9b98a);
+    background: var(--panel, #fffdf6); color: var(--ink, inherit);
+    box-shadow: 0 4px 16px rgba(0,0,0,.18); opacity: .92;
+  }
+  .tts-fab:hover, .tts-fab:focus-visible { border-color: #b8860b; opacity: 1; }
+  .tts-player {
+    position: fixed; left: 14px; bottom: 14px; z-index: 61;
+    width: min(340px, calc(100vw - 28px));
+    border: 1px solid var(--border, #c9b98a); border-radius: 12px;
+    background: var(--panel, #fffdf6); color: var(--ink, inherit);
+    box-shadow: 0 10px 32px rgba(0,0,0,.25); font-size: .82rem; overflow: hidden;
+  }
+  .tts-head { display: flex; align-items: center; gap: .45rem; padding: .55rem .6rem .35rem; }
+  .tts-cover {
+    flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center;
+    background: color-mix(in srgb, #d4af37 18%, transparent); color: #b8860b;
+  }
+  .tts-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tts-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tts-status { opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .76rem; }
+  .tts-btn {
+    flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    border: 1px solid var(--border, #c9b98a); background: transparent;
+    color: inherit; font: inherit; font-size: .8rem; cursor: pointer; line-height: 1;
+  }
+  .tts-play { width: 38px; height: 38px; border-color: #b8860b; color: #b8860b; }
+  .tts-btn:hover, .tts-btn:focus-visible { border-color: #b8860b; }
+  .tts-controls { display: flex; gap: .4rem; padding: .15rem .6rem .5rem; }
+  .tts-controls select {
+    height: 30px; min-width: 0; border-radius: 6px; padding: 0 .3rem;
+    border: 1px solid var(--border, #c9b98a); background: transparent;
+    color: inherit; font: inherit; font-size: .82rem;
+  }
+  #tts-voice { flex: 1; }
+  .tts-list {
+    margin: 0; padding: .25rem 0; list-style: none;
+    max-height: 168px; overflow-y: auto;
+    border-top: 1px solid color-mix(in srgb, var(--border, #c9b98a) 55%, transparent);
+  }
+  .tts-list li {
+    padding: .32rem .7rem; cursor: pointer; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; opacity: .82;
+  }
+  .tts-list li:hover { background: color-mix(in srgb, #d4af37 12%, transparent); }
+  .tts-list li.tts-item-current { opacity: 1; font-weight: 600; color: #b8860b;
+    background: color-mix(in srgb, #d4af37 16%, transparent); }
+  .tts-list .tts-item-num { opacity: .55; margin-right: .45rem; font-size: .74rem; }
+  :global(.tts-current) {
+    background: color-mix(in srgb, #d4af37 22%, transparent);
+    border-radius: 6px; transition: background 0.3s;
+  }
+  @media (max-width: 640px) {
+    .tts-fab { left: 10px; bottom: 10px; width: 42px; height: 42px; }
+    /* 手機：固定底部全寬 bottom sheet（2026-12-26 琉），桌面維持左下 */
+    .tts-player {
+      left: 0; right: 0; bottom: 0; width: 100%;
+      border-left: 0; border-right: 0; border-bottom: 0;
+      border-radius: 16px 16px 0 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .tts-list { max-height: 132px; }
+  }
+</style>
+<script is:inline>
+(function () {
+  var fab = document.getElementById('tts-fab');
+  var player = document.getElementById('tts-player');
+  if (!fab || !player) return;
+  var playBtn = document.getElementById('tts-play');
+  if (!('speechSynthesis' in window)) {
+    fab.title = '唸故事（此瀏覽器不支援語音）';
+    fab.disabled = true;
+    return;
+  }
+  var stopBtn = document.getElementById('tts-stop');
+  var closeBtn = document.getElementById('tts-close');
+  var statusEl = document.getElementById('tts-status');
+  var titleEl = document.getElementById('tts-title');
+  var listEl = document.getElementById('tts-list');
+  var voiceSel = document.getElementById('tts-voice');
+  var rateSel = document.getElementById('tts-rate');
+  var sleepSel = document.getElementById('tts-sleep');
+  var art = document.querySelector('article.body');
+  var path = art ? art.dataset.path : location.pathname;
+  if (art && art.dataset.title) titleEl.textContent = art.dataset.title;
+  var progressKey = 'chantmoon:tts-progress';
+  var playing = false, paused = false, chunks = [], chunkIdx = 0, sleepTimer = null;
+
+  function openPlayer() {
+    player.hidden = false; fab.hidden = true;
+    fab.setAttribute('aria-expanded', 'true');
+    buildList();
+  }
+  function closePlayer() {
+    player.hidden = true; fab.hidden = false;
+    fab.setAttribute('aria-expanded', 'false');
+  }
+  fab.onclick = openPlayer;
+  closeBtn.onclick = closePlayer;
+
+  function paragraphs() {
+    if (!art) return [];
+    return Array.prototype.slice.call(art.querySelectorAll('p, li, blockquote'))
+      .filter(function (el) {
+        return !el.closest('.toc, .meta, .tags, .update-log, .tts-player')
+          && el.textContent.trim().length > 0;
+      });
+  }
+  function buildList() {
+    if (listEl.childElementCount) return;
+    paragraphs().forEach(function (el, pi) {
+      var li = document.createElement('li');
+      li.dataset.para = pi;
+      var num = document.createElement('span');
+      num.className = 'tts-item-num'; num.textContent = pi + 1;
+      li.appendChild(num);
+      li.appendChild(document.createTextNode(el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)));
+      li.title = '從這段開始唸';
+      li.onclick = function () { start(pi); };
+      listEl.appendChild(li);
+    });
+  }
+  function markList(pi) {
+    listEl.querySelectorAll('li').forEach(function (li) {
+      var cur = parseInt(li.dataset.para, 10) === pi;
+      li.classList.toggle('tts-item-current', cur);
+      if (cur) li.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  function buildChunks(startPara) {
+    chunks = [];
+    paragraphs().forEach(function (el, pi) {
+      if (pi < startPara) return;
+      var text = el.textContent.trim().replace(/\s+/g, ' ');
+      var parts = text.match(/[^。！？…]+[。！？…]*/g) || [text];
+      var buf = '';
+      parts.forEach(function (s) {
+        if ((buf + s).length > 180 && buf) { chunks.push({ el: el, pi: pi, text: buf }); buf = s; }
+        else buf += s;
+      });
+      if (buf) chunks.push({ el: el, pi: pi, text: buf });
+    });
+    chunkIdx = 0;
+  }
+  function savedPara() {
+    try {
+      var all = JSON.parse(localStorage.getItem(progressKey) || '{}');
+      return (all[path] && all[path].para) || 0;
+    } catch (e) { return 0; }
+  }
+  function savePara(pi) {
+    try {
+      var all = JSON.parse(localStorage.getItem(progressKey) || '{}');
+      all[path] = { para: pi, ts: Date.now() };
+      localStorage.setItem(progressKey, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function clearHighlight() {
+    document.querySelectorAll('.tts-current').forEach(function (el) { el.classList.remove('tts-current'); });
+  }
+  function setStatus(t) { statusEl.textContent = t; }
+
+  function loadVoices() {
+    var voices = speechSynthesis.getVoices();
+    if (!voices.length) return;
+    var pref = voices.filter(function (v) { return /^zh[-_](TW|HK)/i.test(v.lang); });
+    var otherZh = voices.filter(function (v) {
+      return /^zh/i.test(v.lang) && !/^zh[-_](TW|HK|CN)/i.test(v.lang);
+    });
+    var list = pref.concat(otherZh);
+    if (!list.length) list = voices.filter(function (v) { return /^zh/i.test(v.lang); });
+    if (!list.length) list = voices;
+    var saved = '';
+    try { saved = localStorage.getItem('chantmoon:tts-voice') || ''; } catch (e) {}
+    voiceSel.innerHTML = '';
+    list.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = v.name + '（' + v.lang + '）';
+      if (v.name === saved) o.selected = true;
+      voiceSel.appendChild(o);
+    });
+  }
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+  try {
+    var savedRate = localStorage.getItem('chantmoon:tts-rate');
+    if (savedRate) rateSel.value = savedRate;
+  } catch (e) {}
+  voiceSel.onchange = function () {
+    try { localStorage.setItem('chantmoon:tts-voice', voiceSel.value); } catch (e) {}
+    if (playing && !paused) { speechSynthesis.cancel(); speakNext(); }
+  };
+  rateSel.onchange = function () {
+    try { localStorage.setItem('chantmoon:tts-rate', rateSel.value); } catch (e) {}
+    if (playing && !paused) { speechSynthesis.cancel(); speakNext(); }
+  };
+  sleepSel.onchange = function () {
+    if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
+    var mins = parseInt(sleepSel.value, 10);
+    if (mins > 0) {
+      sleepTimer = setTimeout(function () { stopAll(); setStatus('睡眠定時到，已停止'); }, mins * 60000);
+      setStatus(mins + ' 分鐘後自動停止');
+    }
+  };
+
+  function speakNext() {
+    if (!playing || paused) return;
+    if (chunkIdx >= chunks.length) { finishChapter(); return; }
+    var c = chunks[chunkIdx];
+    clearHighlight();
+    c.el.classList.add('tts-current');
+    c.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    markList(c.pi);
+    savePara(c.pi);
+    setStatus('朗讀中 · 第 ' + (c.pi + 1) + ' 段');
+    var u = new SpeechSynthesisUtterance(c.text);
+    var v = speechSynthesis.getVoices().filter(function (x) { return x.name === voiceSel.value; })[0];
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'zh-TW';
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function () { if (playing && !paused) { chunkIdx++; speakNext(); } };
+    u.onerror = function (e) {
+      if (e.error === 'interrupted' || e.error === 'canceled') return;
+      if (playing && !paused) { chunkIdx++; speakNext(); }
+    };
+    speechSynthesis.speak(u);
+  }
+  function finishChapter() {
+    clearHighlight();
+    savePara(0);
+    var nextUrl = art && art.dataset.nextUrl;
+    if (nextUrl) {
+      setStatus('本話唸完，前往下一話…');
+      try { sessionStorage.setItem('chantmoon:tts-autoplay', '1'); } catch (e) {}
+      location.href = nextUrl;
+    } else {
+      playing = false;
+      playBtn.textContent = '▶';
+      setStatus('唸完了');
+    }
+  }
+  function start(fromPara) {
+    openPlayer();
+    buildChunks(fromPara || 0);
+    if (!chunks.length) { setStatus('這篇沒有可朗讀的段落'); return; }
+    playing = true; paused = false;
+    playBtn.textContent = '⏸';
+    speechSynthesis.cancel();
+    speakNext();
+  }
+  function stopAll() {
+    playing = false; paused = false;
+    speechSynthesis.cancel();
+    clearHighlight();
+    playBtn.textContent = '▶';
+  }
+  playBtn.onclick = function () {
+    if (!playing) {
+      var resume = savedPara();
+      start(resume > 0 ? resume : 0);
+      if (resume > 0) setStatus('從第 ' + (resume + 1) + ' 段續唸');
+    } else if (!paused) {
+      paused = true;
+      speechSynthesis.cancel();
+      playBtn.textContent = '▶';
+      setStatus('已暫停');
+    } else {
+      paused = false;
+      playBtn.textContent = '⏸';
+      speakNext();
+    }
+  };
+  stopBtn.onclick = function () { stopAll(); savePara(0); setStatus('已停止，下次從頭唸'); };
+  window.addEventListener('beforeunload', function () { speechSynthesis.cancel(); });
+
+  try {
+    if (sessionStorage.getItem('chantmoon:tts-autoplay') === '1') {
+      sessionStorage.removeItem('chantmoon:tts-autoplay');
+      setTimeout(function () { start(0); }, 600);
+    } else if (savedPara() > 0) {
+      setStatus('上次唸到第 ' + (savedPara() + 1) + ' 段，按播放續唸');
+    }
+  } catch (e) {}
+})();
+</script>
