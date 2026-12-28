@@ -50,7 +50,8 @@ const navIcons: Record<string, string> = {
   document.documentElement.dataset.themeMode=t;
   var f=parseFloat(localStorage.getItem('fontScale')||'1');
   document.documentElement.style.setProperty('--font-scale',f);
-  document.documentElement.dataset.toc=localStorage.getItem('tocCollapsed')==='1'?'collapsed':'open';
+  // TOC 預設收合（2026-12-26 琉定）；只有使用者手動展開過（'0'）才記住展開
+  document.documentElement.dataset.toc=localStorage.getItem('tocCollapsed')==='0'?'open':'collapsed';
   if(localStorage.getItem('spoilers')==='on')document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('spoilers-on')});
 }catch(e){}})();
 </script>

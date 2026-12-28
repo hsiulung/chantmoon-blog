@@ -37,13 +37,20 @@
 <style>
   .tts-fab {
     position: fixed; left: 14px; bottom: 14px; z-index: 60;
-    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
     display: grid; place-items: center;
-    border: 1px solid var(--border, #c9b98a);
-    background: var(--panel, #fffdf6); color: var(--ink, inherit);
-    box-shadow: 0 4px 16px rgba(0,0,0,.18); opacity: .92;
+    /* 底色明顯金色對比（2026-12-26 琉）：深淺色都醒目不刺眼 */
+    border: 2px solid #8a6408;
+    background: linear-gradient(145deg, #f0d27a, #d4af37 55%, #b8860b);
+    color: #2b2003;
+    box-shadow: 0 6px 20px rgba(138,100,8,.45), 0 2px 6px rgba(0,0,0,.28);
+    opacity: 1; transition: transform .15s, box-shadow .15s;
   }
-  .tts-fab:hover, .tts-fab:focus-visible { border-color: #b8860b; opacity: 1; }
+  .tts-fab:hover, .tts-fab:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(138,100,8,.55), 0 3px 8px rgba(0,0,0,.3);
+    outline: 2px solid #8a6408; outline-offset: 2px;
+  }
   .tts-player {
     position: fixed; left: 14px; bottom: 14px; z-index: 61;
     width: min(340px, calc(100vw - 28px));

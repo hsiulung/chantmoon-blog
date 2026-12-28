@@ -134,8 +134,8 @@ const pfIndexText = pfNovel
   <nav class="toc" aria-label="目錄" data-pagefind-ignore={pfNovel ? true : undefined}>
     <div class="toc-head">
       <p class="toc-title">目錄</p>
-      <button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="true" aria-label="收合目錄" title="收合目錄">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="toc-toggle-text">收合</span>
+      <button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="false" aria-label="展開目錄" title="展開目錄">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="toc-toggle-text">目錄</span>
       </button>
     </div>
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}>{h.num && <span class="toc-num">{h.num}</span>}<span class="toc-label">{h.label}</span></a></li>)}</ul>
