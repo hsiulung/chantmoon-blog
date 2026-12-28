@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '5 11 * * *'
 permissions:
   contents: read
   pages: write
@@ -10,21 +12,37 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
     steps:
+      - id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "proceed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          days=$(( ( $(TZ=Asia/Taipei date +%s) - $(TZ=Asia/Taipei date -d '2026-12-28' +%s) ) / 86400 ))
+          if [ $(( days % 2 )) -eq 0 ]; then echo "proceed=true" >> "$GITHUB_OUTPUT"; else echo "proceed=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.proceed == 'true'
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.proceed == 'true'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.gate.outputs.proceed == 'true'
       - name: Check paid content secret
+        if: steps.gate.outputs.proceed == 'true'
         env:
           PAID_CONTENT_PASSWORD: ${{ secrets.PAID_CONTENT_PASSWORD }}
         run: test -n "$PAID_CONTENT_PASSWORD"
+      - name: Sync paid/unlisted by unlock date
+        if: steps.gate.outputs.proceed == 'true'
+        run: node scripts/apply-paid.mjs
       - run: npm run build
+        if: steps.gate.outputs.proceed == 'true'
         env:
           PAID_CONTENT_PASSWORD: ${{ secrets.PAID_CONTENT_PASSWORD }}
       - name: Verify build output
+        if: steps.gate.outputs.proceed == 'true'
         run: |
           test -f dist/posts/ms000/index.html
           test -f dist/index.html
@@ -32,10 +50,12 @@ jobs:
           echo "html pages: $pages"
           test "$pages" -gt 1000
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.proceed == 'true'
         with:
           path: dist
   deploy:
     needs: build
+    if: needs.build.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
