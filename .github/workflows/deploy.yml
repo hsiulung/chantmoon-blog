@@ -17,7 +17,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check paid content secret
+        env:
+          PAID_CONTENT_PASSWORD: ${{ secrets.PAID_CONTENT_PASSWORD }}
+        run: test -n "$PAID_CONTENT_PASSWORD"
       - run: npm run build
+        env:
+          PAID_CONTENT_PASSWORD: ${{ secrets.PAID_CONTENT_PASSWORD }}
       - name: Verify build output
         run: |
           test -f dist/posts/ms000/index.html
