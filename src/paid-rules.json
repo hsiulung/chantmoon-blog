@@ -1,6 +1,36 @@
 {
-  "_說明": "收費故事規則（琉 2026-12-28 定 unlisted＋密碼；罪詠依小篇分段：本體全公開（比照Penana）、罪衍第二篇引誘全公開、其餘各篇試閱第1話、犬與貓全公開）。freeEpisodes=開頭試閱公開話數，其餘收費話 unlisted＋密碼加密。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted，再 build。penanaUrl 填 Penana 系列連結（試閱末引導用），空著顯示準備中。",
+  "_說明": "收費故事規則（琉 2026-12-28 定 unlisted＋密碼；罪詠依小篇分段：本體全公開（比照Penana）、罪衍第二篇引誘全公開、其餘各篇試閱第1話、犬與貓全公開）。freeEpisodes=開頭試閱公開話數，其餘收費話 unlisted＋密碼加密。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted，再 build。penanaUrl 填 Penana 系列連結（試閱末引導用），空著顯示準備中。 藍月本傳依 Penana 已發進度開放：freeThroughEpisode=397（2026-12-28 已發至397話，排程至430），398話起鎖付費；Penana 每更新一話把數字+1、跑 apply-paid、rebuild 即逐步開放。 藍月本傳日期制：398話2026-12-28 19:00台北開放起每2天一話，431後比照推算至600；workflow每2天19:05重build，apply-paid依日期同步。",
   "stories": [
+    {
+      "name": "藍月本傳（依Penana排程日期開放）",
+      "series": "藍月",
+      "volumes": [
+        "塔內的王子",
+        "黑森林的死神",
+        "墮落的聖女",
+        "水沒都市",
+        "混沌之子",
+        "不滅的龍",
+        "水都的亡靈",
+        "聖女的回歸",
+        "掌心裡的暖陽",
+        "黎明的號角",
+        "遲暮的獅子",
+        "奧羅拉的晨曦",
+        "深淵的凝視",
+        "群魔的盛宴",
+        "霧都的紅色惡靈",
+        "滄雨的魔王陛下",
+        "神代的終焉"
+      ],
+      "freeEpisodes": 0,
+      "penanaUrl": "https://www.penana.com/story/57914/%E8%97%8D%E6%9C%88%E5%82%B3%E8%AA%AA-%E9%81%B2%E6%9A%AE%E7%9A%84%E7%8D%85%E5%AD%90-%E9%95%B7%E7%AF%87-%E8%BC%95%E5%B0%8F%E8%AA%AA",
+      "unlockSchedule": {
+        "startEpisode": 398,
+        "startDate": "2026-12-28T19:00:00+08:00",
+        "intervalDays": 2
+      }
+    },
     {
       "name": "罪詠本體（全公開）",
       "series": "藍月",

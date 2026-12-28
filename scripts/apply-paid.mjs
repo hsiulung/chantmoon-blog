@@ -17,6 +17,7 @@ const posts = fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(f => {
 
 const match = (p, r) => p.series === r.series
   && (!r.volume || p.volume === r.volume)
+  && (!r.volumes || r.volumes.includes(p.volume))
   && (!r.volumePrefix || p.volume.startsWith(r.volumePrefix))
   && (!r.titlePrefix || p.title.startsWith(r.titlePrefix))
   && !(r.titleNotPrefix || []).some(t => p.title.startsWith(t));
@@ -33,7 +34,9 @@ for (const r of rules) {
   for (const [gname, group] of groups) {
     group.sort((a, b) => a.episode - b.episode || a.f.localeCompare(b.f));
     group.forEach((p, i) => {
-      const want = i >= r.freeEpisodes;
+      const want = r.unlockSchedule ? (p.episode >= r.unlockSchedule.startEpisode &&
+        Date.now() < new Date(r.unlockSchedule.startDate).getTime() + (Math.floor(p.episode)-r.unlockSchedule.startEpisode)*r.unlockSchedule.intervalDays*86400000)
+      : r.freeThroughEpisode != null ? p.episode > r.freeThroughEpisode : i >= r.freeEpisodes;
       let text = p.text;
       if (/^unlisted:\s*(true|false)/m.test(text))
         text = text.replace(/^unlisted:\s*(true|false)/m, `unlisted: ${want}`);
@@ -43,14 +46,15 @@ for (const r of rules) {
         text = text.replace(/^paid:\s*(true|false)/m, `paid: ${want}`);
       else if (want)
         text = text.replace(/^---\n/, `---\npaid: true\n`);
-      const trial = !want && r.freeEpisodes > 0 && group.length > r.freeEpisodes;
+      const trial = !r.unlockSchedule && r.freeThroughEpisode == null && !want && r.freeEpisodes > 0 && group.length > r.freeEpisodes;
       if (/^trial:\s*(true|false)/m.test(text))
         text = text.replace(/^trial:\s*(true|false)/m, `trial: ${trial}`);
       else if (trial)
         text = text.replace(/^---\n/, `---\ntrial: true\n`);
       if (text !== p.text) { fs.writeFileSync(path.join(dir, p.f), text); changed++; }
     });
-    summary.push(`${r.name}《${gname}》共${group.length}話 試閱${Math.min(r.freeEpisodes, group.length)} 收費${Math.max(0, group.length - r.freeEpisodes)}`);
+    const paidN = group.filter((p,i) => r.unlockSchedule ? (p.episode>=r.unlockSchedule.startEpisode && Date.now() < new Date(r.unlockSchedule.startDate).getTime()+(Math.floor(p.episode)-r.unlockSchedule.startEpisode)*r.unlockSchedule.intervalDays*86400000) : r.freeThroughEpisode != null ? p.episode > r.freeThroughEpisode : i >= r.freeEpisodes).length;
+    summary.push(`${r.name}《${gname}》共${group.length}話 公開${group.length - paidN} 收費${paidN}`);
   }
 }
 console.log(summary.join('\n'));
