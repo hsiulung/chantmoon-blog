@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・常悠的龍妃大人 03、囚鳥 [R18]"
 description: "熟悉的氣味、溫柔又令人心痛的夢，不論怎麼休息也無法彌補魔力的空缺。 意識渾沌又朦朧，惡夢與美夢糾纏，珞緹雅往溫暖的地方窩了下，閉上眼睛。 這裡是缺乏魔力的土地，對珞緹雅而言並不舒服…"
 pubDate: '2025-10-03'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 929
 volume: 後傳・常悠的龍妃大人
 r18: true
-unlisted: true
+unlisted: false
 ---
 
 ## 03、囚鳥 [R18]

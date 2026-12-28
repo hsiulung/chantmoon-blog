@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・神之子的戀愛學分 03、不討厭約定"
 description: "連日來，聖走遍水之都的大街小巷，從晨曦初現的市集到夜幕低垂的古董店，尋找著某樣難以名狀的東西。 清晨，他與琉璃和尤爾穿梭於熱鬧的市集之間，沿途皆是攤販的叫賣聲與剛出爐的麵包香氣。他…"
 pubDate: '2025-10-10'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 964
 volume: 後傳・神之子
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、不討厭約定

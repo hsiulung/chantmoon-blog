@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・常悠的龍妃大人 02、指引"
 description: "神祇的指引不會出錯，但是，曖昧不明的文字卻有許多想像空間。 母親口中所謂的「神祇」不會是十六神，而是在那之上的創世三神，分別是命運、時間與混沌三位神祇。 若說光明神的指引是給信者的…"
 pubDate: '2025-10-03'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 928
 volume: 後傳・常悠的龍妃大人
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 02、指引

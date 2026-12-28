@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・神之子的戀愛學分 02、不是約會而是讀書會"
 description: "午後的陽光透過半開的窗櫺，灑落在書房的木地板上，映出細碎的光影。 「要幫聖挑禮物？」紫晶眼中閃爍著壓抑不住的興奮，「我要幫忙！」 沒等聖回答，她敲開沙和珞緹雅的房間，拽著路過的古特…"
 pubDate: '2025-10-10'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 963
 volume: 後傳・神之子
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 02、不是約會而是讀書會

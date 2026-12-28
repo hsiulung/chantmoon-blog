@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・常悠龍妃的睡眠 03、展望"
 description: "作為魔族的皇子，亞德除了王儲教育必備的知識、語言與藝術，每天都必須進行訓練。 他在前段時間終於完成所有王儲的基本教育，前幾天更是在死亡森林中取回變異巨魔的角。正式受封後，亞德終於擁…"
 pubDate: '2025-10-03'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 934
 volume: 後傳・常悠龍妃的睡眠
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、展望

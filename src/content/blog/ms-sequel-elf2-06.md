@@ -1,5 +1,5 @@
 ---
-paid: true
+paid: false
 title: "後傳・此愛異端 06、引誘"
 description: "在這之課程暫停，龍翔還是維持習慣，定期觀察她的作息。 艾歐娜的試探，也比過去更大膽。她依舊配合與龍翔的約定，在結界範圍內行動，每次查看結界時，都能感受到艾歐娜的目光。 她明明可以避…"
 pubDate: '2025-10-02'
@@ -10,7 +10,7 @@ series: 藍月
 episode: 925
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 06、引誘

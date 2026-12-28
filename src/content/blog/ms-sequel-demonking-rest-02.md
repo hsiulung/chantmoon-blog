@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・魔王陛下的休息日 02、郊遊"
 description: "龍所謂的散心不是在滄雨附近踏青。 相反地，他口中所謂想去的地方在遙遠的東方。越過常悠、穿過精靈森林的邊境，穿過黑森林的結界，來到王蝶之城。 經過珞緹雅與亞德一番爭論，最後是亞德負責…"
 pubDate: '2025-10-06'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 950
 volume: 後傳・魔王陛下的休息日
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 龍所謂的散心不是在滄雨附近踏青。

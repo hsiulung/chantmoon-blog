@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: false
+paid: false
 title: "後傳・異端精靈與無名龍王 02、無名的龍"
 description: "在入侵者被擊殺後一周，精靈的暗夜巡守第小隊三人被喊到長老面前。 年邁的長老黛比擁有半神的血統，聽說已經一千兩百歲，外表卻仍維持中年的模樣。過去她是精靈的族長，如今已經退居幕後，只負…"
 pubDate: '2025-10-01'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 912
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 02、無名的龍

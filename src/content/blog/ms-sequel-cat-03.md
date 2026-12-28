@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・貓的迷途 03、隔壁的室友"
 description: "房間裡的空氣有些沉悶。 弗羅多獨自坐在窗邊的單人沙發上，心不在焉地晃著手中未盡的殘酒。 他並沒有太費心思去想，樓上那間房裡究竟在發生什麼。比起那些為少年神魂顛倒的人，他更在意的是那種說不清楚的熟悉感。 大約過不到一個小時…"
 pubDate: '2026-12-24'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 972
 volume: 後傳・貓的迷途
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、隔壁的室友（卷一【迷途】）

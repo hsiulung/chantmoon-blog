@@ -1,5 +1,5 @@
 ---
-paid: true
+paid: false
 title: "後傳・異端精靈與無名龍王 03、異端精靈"
 description: "艾歐娜．林普德出生於兩百多年前，前任魔王龍．曼德沙領導時期的末代。 她出生時身上圍繞著強大的黑暗魔力與精靈天生的火屬性魔力互斥導致孱弱，最後精靈長老不顧族人反對，擅自向西方魔族求助…"
 pubDate: '2025-10-01'
@@ -10,7 +10,7 @@ series: 藍月
 episode: 913
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、異端精靈

@@ -23,8 +23,10 @@ const match = (p, r) => p.series === r.series
   && !(r.titleNotPrefix || []).some(t => p.title.startsWith(t));
 
 let changed = 0; const summary = [];
+const claimed = new Set();
 for (const r of rules) {
-  const matched = posts.filter(p => match(p, r));
+  const matched = posts.filter(p => match(p, r) && !claimed.has(p.f));
+  matched.forEach(p => claimed.add(p.f));
   const groups = new Map();
   for (const p of matched) {
     const k = r.groupByVolume ? p.volume : r.name;

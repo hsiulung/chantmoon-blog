@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: false
+paid: false
 title: "後傳・異端精靈與無名龍王 01、世界之心"
 description: "以東方聖法提加與西方滄雨為首，兩大強權的千年爭鬥隨著新王的上任落下帷幕。 新時代開始七百年後，神魔族並肩的場景已隨處可見，人民對彼此的仇視逐漸淡化，光與暗的爭鬥早已被賢明的王悄悄塞…"
 pubDate: '2025-10-01'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 911
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 01、世界之心

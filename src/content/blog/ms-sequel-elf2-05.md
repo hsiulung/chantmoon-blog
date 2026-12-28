@@ -1,5 +1,5 @@
 ---
-paid: true
+paid: false
 title: "後傳・此愛異端 05、審判"
 description: "在艾歐娜的努力下，之後探索記憶進行得還算順利。 根據艾歐娜的描述，記憶看起來是不同的顏色。成為魔王前，徹的記憶較為灰暗，卻仍有燦爛的時刻。成為魔王後，徹的記憶變得徹底黑暗，猶如鐵血…"
 pubDate: '2025-10-02'
@@ -10,7 +10,7 @@ series: 藍月
 episode: 924
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 05、審判

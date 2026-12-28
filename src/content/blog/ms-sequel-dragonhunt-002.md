@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・龍的溫柔捕獵法 02、獵人的失算"
 description: "常悠國王宮的議事廳裡，氣氛沉悶得令人昏昏欲睡。 幾名守舊派的老臣站在長桌前，喋喋不休地就皇室未來規劃、領地防務，乃至「皇子殿下該如何展現王室威儀」等瑣事，輪流發表著冗長的長篇大論。…"
 pubDate: '2025-10-05'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 939
 volume: 後傳・龍的溫柔捕獵法
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 02、獵人的失算

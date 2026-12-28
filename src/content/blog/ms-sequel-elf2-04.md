@@ -1,5 +1,5 @@
 ---
-paid: true
+paid: false
 title: "後傳・此愛異端 04、陷阱"
 description: "——這是來自艾歐娜的邀請，引誘她進犯。龍翔毫無理由地確信。 她現在還未能釐清自己的情感，不能像是毫無理智的野獸般重蹈覆轍。 內心有另一個聲音在叫囂：她會很高興的，因為妳是偉大的龍王…"
 pubDate: '2025-10-02'
@@ -10,7 +10,7 @@ series: 藍月
 episode: 923
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 04、陷阱

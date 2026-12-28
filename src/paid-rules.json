@@ -99,7 +99,14 @@
       "volume": "Pure Snow"
     },
     {
-      "freeEpisodes": 1,
+      "freeEpisodes": 99,
+      "name": "後傳01・異端精靈與無名龍王（全免費）",
+      "penanaUrl": "",
+      "series": "藍月",
+      "volume": "後傳・異端精靈與無名龍王"
+    },
+    {
+      "freeEpisodes": 3,
       "groupByVolume": true,
       "name": "藍月後傳",
       "penanaUrl": "",
@@ -107,7 +114,7 @@
       "volumePrefix": "後傳・"
     },
     {
-      "freeEpisodes": 1,
+      "freeEpisodes": 3,
       "name": "藍月後傳",
       "penanaUrl": "",
       "series": "藍月",

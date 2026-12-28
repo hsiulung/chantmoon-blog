@@ -1,5 +1,5 @@
 ---
-paid: true
+paid: false
 title: "後傳・此愛異端 03、看守"
 description: "夜幕低垂，龍霞離去後的禁地籠罩在一片死寂之中。微風穿過古老的魔法塔，帶來淡淡的草木清香，卻驅散不了空氣中殘留的緊張氣息。 龍翔端著精心準備的晚餐，站在艾歐娜的房門前躊躇片刻。食物的…"
 pubDate: '2025-10-02'
@@ -10,7 +10,7 @@ series: 藍月
 episode: 922
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、看守

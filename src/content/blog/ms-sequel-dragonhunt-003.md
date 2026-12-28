@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "後傳・龍的溫柔捕獵法 03、失眠的龍"
 description: "常悠國王宮，偏殿的玫瑰花園內。 當亞德踏入這片瀰漫著濃郁花香的庭院時，唯恐天下不亂的常悠王妃邪姬，正悠閒地坐在白藤椅上。 她端著一杯散發著熱氣的花茶，似乎有些驚訝。「我們日理萬機的…"
 pubDate: '2025-10-05'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 940
 volume: 後傳・龍的溫柔捕獵法
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 ## 03、失眠的龍
