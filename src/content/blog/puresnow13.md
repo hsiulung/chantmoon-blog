@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．陌生人
 description: 睽違了將近百年了啊。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 13
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 睽違了將近百年了啊。

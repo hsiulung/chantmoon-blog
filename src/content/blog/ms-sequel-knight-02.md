@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・騎士團長的勳章 下"
 description: "龍確實將羅莎琳當成未婚妻對待，有時候也乾脆把對方當成僕人。"
 pubDate: '2025-10-07'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 957
 volume: 後傳・騎士團長的勳章
 r18: false
-unlisted: false
+unlisted: true
 ---
 龍確實將羅莎琳當成未婚妻對待，有時候也乾脆把對方當成僕人。
 

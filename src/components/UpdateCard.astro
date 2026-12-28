@@ -41,7 +41,7 @@ if (!volLabel) {
     <div class="meta">
       {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', series])}><SeriesIcon name={series} size={13} /> {badge.label}</a>}
       {themes.map((t: string) => t === 'R18' ? <span class="r18-badge">R18</span> : t === 'R15' ? <span class="r15-badge">R15</span> : <span class="theme-badge">{t}</span>)}
-      <span>{fmtYM(date)}</span>
+      <span>{fmtYM(date)}</span>{posts.some((p: any) => p.data.paid) && <span class="paid-badge" title="含付費章節">🔒 含付費章節</span>}
       {ongoing
         ? <span class="update-count">更新中・已更新 {posts.length} 話・最新〈{cleanTitle(latestPost.data.title)}〉</span>
         : <span class="update-count">完結・全 {posts.length} 話{range ? `・${range}` : ''}</span>}
@@ -59,7 +59,7 @@ if (!volLabel) {
         {(ongoing ? [...posts].reverse() : posts).map((p: any) => (
           <li><a href={`/posts/${p.id}/`}>{cleanTitle(p.data.title)}</a>
           {themeBadges(p).includes('R18') && <span class="r18-badge small">R18</span>}
-          {themeBadges(p).includes('R15') && !themeBadges(p).includes('R18') && <span class="r15-badge small">R15</span>}</li>
+          {themeBadges(p).includes('R15') && !themeBadges(p).includes('R18') && <span class="r15-badge small">R15</span>}{p.data.paid && <span class="paid-badge small" title="付費章節">🔒 付費</span>}{p.data.trial && <span class="trial-badge small">試閱</span>}</li>
         ))}
       </ul>
     </details>

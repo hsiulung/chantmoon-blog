@@ -1,4 +1,5 @@
 ---
+paid: true
 title: 初雪．琥珀
 description: 多琳在學院餐廳與若伊狹路相逢。
 pubDate: '2022-07-24'
@@ -12,7 +13,7 @@ series: 藍月
 episode: 15
 volume: Pure Snow
 r18: true
-unlisted: false
+unlisted: true
 ---
 
 ## 01.

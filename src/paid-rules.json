@@ -1,0 +1,102 @@
+{
+  "_說明": "收費故事規則（琉 2026-12-28 定 unlisted＋密碼；罪詠依小篇分段：本體全公開（比照Penana）、罪衍第二篇引誘全公開、其餘各篇試閱第1話、犬與貓全公開）。freeEpisodes=開頭試閱公開話數，其餘收費話 unlisted＋密碼加密。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted，再 build。penanaUrl 填 Penana 系列連結（試閱末引導用），空著顯示準備中。",
+  "stories": [
+    {
+      "name": "罪詠本體（全公開）",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titleNotPrefix": [
+        "罪衍",
+        "外傳・罪衍",
+        "犬與貓"
+      ],
+      "freeEpisodes": 99,
+      "penanaUrl": ""
+    },
+    {
+      "name": "罪衍・第一篇 片刻休息",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "罪衍，第一篇",
+      "freeEpisodes": 1,
+      "penanaUrl": ""
+    },
+    {
+      "name": "罪衍・第二篇 引誘（全公開）",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "罪衍，第二篇",
+      "freeEpisodes": 99,
+      "penanaUrl": ""
+    },
+    {
+      "name": "罪衍・第三篇 深淵的凝視",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "罪衍，第三篇",
+      "freeEpisodes": 1,
+      "penanaUrl": ""
+    },
+    {
+      "name": "罪衍・第四篇 帝國之花的餘香",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "罪衍，第四篇",
+      "freeEpisodes": 1,
+      "penanaUrl": ""
+    },
+    {
+      "name": "罪衍・永夜的華爾滋",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "罪衍．永夜的華爾滋",
+      "freeEpisodes": 1,
+      "penanaUrl": ""
+    },
+    {
+      "name": "犬與貓（全公開）",
+      "series": "藍月",
+      "volume": "罪詠 × 罪衍",
+      "titlePrefix": "犬與貓",
+      "freeEpisodes": 99,
+      "penanaUrl": ""
+    },
+    {
+      "freeEpisodes": 3,
+      "name": "初雪消融之夏",
+      "penanaUrl": "",
+      "series": "藍月",
+      "volume": "Pure Snow"
+    },
+    {
+      "freeEpisodes": 1,
+      "groupByVolume": true,
+      "name": "藍月後傳",
+      "penanaUrl": "",
+      "series": "藍月",
+      "volumePrefix": "後傳・"
+    },
+    {
+      "freeEpisodes": 1,
+      "name": "藍月後傳",
+      "penanaUrl": "",
+      "series": "藍月",
+      "volume": "藍月後傳"
+    },
+    {
+      "freeEpisodes": 2,
+      "name": "籠中鳥 Cageling",
+      "penanaUrl": "",
+      "series": "坎提西諾爾",
+      "volume": "Cageling 籠中鳥"
+    },
+    {
+      "freeEpisodes": 0,
+      "name": "雪櫻番外篇",
+      "penanaUrl": "",
+      "series": "坎提西諾爾",
+      "titlePrefix": "番外",
+      "volume": "雪櫻 Out of Cage"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 ---
+trial: true
 title: PureSnow．お誕生日おめでとう
 description: 空曠的有些寂寞的房間裡，一室寂靜。
 pubDate: '2012-09-20'

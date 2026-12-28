@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．あなたのそばにいる
 description: 水之都的魔法工藝年會前一天。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 10
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 天枰

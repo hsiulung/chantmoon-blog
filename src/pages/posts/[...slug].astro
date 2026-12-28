@@ -6,6 +6,11 @@ import { getNonDraftPosts, getPublicAsc, relatedPosts, catParts, catUrl, display
 import { article as articleCfg, articleFooter, categories as catCfg, protection, volumeOrder, volumeLabelOverrides, seriesBadge, seriesIcons } from '../../config';
 import SeriesIcon from '../../components/SeriesIcon.astro';
 import TtsReader from '../../components/TtsReader.astro';
+import PaidGate from '../../components/PaidGate.astro';
+import { paidInfo } from '../../lib/paid';
+import { paidContent } from '../../config';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { randomBytes, pbkdf2Sync, createCipheriv } from 'node:crypto';
 export async function getStaticPaths() {
   const posts = await getNonDraftPosts();
   return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
@@ -42,8 +47,9 @@ const seriesPosts = post.data.series
       .sort(readingOrder)
   : null;
 const sIdx = seriesPosts ? seriesPosts.findIndex(p => p.id === post.id) : -1;
-const prev = post.data.unlisted ? null : seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
-const next = post.data.unlisted ? null : seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
+const paidEarly = paidContent.enabled ? paidInfo(post, await getNonDraftPosts()) : null;
+const prev = paidEarly?.isPaid ? paidEarly.prevInGroup : post.data.unlisted ? null : seriesPosts ? (sIdx > 0 ? seriesPosts[sIdx - 1] : null) : (idx > 0 ? all[idx - 1] : null);
+const next = paidEarly?.isPaid ? paidEarly.nextInGroup : paidEarly?.isLastFree ? paidEarly.firstPaid : post.data.unlisted ? null : seriesPosts ? (sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null)
   : (idx < all.length - 1 ? all[idx + 1] : null);
 // 連續閱讀下一篇（含 unlisted，如 R18 話，避免閱讀中斷；draft 不產生頁面故排除）
 const chainPosts = post.data.series
@@ -55,7 +61,24 @@ const chainPosts = post.data.series
       .sort(readingOrder)
   : [];
 const chainIdx = chainPosts.findIndex(p => p.id === post.id);
-const chainNext = chainIdx >= 0 && chainIdx < chainPosts.length - 1 ? chainPosts[chainIdx + 1] : null;
+const chainNextRaw = chainIdx >= 0 && chainIdx < chainPosts.length - 1 ? chainPosts[chainIdx + 1] : null;
+const chainNext = (paidEarly?.isPaid || paidEarly?.isLastFree) ? null : chainNextRaw;
+// 收費故事（unlisted＋密碼）：試閱公開、後段加密；上下話走故事群組（unlisted 原本 prev/next 為 null）
+const paid = paidEarly;
+const isPaid = !!paid?.isPaid;
+let paidPayload = '';
+if (isPaid) {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(Content);
+  const pw = import.meta.env.PAID_CONTENT_PASSWORD || paidContent.placeholderPassword;
+  const salt = randomBytes(16), iv = randomBytes(12);
+  const key = pbkdf2Sync(pw, salt, 100000, 32, 'sha256');
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([cipher.update(html, 'utf8'), cipher.final(), cipher.getAuthTag()]);
+  paidPayload = Buffer.from(JSON.stringify({
+    salt: salt.toString('base64'), iv: iv.toString('base64'), data: data.toString('base64'),
+  })).toString('base64');
+}
 const prevLabel = seriesPosts ? '← 上一話' : '← 上一篇';
 const nextLabel = seriesPosts ? '下一話 →' : '下一篇 →';
 
@@ -123,14 +146,15 @@ const pfIndexText = pfNovel
 <div class="meta">
   {badge && <a class="series-badge-chip" style={`background:${badge.color}`} href={catUrl(['小說', post.data.series])}><SeriesIcon name={post.data.series} size={13} /> {badge.label}</a>}
   {themeBadges(post).map(t => t === 'R18' ? <span class="r18-badge">R18</span> : <span class="theme-badge">{t}</span>)}
+  {isPaid && <span class="paid-badge" title="付費章節">🔒 付費章節</span>}{post.data.trial && <span class="trial-badge" title="試閱章節">試閱</span>}
   <span>{fmtFor(post)}</span>
   {post.data.updatedDate && <span>· 編輯 {fmtDateTime(post.data.updatedDate)}</span>}
   {articleCfg.readingTime && <span>· {wordCount(post.body || '')} 字 · 約 {readingMinutes(post.body || '')} 分鐘</span>}
   {seriesVol && <span class="meta-vol">· <span class="vol-full">{seriesVol}</span><span class="vol-short">{shortVolume(post)}</span>{volIdx >= 0 && epLabel ? (epLabel === '楔子' ? ' 楔子' : ` 第${epLabel}話`) : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
-<h1>{post.data.title}</h1>
-{novel && <TtsReader />}
-{articleCfg.toc && toc.length > 1 && (
+<h1>{isPaid && <span aria-label="付費章節" title="付費章節">🔒 </span>}{post.data.title}</h1>
+{novel && !isPaid && <TtsReader />}
+{articleCfg.toc && !isPaid && toc.length > 1 && (
   <nav class="toc" aria-label="目錄" data-pagefind-ignore={pfNovel ? true : undefined}>
     <div class="toc-head">
       <p class="toc-title">目錄</p>
@@ -140,7 +164,17 @@ const pfIndexText = pfNovel
     </div>
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}>{h.num && <span class="toc-num">{h.num}</span>}<span class="toc-label">{h.label}</span></a></li>)}</ul>
   </nav>)}
-{pfNovel ? <div data-pagefind-ignore><Content /></div> : <Content />}
+{isPaid
+  ? <PaidGate payload={paidPayload} storyName={paid.rule.name} penanaUrl={paid.rule.penanaUrl} />
+  : pfNovel ? <div data-pagefind-ignore><Content /></div> : <Content />}
+{paid?.isLastFree && (
+  <aside class="paid-trial-end" style="max-width:480px;margin:2rem auto;padding:1.4rem;text-align:center;border:1px solid #d8cfae;border-radius:14px">
+    <p>🔒 《{paid.rule.name}》試閱到此為止，後續為付費章節。</p>
+    {paid.rule.penanaUrl
+      ? <p><a href={paid.rule.penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
+      : <p style="opacity:.65">Penana 購買連結準備中</p>}
+    {paid.firstPaid && <p><a href={`/posts/${paid.firstPaid.id}/`}>已購買？輸入密碼繼續閱讀 →</a></p>}
+  </aside>)}
 <script is:inline>
 (function(){
   // TOC 收合/展開：狀態存 localStorage，收合後內文變寬（CSS 依 html[data-toc]）

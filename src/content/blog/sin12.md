@@ -1,4 +1,5 @@
 ---
+trial: true
 title: "罪衍．永夜的華爾滋 01. 名花"
 description: "不知道從什麼時候開始，三皇子殿下擁有了「魔族之花」這樣的稱號。…"
 pubDate: '2025-05-11'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 44
 volume: 罪詠 × 罪衍
 r18: false
-unlisted: true
+unlisted: false
 ---
 不知道從什麼時候開始，三皇子殿下擁有了「魔族之花」這樣的稱號。
 

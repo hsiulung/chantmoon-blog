@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，黑貓的憂鬱（6）"
 description: "黑姬想這問題想了很久，後來，聖來家裡作客也問他這問題。 聖王是個很棒的聆聽者。 每次跟他說話時，不論是怎樣的事情，他都會很認真地聽。跟由希不一樣，他也許有想法，但並沒有由希那樣清晰的思考。所以他會很慢地、很認真地想。也許…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 17.06
 episodeLabel: 17
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 06. 創造者
 

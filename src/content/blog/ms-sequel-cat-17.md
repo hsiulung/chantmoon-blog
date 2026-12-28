@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・貓的迷途 17、他的畫冊"
 description: "前幾天是魔王陛下的生日。 跟往常一樣，陛下收到來自各界的無數贈禮。他對這些奇珍異寶總是興致缺缺，交由大皇后與公主殿下在一旁清點。 直到在成堆的貢品中，陛下自己找出了一幅被仔細包裹的畫。 畫角的署名，是「弗羅多．林西格」。…"
 pubDate: '2026-12-24'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 986
 volume: 後傳・貓的迷途
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 17、他的畫冊（AFTER STORY）

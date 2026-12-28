@@ -1,4 +1,5 @@
 ---
+trial: true
 title: "罪衍，第三篇，深淵的凝視 第一話、深淵"
 description: "維亞．曼特爾死後，龍回到了滄雨。…"
 pubDate: '2026-06-20'

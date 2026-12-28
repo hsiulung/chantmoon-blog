@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．夢的安魂曲
 description: 一開始感覺到的，是無止盡的冰冷。
 pubDate: '2012-09-20'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 7
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 關於夢

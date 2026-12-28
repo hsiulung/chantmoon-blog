@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．琉璃姬
 description: 琉璃、由希、堤葉主線。 這是前陣子塗鴉時想到的補完短篇，時間大概在由希跟提葉結婚，他兒子出生之後。因為設定修正，所以他兒子不叫逆天，設定也修…
 pubDate: '2012-09-20'
@@ -13,7 +14,7 @@ series: 藍月
 episode: 5
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 * 琉璃、由希、堤葉主線。

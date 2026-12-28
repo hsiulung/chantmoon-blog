@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇：????"
 description: "◎First Cage Incomplete"
 pubDate: '2020-05-12'
@@ -10,7 +11,7 @@ series: 坎提西諾爾
 episode: 6
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 ◎First Cage Incomplete
 

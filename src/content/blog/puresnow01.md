@@ -1,4 +1,5 @@
 ---
+trial: true
 title: PureSnow．おやすみなさい
 description: 我們的開始是有點莫名其妙的，就跟我們兩人走到末路一樣。就算到了現在，我還是會反覆的想起他。
 pubDate: '2012-09-20'

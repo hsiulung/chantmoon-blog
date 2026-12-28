@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・常悠龍妃的睡眠 06、護衛 -END-"
 description: "結果來說，多代以前的先祖流傳下來的知識完全正確。 透過肌膚相親與液體交換確實能夠更有效率的補充魔力，而且這同樣適用身為半神神的龍族。但這也不是毫無缺點，大量外來的魔力需要時間內化，…"
 pubDate: '2025-10-03'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 937
 volume: 後傳・常悠龍妃的睡眠
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 06、護衛 -END-

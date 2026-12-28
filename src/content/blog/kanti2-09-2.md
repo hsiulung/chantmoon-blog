@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，戀愛中毒（2）"
 description: "中午過後，漣終於醒了。 她穿著寬鬆的白襯衫，睡眼惺忪地跟烏葛打招呼。 「早安。」 目光無法克制地往胸前看去，頓時覺得呼吸困難，還有無法克制的怒氣。 明明有胸部！ 為了維持形象，他沒有立刻揮拳，靜默著揪著那神族走到一旁，壓…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 16.02
 episodeLabel: 16
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 中午過後，漣終於醒了。
 她穿著寬鬆的白襯衫，睡眼惺忪地跟烏葛打招呼。

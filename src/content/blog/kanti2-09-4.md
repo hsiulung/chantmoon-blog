@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，戀愛中毒（4）"
 description: "5.憂鬱的病人 Blue Patient"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 16.04
 episodeLabel: 16
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 5.憂鬱的病人
 Blue Patient

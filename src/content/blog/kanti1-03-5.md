@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第三章，貴族The Aristocrats（5）"
 description: "大門是開著的，亞爾探頭進去。 客廳沒有人。 很安靜，安靜過頭。 聲音像是被誰奪走那般。 除卻打在窗上的雨，空蕩的屋子沒有聲音。淅淅瀝瀝的雨，嘩啦嘩啦的下。陰沉的天空被蓋上一層水霧。 「那西加？」 他還是沒回應。亞爾在森的…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 3.05
 episodeLabel: 3
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 大門是開著的，亞爾探頭進去。
 客廳沒有人。

@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，黑貓的憂鬱（5）"
 description: "「啊……」 突然聽見古特的輕呼聲，三人尋聲望過去，也是一愣。 ——黑姬哭了。 眼淚沿著略蒼白的面容落下，纖細的肩膀微微顫抖，發覺被看見了，便蹲下來抱住臉，無聲的哭泣。 妖族基本是不會哭的。他們並不是人類，面對主人的死亡或…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 17.05
 episodeLabel: 17
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 05. 國王與皇后
 

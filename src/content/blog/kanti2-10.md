@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，黑貓的憂鬱（1）"
 description: "愛是我們去世時唯一能夠帶走的事物，它讓死亡變得如此從容。 \"Love is the only thing that we can carry with us when we go, and it makes the en…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 17.01
 episodeLabel: 17
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 愛是我們去世時唯一能夠帶走的事物，它讓死亡變得如此從容。
 "Love is the only thing that we can carry with us when we go, and it makes the end so easy." -- Louisa May Alcott,  “The Little Women”.

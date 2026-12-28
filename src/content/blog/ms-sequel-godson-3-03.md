@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・神之子來自深淵 03、未命名"
 description: "亞德看懂了金葉徽章的暗示，一直想找機會追問細節。 雖然聖和翼姬表現得很正常，但他們之間的氛圍始終古怪，像情侶吵架。雖然他們經常爭吵，亞德通常很快就會知道細節，並迅速解決。 亞德能感…"
 pubDate: '2025-10-11'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 967
 volume: 後傳・神之子
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 03、未命名

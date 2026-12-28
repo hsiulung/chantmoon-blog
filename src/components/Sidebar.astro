@@ -1,5 +1,5 @@
 ---
-import { getPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutesOf, themeBadges, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
+import { getPosts, getNonDraftPosts, categoryTree, catUrl, tagTree, tagUrl, aggTagGroup, groupUpdates, readingMinutesOf, themeBadges, catIcon as catIconFor, yearMonthTaipei } from '../lib/blog';
 import TagTree from './TagTree.astro';
 import SeriesIcon from './SeriesIcon.astro';
 import CatIcon from './CatIcon.astro';
@@ -50,7 +50,10 @@ const recSeriesRows = recommendedSeries.map(sub => {
   return { sub, href: post ? `/posts/${post.id}/` : catUrl(['小說', sub]) };
 });
 // 睡前讀物：config 清單，分鐘=同篇各話總字數估算，連第一話；第二層依長度分組，BL/BG/R18 徽章
-const bedtimeRows = bedtimeStories.map(b => {
+const paidPosts = (await getNonDraftPosts()).filter(p => p.data.paid);
+const bedtimeRows = bedtimeStories.filter(b =>
+  !paidPosts.some(p => p.data.series === b.series && p.data.title.startsWith(b.titlePrefix))
+).map(b => {
   const ps = posts.filter(p => p.data.series === b.series && p.data.title.startsWith(b.titlePrefix))
     .sort((a, c) => a.data.episode - c.data.episode);
   return ps.length ? { ...b, href: `/posts/${ps[0].id}/`,
@@ -130,7 +133,7 @@ const icons: Record<string, string> = {
     <div data-panel="bedtime" hidden>
       {bedtimeGroups.map(g => (<>
         <div class="bedtime-group-head">{g.label}</div>
-        <ul class="recent">
+        <ul class="recent" data-bedtime-list>
           {g.rows.map((b: any) => (
             <li><a href={b.href} title={`${b.name}・約 ${b.minutes} 分鐘`}>
             <span class="recent-title"><CatIcon src={categoryIcons['睡前']} size={20} />{b.badges.map((t: string) => t === 'R18' ? <span class="r18-badge small">R18</span> : <span class="theme-badge small">{t}</span>)}{b.name}</span>
@@ -235,3 +238,12 @@ const icons: Record<string, string> = {
   </script>
 </aside>
 
+
+<script is:inline>
+// 睡前讀物隨機推薦（琉 2026-12-28）：每次載入各長度組內隨機排序，只含未鎖文章
+document.querySelectorAll('[data-bedtime-list]').forEach(function(ul){
+  var items=[...ul.children];
+  for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=items[i];items[i]=items[j];items[j]=tmp;}
+  items.forEach(function(li){ul.appendChild(li)});
+});
+</script>

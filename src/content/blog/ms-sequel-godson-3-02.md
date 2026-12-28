@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・神之子來自深淵 02、未命名"
 description: "當戴著聖徽的翼姬出現在大禮堂時，果然引發了討論。 不知是否是錯覺？感覺所有人都在注視他們。 ──那位就是聖王大人的考驗啊。 ──聖王大人也會像聖女一樣墮落嗎？ 翼姬一向討厭在公共場…"
 pubDate: '2025-10-11'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 966
 volume: 後傳・神之子
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 02、未命名

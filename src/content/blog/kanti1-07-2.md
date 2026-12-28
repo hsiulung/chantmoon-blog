@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇：毒師、女王與騎士（2）"
 description: "王女被發現並找到是兩小時候的事情。 被敲開的門外站著微笑著的少年，女王瞪大眼睛，衝過去抱住他。 「對不起——」 對方微笑著用食指點住她的嘴唇。接著笑了，「我找到妳了。」 「病人就待在家裡靜養吧。」魔族少年說。 第一次打照…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 7.02
 episodeLabel: 7
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 5.關於女王與她的騎士們
 

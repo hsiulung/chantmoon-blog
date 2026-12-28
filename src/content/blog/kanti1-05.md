@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第五章，玩火 Fire Dancer（1）"
 description: "急促的腳步聲後跟著同樣節奏快速的腳步聲，跟來的還是亞爾。 真正說出口之後，竟有股海闊天空的感覺。 森停下腳步，就被人從身後抱住，味道像是亞爾的。 因為心情大好，隨手掙了下，「誰准你抱我的！放開！」 「不要。」 森一愣，回…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 5.01
 episodeLabel: 5
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 急促的腳步聲後跟著同樣節奏快速的腳步聲，跟來的還是亞爾。
 真正說出口之後，竟有股海闊天空的感覺。

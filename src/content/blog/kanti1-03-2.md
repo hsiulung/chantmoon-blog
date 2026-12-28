@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第三章，貴族The Aristocrats（2）"
 description: "他們選了雅蒂絲的書房作為談話的地方。 女王坐在對面，雙手交握。 森坐下之前不悅的看了雅蒂絲一眼，後者微微聳肩。這時，女王開口了：「我先確定一下，你來神界之前是住在坎提西諾爾的貴族吧？」 「是沒錯，那又怎麼樣？」 她點點頭…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 3.02
 episodeLabel: 3
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 他們選了雅蒂絲的書房作為談話的地方。
 女王坐在對面，雙手交握。

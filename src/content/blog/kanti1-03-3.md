@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第三章，貴族The Aristocrats（3）"
 description: "事情發生在宴會結束不久。 森哼著歌，以熟練的動作脫下禮服，換上寬鬆的家居服。 細碎的腳步聲傳來，應該是那西加回來了。 森拿起放在桌上的筆記本，算好出約定好的價，正要開門，卻聽見陌生人的聲音。 細軟的女性聲音，伴隨著刺鼻的…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 3.03
 episodeLabel: 3
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 事情發生在宴會結束不久。
 森哼著歌，以熟練的動作脫下禮服，換上寬鬆的家居服。

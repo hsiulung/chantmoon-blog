@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・此愛異端 07、祝福 (END)"
 description: "有些愛需要時間才能綻放，就猶如異端的精靈與無名的龍王之間的戀情。 探索靈魂的進度停滯不前，兩人的距離卻以最快的迅速拉近。 她們回到了各自的生活，龍翔會離開領地，多數時候獨自行動；一…"
 pubDate: '2025-10-02'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 926
 volume: 後傳・異端精靈與無名龍王
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 07、祝福 (END)

@@ -1,4 +1,5 @@
 ---
+trial: false
 title: "五、約定 PROMISE(1)"
 description: "我們一起走吧。…"
 pubDate: '2019-08-18'

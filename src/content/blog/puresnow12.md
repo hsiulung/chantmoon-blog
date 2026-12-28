@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．愛做夢的鳥兒
 description: 使用敬語並不是尊敬，不過是疏離而已。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 12
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 使用敬語並不是尊敬，不過是疏離而已。

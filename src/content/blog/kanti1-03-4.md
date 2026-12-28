@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第三章，貴族The Aristocrats（4）"
 description: "後來那個女人回去了。 對森與那西加送了秋波，曖昧地說了「晚安」，踏著鮮紅高跟鞋，喀喀喀地離去。 森閉著眼睛，輕喘著沒有移動。 突然，他猛然從床上起來，拍拍臉頰，鑽進浴室、鎖上門就開始淋浴。敲了門也不回應，那西加只好回到床…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 3.04
 episodeLabel: 3
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 後來那個女人回去了。
 對森與那西加送了秋波，曖昧地說了「晚安」，踏著鮮紅高跟鞋，喀喀喀地離去。

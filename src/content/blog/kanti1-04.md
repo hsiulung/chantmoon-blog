@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第四章，三人 The Lovers（1）"
 description: "……好想逃走。 森腦中首先浮現這個想法，隨之而來的是憤怒。 「你——」 「對不起，我不會再那麼做了。」 但是，正因為他是那西加，知道怎麼綁住他。 森一向是耳根子軟的人，更別提他在這個時候說出他最想聽的話。 那個語調幾乎是…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 4.01
 episodeLabel: 4
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 ……好想逃走。
 森腦中首先浮現這個想法，隨之而來的是憤怒。

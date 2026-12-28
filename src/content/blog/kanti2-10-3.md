@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，黑貓的憂鬱（3）"
 description: "聖替黑姬找了旅館隔壁的房間安置，傍晚便去由希家裡拜訪。 為了避免麻煩，他沒有報上名字。 經過一番繁複的程序，終於見到了由希。由希在書房會客，才走進走廊，就聽見開門聲。看見由希從書房探出頭，「亞德？」 很久沒見了，他剪了短…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 17.03
 episodeLabel: 17
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 03. 賢者之妻
 

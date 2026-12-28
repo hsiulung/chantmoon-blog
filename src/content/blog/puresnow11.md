@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．あの日、あの雨、この雪
 description: 來自妻子家裡的客人來訪了。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 11
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 天敵

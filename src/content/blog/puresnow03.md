@@ -1,4 +1,5 @@
 ---
+trial: true
 title: PureSnow．ユキ見たい
 description: '--- 天才與白痴只有一線之隔'
 pubDate: '2012-09-20'

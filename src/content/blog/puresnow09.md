@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．会えない
 description: 命運，時間，以及渾沌。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 9
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 命運，時間，以及渾沌。

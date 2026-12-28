@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．神代の物語
 description: 藍月的IF路線，CP：由希/尤爾，亞德/琉璃，開頭是BG後面是BL 在水之都蘭茵消失前後的事情。 所有事情與主線無關。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 6
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 * 藍月的IF路線，CP：由希/尤爾，亞德/琉璃，開頭是BG後面是BL

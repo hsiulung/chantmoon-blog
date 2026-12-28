@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "第三章，貴族The Aristocrats（1）"
 description: "森醒來的時候已經下午了。 睜開眼就看見亞爾的笑容，「醒了？」 「亞爾弗列德？」 森的疑惑讓亞爾一怔，「你不是說要暫時住這裡嗎？」 「啊？啊！你看到了……」 亞爾苦笑算做默認。 森幾乎是立刻想起昨天的事情，無法克制的嘆氣。…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 3.01
 episodeLabel: 3
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 森醒來的時候已經下午了。
 睜開眼就看見亞爾的笑容，「醒了？」

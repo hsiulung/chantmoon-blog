@@ -1,4 +1,5 @@
 ---
+trial: true
 title: "藍月後傳．異端精靈與無名龍王 00、角色介紹"
 description: 簡介：銀髮紫眸的精靈族少女跟龍王的故事。
 pubDate: '2021-12-31'
@@ -12,7 +13,7 @@ episode: 2.01
 episodeLabel: 2
 volume: 藍月後傳
 r18: false
-unlisted: true
+unlisted: false
 ---
 
 > 簡介：銀髮紫眸的精靈族少女跟龍王的故事。

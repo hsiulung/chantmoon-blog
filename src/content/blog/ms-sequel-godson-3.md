@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・神之子來自深淵 01、未命名"
 description: "在聖王離開聖法提加，準備前往水之都時，光明的信徒們背著聖法提加的教皇與月妃的魔族聖女暗暗較勁，試圖收集更多關於聖王的情報。 儘管光聖教徒們費盡心思，關於聖王的消息依然稀少，只知道他…"
 pubDate: '2025-10-11'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 965
 volume: 後傳・神之子
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 01、未命名

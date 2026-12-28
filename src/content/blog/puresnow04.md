@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．玫瑰色的夢
 description: 思想沒有色彩，但藏著不讓人看見也是不可能的——
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 4
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 思想沒有色彩，但藏著不讓人看見也是不可能的——

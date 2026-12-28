@@ -183,6 +183,17 @@ export const protection = {
   paymentLink: '',
 };
 
+// ---- 收費故事（琉 2026-12-28 定 unlisted＋密碼）----
+// 規則正本 src/paid-rules.json：每篇開頭 freeEpisodes 話試閱公開，其餘 unlisted＋密碼加密，
+// 試閱末引導 Penana。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted 再 build。
+// 密碼不寫在這裡：build 環境變數 PAID_CONTENT_PASSWORD（CI secret／私人 repo），
+// 未設時用佔位密碼（僅本地預覽，公開部署前務必設 secret，否則等於沒鎖）。
+// 警告：來源 repo 公開時 md 原文看得到，加密只保護部署頁面；根治＝私人來源 repo。
+export const paidContent = {
+  enabled: true,
+  placeholderPassword: 'chantmoon-preview', // 佔位，琉定正式密碼後改走 secret，勿用此值上線
+};
+
 // ---- 留言（Waline 自架 Vercel＋Neon，免登入）----
 export const waline = { enabled: true, serverURL: 'https://chantmoon-blog-waline.vercel.app' };
 export const cusdis = { enabled: false, host: 'https://cusdis.com', appId: '', theme: 'auto' };

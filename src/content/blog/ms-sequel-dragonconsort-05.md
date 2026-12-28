@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "後傳・常悠的龍妃大人 05、龍之城 [END]"
 description: "於是，兩位龍之君主被緊張兮兮的亞德帶到珞緹雅面前。 簡單檢查後，珞緹雅的母親，也就是蒼龍君主龍霞做出結論。 「這只是一般的魔力不足。龍族只要離開魔力充足的空間，就長期處於魔力不足的…"
 pubDate: '2025-10-03'
@@ -9,7 +10,7 @@ series: 藍月
 episode: 931
 volume: 後傳・常悠的龍妃大人
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## 05、龍之城 [END]

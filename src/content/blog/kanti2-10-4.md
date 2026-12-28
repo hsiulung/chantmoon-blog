@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇，黑貓的憂鬱（4）"
 description: "天亮了，陽光透過半掩的窗簾落入室內。 在不習慣的地方、又被提起了討厭的問題，那夜黑姬睡得不算好。最糟糕的是，入夜後，隔壁還傳來談話聲，她過了好陣子才睡。 天亮時她想過起床，但是心情不好，肚子也餓了，窩在床上半睡半醒。 不…"
 pubDate: '2020-05-13'
@@ -11,7 +12,7 @@ episode: 17.04
 episodeLabel: 17
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: false
+unlisted: true
 ---
 04. 公主殿下
 

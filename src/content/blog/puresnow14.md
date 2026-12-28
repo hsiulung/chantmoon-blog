@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．由希中心總集
 description: Before it Rains 由希中心，堤葉視角。
 pubDate: '2012-09-20'
@@ -11,7 +12,7 @@ series: 藍月
 episode: 14
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## Before it Rains

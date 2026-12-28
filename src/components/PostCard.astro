@@ -21,6 +21,7 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
   <h2><a href={path}>{displayTitle}</a></h2>
   {isR15 && <span class="r15-badge small novel-r18">R15</span>}
   {themes.includes('R18') && !post.data.title.includes('R18') && <span class="r18-badge small novel-r18">R18</span>}
+  {post.data.paid && <span class="paid-badge small" title="付費章節">🔒 付費</span>}{post.data.trial && <span class="trial-badge small">試閱</span>}
 </article>
 ) : (
 <article class="post post-card">
@@ -38,7 +39,7 @@ const displayTitle = post.data.title.replace(/\s*\[R15\]/g, '').replace(/[、，
   {!badge && <><span>·</span><a class="cat-link" href={catUrl(parts)}>{parts.join(' / ')}</a></>}
   {seriesVol && <span class="meta-vol">· {seriesVol}{volIdx >= 0 && epLabel ? ` 第${epLabel}話` : ''}{post.data.status ? `（${post.data.status}）` : ''}</span>}
 </div>
-<h2><a href={path}>{post.data.title}</a></h2>
+<h2><a href={path}>{post.data.paid ? '🔒 ' : ''}{post.data.title}</a></h2>
 <p>{post.data.description}</p>
 </div>
 </article>

@@ -1,4 +1,5 @@
 ---
+paid: true
 title: PureSnow．The Master of Fire
 description: Chapter 1 For the One Who Was Here
 pubDate: '2012-09-20'
@@ -10,7 +11,7 @@ series: 藍月
 episode: 8
 volume: Pure Snow
 r18: false
-unlisted: false
+unlisted: true
 ---
 
 ## Chapter 1 For the One Who Was Here

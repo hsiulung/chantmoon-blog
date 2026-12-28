@@ -1,0 +1,77 @@
+---
+// 收費話密碼門（琉 2026-12-28）：內文 build 時 AES-GCM 加密，瀏覽器輸入密碼才解密。
+// 注意：來源 repo 若公開，md 原文仍看得到——加密只保護部署頁面，根治需私人來源 repo。
+interface Props { payload: string; storyName: string; penanaUrl?: string }
+const { payload, storyName, penanaUrl } = Astro.props;
+---
+<div class="paid-gate" data-payload={payload}>
+  <div class="paid-box">
+    <p class="paid-lock" aria-hidden="true">🔒</p>
+    <h2>收費章節</h2>
+    <p>《{storyName}》試閱到此為止，後續章節為付費內容。</p>
+    {penanaUrl
+      ? <p><a class="paid-penana" href={penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
+      : <p class="paid-soon">Penana 購買連結準備中</p>}
+    <form class="paid-form">
+      <label>已購買／作者本人，輸入閱讀密碼
+        <input type="password" name="pw" autocomplete="current-password" required />
+      </label>
+      <button type="submit">解鎖閱讀</button>
+      <p class="paid-error" role="alert" hidden>密碼不正確，再試一次。</p>
+    </form>
+  </div>
+  <div class="paid-content" hidden></div>
+</div>
+<script is:inline>
+(function(){
+  var gate=document.currentScript.previousElementSibling;
+  if(!gate||!gate.classList.contains('paid-gate')) gate=document.querySelector('.paid-gate');
+  if(!gate) return;
+  var payload=JSON.parse(atob(gate.dataset.payload));
+  var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  async function unlock(pw){
+    var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:b64(payload.salt),iterations:100000,hash:'SHA-256'},
+      km,{name:'AES-GCM',length:256},false,['decrypt']);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(payload.iv)},key,b64(payload.data));
+    return new TextDecoder().decode(pt);
+  }
+  async function tryPw(pw,remember){
+    try{
+      var html=await unlock(pw);
+      var box=gate.querySelector('.paid-content');
+      box.innerHTML=html; box.hidden=false;
+      gate.querySelector('.paid-box').hidden=true;
+      if(remember) try{sessionStorage.setItem('chantmoon:paid-pw',pw)}catch(e){}
+      return true;
+    }catch(e){ return false; }
+  }
+  var saved=null; try{saved=sessionStorage.getItem('chantmoon:paid-pw')}catch(e){}
+  if(saved) tryPw(saved,false);
+  gate.querySelector('.paid-form').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var pw=ev.target.pw.value;
+    var ok=await tryPw(pw,true);
+    gate.querySelector('.paid-error').hidden=ok;
+  });
+})();
+</script>
+<style>
+  .paid-box{max-width:480px;margin:2.5rem auto;padding:2rem 1.6rem;text-align:center;
+    border:1px solid var(--border,#d8cfae);border-radius:14px;background:var(--panel,#fbf7ea)}
+  .paid-lock{font-size:2rem;margin:0}
+  .paid-box h2{margin:.4rem 0 .6rem}
+  .paid-penana{display:inline-block;padding:.55rem 1.2rem;border-radius:999px;
+    background:#b8860b;color:#fff;text-decoration:none;font-weight:600}
+  .paid-soon{opacity:.65}
+  .paid-form{margin-top:1.2rem;display:grid;gap:.7rem;justify-items:center}
+  .paid-form label{display:grid;gap:.4rem;font-size:.92rem}
+  .paid-form input{padding:.55rem .8rem;border-radius:8px;border:1px solid var(--border,#d8cfae);
+    background:var(--bg,#fff);color:var(--ink,#222);font-size:1rem;text-align:center}
+  .paid-form button{padding:.55rem 1.6rem;border-radius:999px;border:0;cursor:pointer;
+    background:#123332;color:#f0d27a;font-weight:600;font-size:1rem}
+  .paid-error{color:#b03030;margin:0}
+  :global(html[data-theme="dark"]) .paid-box{background:#1b2923;border-color:#3a4a3f}
+  :global(html[data-theme="dark"]) .paid-form input{background:#121c17;color:#e8eee4;border-color:#3a4a3f}
+</style>

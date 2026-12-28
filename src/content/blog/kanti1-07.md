@@ -1,4 +1,5 @@
 ---
+paid: true
 title: "番外篇：毒師、女王與騎士（1）"
 description: "藍月曆兩千四百六十一年。 時值先王去世的混亂時期，不只皇宮，整個聖法提加都陷入了混亂。就連先王遺孀對於王位繼承權也難以定奪。唯一的公主在數十年前成為魔王之妻，備受爭議的混血王子早在數年前離開王宮，近年較親近魔族，不適合繼…"
 pubDate: '2020-05-12'
@@ -11,7 +12,7 @@ episode: 7.01
 episodeLabel: 7
 volume: Cageling 籠中鳥
 r18: false
-unlisted: false
+unlisted: true
 ---
 0.2485/03/09
 

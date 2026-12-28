@@ -242,3 +242,30 @@ blog 圖片多、repo 不小，第一次久一點正常。失敗就刪掉半成�
 ---
 
 記住一句話就夠了：**改前 pull、改完 commit、確認後 push、永不 force。**
+
+## 12. GitHub Actions Secret 設定（build 加密環境變數）
+
+有些功能在 build 時需要密碼或金鑰，例如把付費／密碼內容在建置時加密、
+部署後由瀏覽器輸入密碼解密。這類值**不能寫進 repo 檔案**（公開 repo 任何人都看得到），
+要放在 GitHub 的 Secret 裡，build 時由 GitHub Actions 以環境變數注入。
+
+設定步驟（repo 擁有者操作，只做一次）：
+
+1. 開你的 repo 頁面，進 **Settings**（設定）
+2. 左側選 **Secrets and variables → Actions**
+3. 按綠色 **New repository secret**
+4. **Name** 填環境變數名稱，例如 `PAID_CONTENT_PASSWORD`
+   （名稱要跟 build 程式讀取的變數名完全一致，大小寫也要相同）
+5. **Secret** 填密碼或金鑰本身
+6. 按 **Add secret** 完成
+
+注意事項：
+
+- Secret 存入後無法再查看原文，只能覆寫或刪除；忘記就重設一個新的，
+  並同步更新 build 端與使用者手上的密碼。
+- workflow 檔裡以 `${{ secrets.PAID_CONTENT_PASSWORD }}` 引用，
+  傳給 build 步驟的環境變數；log 裡 GitHub 會自動遮罩 Secret 值。
+- 本地 build 時改用本機環境變數或 `.env` 檔（記得把 `.env` 加進 `.gitignore`，
+  不要 commit 上去）。
+- 沒設 Secret 就部署，build 可能用程式內的佔位值，等於沒加密；
+  上線前確認 Actions 跑的是有 Secret 的那次 build。

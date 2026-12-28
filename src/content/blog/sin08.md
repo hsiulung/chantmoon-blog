@@ -1,4 +1,5 @@
 ---
+trial: false
 title: "七、歸處 PLACE TO REST(1)"
 description: "龍在維亞身上發現了給他的一個盒子，行李裡面還有來自奇麗莎皇后的信。大約瀏覽之後，龍也多少理解了歐龍的計畫。…"
 pubDate: '2019-08-18'

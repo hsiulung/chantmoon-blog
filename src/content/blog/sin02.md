@@ -1,4 +1,5 @@
 ---
+trial: false
 title: "一、世界 THE WORLD(1)"
 description: "一般的孩子學會說話的時候，第一個會的詞是「媽媽」。…"
 pubDate: '2019-08-18'
