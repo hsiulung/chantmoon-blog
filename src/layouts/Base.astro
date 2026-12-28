@@ -699,6 +699,12 @@ html[data-theme="dark"] .expressive-code pre{background:#16241e!important}
 html[data-theme="dark"] .expressive-code pre code{color:#e8eee4!important}
 html[data-theme="dark"] .expressive-code pre code span{color:var(--1,#e8eee4)!important}
 html:not([data-theme="dark"]) .expressive-code pre code span{color:var(--0,#24292e)!important}
+/* code 複製按鈕常駐顯示（EC 預設 opacity:0、hover 才出現，易被當不見） */
+.expressive-code .copy button{opacity:.85!important;background:var(--panel)!important;border:1px solid var(--border)!important}
+.expressive-code .copy button:hover{opacity:1!important;border-color:var(--gold)!important}
+.expressive-code .copy button::after{background-color:var(--ink)!important}
+html[data-theme="dark"] .expressive-code .copy button{background:#1b2923!important;border-color:#2c4038!important}
+html[data-theme="dark"] .expressive-code .copy button::after{background-color:#e8eee4!important}
 .side-tab-icon{width:14px;height:14px;vertical-align:-2px;margin-right:.28rem;color:var(--gold)}
 .bedtime-group-head{font-size:.78rem;font-weight:700;color:var(--gold-text,var(--gold));letter-spacing:.08em;margin:.55rem 0 .25rem}
 .bedtime-group-head:first-child{margin-top:0}
