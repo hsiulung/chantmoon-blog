@@ -688,7 +688,17 @@ article.body{transition:padding .35s ease}
 .series-card{display:flex;gap:1.6rem;justify-content:space-between;margin:0 0 1.6rem;background:transparent;border:none;box-shadow:none;padding:.4rem 0}
 .series-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.42em;color:var(--gold-text,#8a7140)}
 .series-title-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.45rem 0 .7rem}
-.side-tabs{display:flex;gap:.7rem;flex-wrap:nowrap;border-bottom:1px solid var(--border);margin-bottom:.6rem}.side-tab{background:none;border:none;padding:.2rem 0 .5rem;font:inherit;font-size:.92rem;white-space:nowrap;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}.side-tab.is-active{color:var(--ink);border-bottom-color:var(--gold)}
+.side-tabs{display:flex;gap:0;flex-wrap:nowrap;border-bottom:1px solid var(--border);margin-bottom:.6rem}.side-tab{flex:1 1 33.333%;text-align:center;background:none;border:none;padding:.35rem .1rem .55rem;font:inherit;font-size:.9rem;white-space:nowrap;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}.side-tab.is-active{color:var(--ink);border-bottom-color:var(--gold)}
+/* 深色對比全查（2026-12-28）：原生控件跟隨主題、程式碼區塊強制可讀 */
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+select,input,textarea{background:var(--panel);color:var(--ink)}
+select option{background:var(--panel);color:var(--ink)}
+::placeholder{color:var(--muted);opacity:1}
+html[data-theme="dark"] .expressive-code{--ec-codeBg:#16241e;--ec-codeFg:#e8eee4;--ec-brdCol:#2c4038;--ec-frm-edBg:#16241e;--ec-frm-edTabBarBg:#1b2923;--ec-frm-edActTabBg:#16241e;--ec-frm-edActTabFg:#e8eee4;--ec-frm-edTabBarBrdCol:#2c4038;--ec-frm-trmBg:#16241e;--ec-frm-trmTtbBg:#1b2923;--ec-frm-trmTtbFg:#e8eee4;--ec-frm-trmTtbBrdBtmCol:#2c4038}
+html[data-theme="dark"] .expressive-code pre{background:#16241e!important}
+html[data-theme="dark"] .expressive-code pre code{color:#e8eee4!important}
+html[data-theme="dark"] .expressive-code pre code span{color:var(--1,#e8eee4)!important}
+html:not([data-theme="dark"]) .expressive-code pre code span{color:var(--0,#24292e)!important}
 .side-tab-icon{width:14px;height:14px;vertical-align:-2px;margin-right:.28rem;color:var(--gold)}
 .bedtime-group-head{font-size:.78rem;font-weight:700;color:var(--gold-text,var(--gold));letter-spacing:.08em;margin:.55rem 0 .25rem}
 .bedtime-group-head:first-child{margin-top:0}
