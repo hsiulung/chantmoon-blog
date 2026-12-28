@@ -21,7 +21,8 @@ const parts = catParts(post.data.category);
 const crumbs = parts.map((seg: string, i: number) => ` / <a href="${catUrl(parts.slice(0, i + 1))}">${seg}</a>`).join('');
 // TOC：重複標題去重（留第一個）；編號在前、標題在後，單行截斷
 const tocSeen = new Set<string>();
-const toc = headings.filter(h => (h.depth === 2 || h.depth === 3) && h.text.trim() !== '目錄')
+// TOC 預設自動插入（琉 2026-12-28）：不用手動輸入，依內文標題自動產生，預設收合（Base tocCollapsed）
+const toc = headings.filter(h => h.depth >= 1 && h.depth <= 3 && h.text.trim() !== '目錄' && h.text.trim() !== post.data.title.trim())
   .filter(h => { const k = h.text.trim(); if (tocSeen.has(k)) return false; tocSeen.add(k); return true; })
   .map(h => {
     const text = h.text.trim();
@@ -111,7 +112,7 @@ const pfIndexText = pfNovel
 ---
 <Base title={post.data.title} description={post.data.description} type="article" pagefind={!post.data.unlisted}
   noindex={post.data.unlisted || (novel && protection.novelNoindex && post.data.volume !== '系列簡介')}>
-{post.data.r18 && (
+{(post.data.r18 || themeBadges(post).includes('R18')) && (
 <div id="r18-gate" role="dialog" aria-label="年齡確認">
   <div class="r18-box">
     <h2>R18 內容</h2>
@@ -154,7 +155,7 @@ const pfIndexText = pfNovel
 </div>
 <h1>{isPaid && <span aria-label="付費章節" title="付費章節">🔒 </span>}{post.data.title}</h1>
 {novel && !isPaid && <TtsReader />}
-{articleCfg.toc && !isPaid && toc.length > 1 && (
+{articleCfg.toc && !isPaid && toc.length >= 1 && (
   <nav class="toc" aria-label="目錄" data-pagefind-ignore={pfNovel ? true : undefined}>
     <div class="toc-head">
       <p class="toc-title">目錄</p>
@@ -165,14 +166,18 @@ const pfIndexText = pfNovel
     <ul>{toc.map(h => <li class={h.depth === 3 ? 'toc-h3' : ''}><a href={`#${h.slug}`} title={h.text}>{h.num && <span class="toc-num">{h.num}</span>}<span class="toc-label">{h.label}</span></a></li>)}</ul>
   </nav>)}
 {isPaid
-  ? <PaidGate payload={paidPayload} storyName={paid.rule.name} penanaUrl={paid.rule.penanaUrl} />
+  ? <PaidGate payload={paidPayload} storyName={paid.rule.name} penanaUrl={paid.rule.penanaUrl} ebookUrl={paid.rule.ebookUrl} guide={paid.rule.guide} />
   : pfNovel ? <div data-pagefind-ignore><Content /></div> : <Content />}
 {paid?.isLastFree && (
   <aside class="paid-trial-end" style="max-width:480px;margin:2rem auto;padding:1.4rem;text-align:center;border:1px solid #d8cfae;border-radius:14px">
     <p>🔒 《{paid.rule.name}》試閱到此為止，後續為付費章節。</p>
-    {paid.rule.penanaUrl
-      ? <p><a href={paid.rule.penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
-      : <p style="opacity:.65">Penana 購買連結準備中</p>}
+    {paid.rule.guide === 'ebook'
+      ? (paid.rule.ebookUrl
+        ? <p><a href={paid.rule.ebookUrl} target="_blank" rel="noopener">購買電子書，一口氣看完</a></p>
+        : <p style="opacity:.65">電子書準備中，敬請期待</p>)
+      : paid.rule.penanaUrl
+        ? <p><a href={paid.rule.penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
+        : <p style="opacity:.65">Penana 購買連結準備中</p>}
     {paid.firstPaid && <p><a href={`/posts/${paid.firstPaid.id}/`}>已購買？輸入密碼繼續閱讀 →</a></p>}
   </aside>)}
 <script is:inline>

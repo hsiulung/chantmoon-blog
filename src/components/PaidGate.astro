@@ -1,17 +1,21 @@
 ---
 // 收費話密碼門（琉 2026-12-28）：內文 build 時 AES-GCM 加密，瀏覽器輸入密碼才解密。
 // 注意：來源 repo 若公開，md 原文仍看得到——加密只保護部署頁面，根治需私人來源 repo。
-interface Props { payload: string; storyName: string; penanaUrl?: string }
-const { payload, storyName, penanaUrl } = Astro.props;
+interface Props { payload: string; storyName: string; penanaUrl?: string; ebookUrl?: string; guide?: string }
+const { payload, storyName, penanaUrl, ebookUrl, guide } = Astro.props;
 ---
 <div class="paid-gate" data-payload={payload}>
   <div class="paid-box">
     <p class="paid-lock" aria-hidden="true">🔒</p>
     <h2>收費章節</h2>
     <p>《{storyName}》試閱到此為止，後續章節為付費內容。</p>
-    {penanaUrl
-      ? <p><a class="paid-penana" href={penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
-      : <p class="paid-soon">Penana 購買連結準備中</p>}
+    {guide === 'ebook'
+      ? (ebookUrl
+        ? <p><a class="paid-penana" href={ebookUrl} target="_blank" rel="noopener">購買電子書，一口氣看完</a></p>
+        : <p class="paid-soon">電子書準備中，敬請期待</p>)
+      : penanaUrl
+        ? <p><a class="paid-penana" href={penanaUrl} target="_blank" rel="noopener">到 Penana 購買閱讀</a></p>
+        : <p class="paid-soon">Penana 購買連結準備中</p>}
     <form class="paid-form">
       <label>已購買／作者本人，輸入閱讀密碼
         <input type="password" name="pw" autocomplete="current-password" required />
@@ -63,7 +67,7 @@ const { payload, storyName, penanaUrl } = Astro.props;
   .paid-lock{font-size:2rem;margin:0}
   .paid-box h2{margin:.4rem 0 .6rem}
   .paid-penana{display:inline-block;padding:.55rem 1.2rem;border-radius:999px;
-    background:#b8860b;color:#fff;text-decoration:none;font-weight:600}
+    background:#b8860b;color:#fff !important;text-decoration:none;font-weight:600}
   .paid-soon{opacity:.65}
   .paid-form{margin-top:1.2rem;display:grid;gap:.7rem;justify-items:center}
   .paid-form label{display:grid;gap:.4rem;font-size:.92rem}

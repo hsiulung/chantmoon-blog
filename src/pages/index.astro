@@ -1,10 +1,12 @@
 ---
 import HomeList from '../components/HomeList.astro';
-import { getPosts, groupUpdates } from '../lib/blog';
+import { getPosts, getNonDraftPosts, groupUpdates } from '../lib/blog';
 import { list } from '../config';
 const all = [...(await getPosts())].sort((a, b) =>
   (Number(b.data.pinned) - Number(a.data.pinned)) || (b.data.pubDate.valueOf() - a.data.pubDate.valueOf()));
-const units = groupUpdates(all);
+// 分組卡納入付費章（unlisted）：R18/含付費徽章與全話數才不會被付費改版蓋掉；單篇仍只公開文
+const groupAll = (await getNonDraftPosts()).filter(p => !p.data.unlisted || p.data.paid);
+const units = groupUpdates(all, groupAll);
 const total = Math.max(1, Math.ceil(units.length / list.postsPerPage));
 ---
 <HomeList units={units.slice(0, list.postsPerPage)} current={1} total={total} />
