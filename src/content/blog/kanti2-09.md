@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "番外篇，戀愛中毒（1）"
 description: "1.倒霉鬼烏葛的好運 Good Luck of Unlucky Guy Uger"
 pubDate: '2020-05-13'
@@ -12,7 +13,7 @@ episode: 16.01
 episodeLabel: 16
 volume: 雪櫻 Out of Cage
 r18: false
-unlisted: true
+unlisted: false
 ---
 1.倒霉鬼烏葛的好運
 Good Luck of Unlucky Guy Uger

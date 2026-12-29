@@ -1,5 +1,5 @@
 {
-  "_說明": "收費故事規則（琉 2026-12-28 定 unlisted＋密碼；罪詠依小篇分段：本體全公開（比照Penana）、罪衍第二篇引誘全公開、其餘各篇試閱第1話、犬與貓全公開）。freeEpisodes=開頭試閱公開話數，其餘收費話 unlisted＋密碼加密。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted，再 build。penanaUrl 填 Penana 系列連結（試閱末引導用），空著顯示準備中。 藍月本傳依 Penana 已發進度開放：freeThroughEpisode=397（2026-12-28 已發至397話，排程至430），398話起鎖付費；Penana 每更新一話把數字+1、跑 apply-paid、rebuild 即逐步開放。 藍月本傳日期制：398話2026-12-28 19:00台北開放起每2天一話，431後比照推算至600；workflow每2天19:05重build，apply-paid依日期同步。 藍月本傳引導改電子書（公開時間與Penana相同，想先看完買電子書）：ebookUrl填電子書連結，空著顯示電子書準備中。",
+  "_說明": "收費故事規則（琉 2026-12-28 定 unlisted＋密碼；罪詠依小篇分段：本體全公開（比照Penana）、罪衍第二篇引誘全公開、其餘各篇試閱前3話（2026-12-29統一，≤3話全免費）、犬與貓全公開）。freeEpisodes=開頭試閱公開話數，其餘收費話 unlisted＋密碼加密。改規則後跑 node scripts/apply-paid.mjs 同步 unlisted，再 build。penanaUrl 填 Penana 系列連結（試閱末引導用），空著顯示準備中。 藍月本傳依 Penana 已發進度開放：freeThroughEpisode=397（2026-12-28 已發至397話，排程至430），398話起鎖付費；Penana 每更新一話把數字+1、跑 apply-paid、rebuild 即逐步開放。 藍月本傳日期制：398話2026-12-28 19:00台北開放起每2天一話，431後比照推算至600；workflow每2天19:05重build，apply-paid依日期同步。 藍月本傳引導改電子書（公開時間與Penana相同，想先看完買電子書）：ebookUrl填電子書連結，空著顯示電子書準備中。",
   "stories": [
     {
       "name": "藍月本傳（依Penana排程日期開放）",
@@ -50,7 +50,7 @@
       "series": "藍月",
       "volume": "罪詠 × 罪衍",
       "titlePrefix": "罪衍，第一篇",
-      "freeEpisodes": 1,
+      "freeEpisodes": 3,
       "penanaUrl": ""
     },
     {
@@ -66,7 +66,7 @@
       "series": "藍月",
       "volume": "罪詠 × 罪衍",
       "titlePrefix": "罪衍，第三篇",
-      "freeEpisodes": 1,
+      "freeEpisodes": 3,
       "penanaUrl": ""
     },
     {
@@ -74,7 +74,7 @@
       "series": "藍月",
       "volume": "罪詠 × 罪衍",
       "titlePrefix": "罪衍，第四篇",
-      "freeEpisodes": 1,
+      "freeEpisodes": 3,
       "penanaUrl": ""
     },
     {
@@ -82,7 +82,7 @@
       "series": "藍月",
       "volume": "罪詠 × 罪衍",
       "titlePrefix": "罪衍．永夜的華爾滋",
-      "freeEpisodes": 1,
+      "freeEpisodes": 3,
       "penanaUrl": ""
     },
     {
@@ -123,14 +123,14 @@
       "volume": "藍月後傳"
     },
     {
-      "freeEpisodes": 2,
+      "freeEpisodes": 3,
       "name": "籠中鳥 Cageling",
       "penanaUrl": "",
       "series": "坎提西諾爾",
       "volume": "Cageling 籠中鳥"
     },
     {
-      "freeEpisodes": 0,
+      "freeEpisodes": 3,
       "name": "雪櫻番外篇",
       "penanaUrl": "",
       "series": "坎提西諾爾",

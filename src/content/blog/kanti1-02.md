@@ -1,5 +1,6 @@
 ---
-paid: true
+trial: true
+paid: false
 title: "第二章，孤獨Lonly（1）"
 description: "心情平復後，一陣空腹感襲來。 森很慢的睜開眼睛，隨意看了下窗外。 太陽很大，看來應該差不多中午了。 剛這麼想的時候，食物的香味傳來。 他睡眼惺忪的到客廳等待午餐。 坐下時，意外發現習慣的位置旁有人，他有點生氣，想把對方推…"
 pubDate: '2020-05-12'
@@ -12,7 +13,7 @@ episode: 2.01
 episodeLabel: 2
 volume: Cageling 籠中鳥
 r18: false
-unlisted: true
+unlisted: false
 ---
 心情平復後，一陣空腹感襲來。
 森很慢的睜開眼睛，隨意看了下窗外。

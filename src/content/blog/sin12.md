@@ -1,5 +1,5 @@
 ---
-trial: true
+trial: false
 title: "罪衍．永夜的華爾滋 01. 名花"
 description: "不知道從什麼時候開始，三皇子殿下擁有了「魔族之花」這樣的稱號。…"
 pubDate: '2025-05-11'
